@@ -1,0 +1,1 @@
+MICRO-CHECK B 256 micro 64: max difference from float64 / max gradient 2.23e-06, loss difference 3.06e-07 -> PASS

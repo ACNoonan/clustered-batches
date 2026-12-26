@@ -1,0 +1,172 @@
+{
+ "id": "MB-03c",
+ "repo": "minibatch-design-effect",
+ "status": "confirmed",
+ "confidence": "pre-registered-confirmatory",
+ "date": "2026-10-03",
+ "insight": "With population correlations over every PG-19 book and author and the one corrupted book removed, the three-stage design effect 1 + 3 rho_doc + 12 rho_author predicts a nested batch's measured gradient-variance inflation to within a few percent at every checkpoint.",
+ "preconditions": {
+  "passed": 8,
+  "of": 8,
+  "could_have_failed": "corrupted book's author removed: Louis Tracy (PG-19 id 41859, 61% null bytes) still in the pool => 120 authors, 960 books"
+ },
+ "verdict": "FORMULA-TRANSPORTS",
+ "inconclusive": false,
+ "components": {
+  "NEST misses >= 15%": [],
+  "NEST relative miss": {
+   "seed2_1500": -0.0177,
+   "seed2_5000": -0.0049,
+   "seed3_1500": -0.0181,
+   "seed3_5000": 0.0028
+  },
+  "secondary: DOC relative miss": {
+   "seed2_1500": -0.0155,
+   "seed2_5000": -0.0114,
+   "seed3_1500": -0.0268,
+   "seed3_5000": -0.0088
+  },
+  "secondary: AUTH relative miss": {
+   "seed2_1500": -0.0205,
+   "seed2_5000": -0.0147,
+   "seed3_1500": -0.0168,
+   "seed3_5000": -0.011
+  }
+ },
+ "evidence_sample": [
+  {
+   "unit": "seed2_1500",
+   "rho_doc": 0.0655,
+   "ci_doc": [
+    0.0594,
+    0.0717
+   ],
+   "rho_author": 0.0291,
+   "ci_author": [
+    0.0221,
+    0.0366
+   ],
+   "DOC_meas_pred": [
+    1.436,
+    1.458,
+    0.009
+   ],
+   "AUTH_meas_pred": [
+    1.179,
+    1.204,
+    0.006
+   ],
+   "NEST_meas_pred": [
+    1.518,
+    1.546,
+    0.014
+   ]
+  },
+  {
+   "unit": "seed2_5000",
+   "rho_doc": 0.0637,
+   "ci_doc": [
+    0.0591,
+    0.0683
+   ],
+   "rho_author": 0.0239,
+   "ci_author": [
+    0.0186,
+    0.0293
+   ],
+   "DOC_meas_pred": [
+    1.43,
+    1.446,
+    0.004
+   ],
+   "AUTH_meas_pred": [
+    1.15,
+    1.168,
+    0.004
+   ],
+   "NEST_meas_pred": [
+    1.471,
+    1.479,
+    0.01
+   ]
+  },
+  {
+   "unit": "seed3_1500",
+   "rho_doc": 0.0712,
+   "ci_doc": [
+    0.0626,
+    0.0806
+   ],
+   "rho_author": 0.0285,
+   "ci_author": [
+    0.0213,
+    0.0357
+   ],
+   "DOC_meas_pred": [
+    1.458,
+    1.498,
+    0.016
+   ],
+   "AUTH_meas_pred": [
+    1.179,
+    1.199,
+    0.005
+   ],
+   "NEST_meas_pred": [
+    1.527,
+    1.555,
+    0.014
+   ]
+  },
+  {
+   "unit": "seed3_5000",
+   "rho_doc": 0.0666,
+   "ci_doc": [
+    0.0619,
+    0.0715
+   ],
+   "rho_author": 0.025,
+   "ci_author": [
+    0.0191,
+    0.0314
+   ],
+   "DOC_meas_pred": [
+    1.454,
+    1.466,
+    0.006
+   ],
+   "AUTH_meas_pred": [
+    1.162,
+    1.175,
+    0.006
+   ],
+   "NEST_meas_pred": [
+    1.504,
+    1.5,
+    0.01
+   ]
+  }
+ ],
+ "failed_preconditions": [],
+ "schema_violations": [],
+ "unfalsifiable_preconditions": [],
+ "undischarged_commitments": [],
+ "uncontrolled_preconditions": [
+  "identical copies measured DEFF within 15% of 8",
+  "|rho_random groups| < 0.01",
+  "streaming estimator equals Gram estimator (16 clusters)",
+  "corrupted book's author removed",
+  "\u00a73 commitment s2-1500",
+  "\u00a73 commitment s2-5000",
+  "\u00a73 commitment s3-1500",
+  "\u00a73 commitment s3-5000"
+ ],
+ "waived_controls": {},
+ "control_policy": "warn",
+ "instrument": {
+  "verdict_sha256": "3027d5a29593",
+  "verdict_path": "verdict.py",
+  "vendored": false,
+  "prereg_sha256": "9dc8a1f22513"
+ }
+}

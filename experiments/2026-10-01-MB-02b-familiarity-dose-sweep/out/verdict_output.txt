@@ -1,0 +1,54 @@
+
+==========================================================================
+  MB-02b — familiarity dose sweep
+--------------------------------------------------------------------------
+  RAW EVIDENCE (10 sample rows — read before the verdict):
+    seed='seed0'  pool='heldout'  exposures=0.0  rho=0.053  ci95=[0.0465, 0.0601]
+    seed='seed0'  pool='fam1'  exposures=0.79  rho=0.0504  ci95=[0.0436, 0.0583]
+    seed='seed0'  pool='fam2'  exposures=1.58  rho=0.0432  ci95=[0.0385, 0.0483]
+    seed='seed0'  pool='fam4'  exposures=3.13  rho=0.0402  ci95=[0.0346, 0.0461]
+    seed='seed0'  pool='fam8'  exposures=6.5  rho=0.0358  ci95=[0.0319, 0.0399]
+    seed='seed1'  pool='heldout'  exposures=0.0  rho=0.055  ci95=[0.0479, 0.0627]
+    seed='seed1'  pool='fam1'  exposures=0.79  rho=0.0496  ci95=[0.0431, 0.057]
+    seed='seed1'  pool='fam2'  exposures=1.58  rho=0.043  ci95=[0.0379, 0.0489]
+    seed='seed1'  pool='fam4'  exposures=3.13  rho=0.0407  ci95=[0.0355, 0.0464]
+    seed='seed1'  pool='fam8'  exposures=6.5  rho=0.0382  ci95=[0.034, 0.0426]
+--------------------------------------------------------------------------
+  COMPONENTS the verdict is computed from:
+    fam8 below held-out (seed0, seed1) (True, True)
+    seed-mean exposures          [np.float64(0.0), np.float64(0.79), np.float64(1.58), np.float64(3.13), np.float64(6.5)]
+    seed-mean rho                [np.float64(0.054), np.float64(0.05), np.float64(0.0431), np.float64(0.0405), np.float64(0.037)]
+    relative to dose 0           [np.float64(1.0), np.float64(0.925), np.float64(0.798), np.float64(0.75), np.float64(0.686)]
+    Spearman (need <= -0.9)      -1.0
+    fits                         {'exp(-e/tau)': {'param': 13.6819, 'sse': 0.0153}, '1/(1+e/e0)': {'param': 10.9425, 'sse': 0.0101}, 'floor+(1-floor)exp(-e/tau)': {'floor': 0.67, 'tau': 2.095, 'sse': 0.0016}}
+--------------------------------------------------------------------------
+  §3 PRE-REGISTERED COMMITMENTS from experiments/2026-10-01-MB-02b-familiarity-dose-sweep/CARD.md (2/2 discharged):
+    ✔ §3 commitment seed0  [out/seed0/rho_by_snapshot.json carries all 6 arms [sha 9b10df29ced5]]
+        would fail if: the arm never ran, or ran without covering every value it committed to — “seeds: 0 and 1”
+    ✔ §3 commitment seed1  [out/seed1/rho_by_snapshot.json carries all 6 arms [sha 8aec3ea5eca6]]
+        would fail if: the arm never ran, or ran without covering every value it committed to — “seeds: 0 and 1”
+--------------------------------------------------------------------------
+  PRECONDITIONS on the instrument (6/7 passed):
+    ✔ arm X rho = 1, every pool  [observed: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]]
+        would fail if: fails on the negative control by construction (identical copies give rho = 1)
+    ✔ arm X measured DEFF within 10% of 8, every pool  [observed: [7.956, 8.229, 8.225, 8.332, 8.387, 8.041, 8.194, 8.21, 8.227, 8.249, 8.063, 8.192, 8.139, 8.22, 8.195, 7.96, 8.308, 8.24, 8.379, 8.422, 8.042, 8.252, 8.162, 8.168, 8.203, 8.133, 8.209, 8.12, 8.207, 8.18]]
+        would fail if: variance estimator or batch construction wrong => identical-copy batches would not read DEFF = m
+    ⛔ pseudo-cluster rho CI contains 0, every pool  [observed: [[-0.0013, 0.0044], [-0.002, 0.0044], [-0.0047, 0.0009], [-0.0044, 0.0009], [-0.0047, 0.0024], [-0.0006, 0.0021], [-0.0013, 0.0014], [-0.0032, -0.0007], [-0.0016, 0.0007], [-0.0016, 0.0008], [-0.0007, 0.002], [-0.0017, 0.0007], [-0.002, 0.0005], [-0.002, 0.0003], [-0.0016, 0.001], [-0.0019, 0.005], [-0.0037, 0.0015], [-0.0031, 0.002], [-0.0022, 0.0038], [-0.0038, 0.0024], [-0.0022, 0.0005], [-0.001, 0.0021], [-0.0016, 0.0011], [-0.0025, 0.0002], [-0.0011, 0.0011], [-0.0021, 0.0005], [-0.0017, 0.0009], [-0.0014, 0.0012], [-0.0023, 0.0003], [-0.0006, 0.0018]]]
+        would fail if: fails on the negative control by construction (random groups of distinct articles read rho ~ 0)
+    ✔ arm D measured DEFF within 15% of predicted, every pool  [observed: [-0.0129, 0.0076, 0.0056, 0.0413, 0.0026, -0.0071, 0.0045, 0.018, 0.0135, 0.0124, -0.0043, -0.0046, 0.0205, 0.0149, 0.009, -0.0295, 0.019, 0.0037, 0.0464, 0.0073, -0.0078, 0.0136, 0.0203, 0.0256, 0.0063, -0.0109, 0.0048, 0.0188, 0.015, -0.0003]]
+        would fail if: per-example gradients do not add up to what the batch sees => predicted and measured DEFF diverge
+    ✔ exposures at step 5,000 within 10% of plan, every set and seed  [observed: {'seed0': {'fam1': 0.787, 'fam2': 1.576, 'fam4': 3.135, 'fam8': 6.503}, 'seed1': {'fam1': 0.787, 'fam2': 1.577, 'fam4': 3.134, 'fam8': 6.501}}]
+        would fail if: a dose set not fed at its rate => exposures far from 0.79/1.58/3.14/6.51
+    ✔ step-0 CI of every dose set overlaps held-out's  [observed: {'seed0': {'heldout': [0.0623, 0.0954], 'fam1': [0.067, 0.0852], 'fam2': [0.0684, 0.0884], 'fam4': [0.0609, 0.0788], 'fam8': [0.0667, 0.0834]}, 'seed1': {'heldout': [0.0585, 0.0935], 'fam1': [0.0613, 0.0777], 'fam2': [0.0622, 0.0789], 'fam4': [0.0558, 0.0742], 'fam8': [0.0632, 0.0808]}}]
+        would fail if: dose sets differ from held-out before training => dose confounded with article choice
+    ✔ math kernel reproduces MB-01 step 0 on athena  [observed: 0.076839 vs 0.076839, diff 2.88e-09, 'math attention kernel on' (smoke log)]
+        would fail if: kernel or ROCm changed the estimator => diff far above 1e-4
+  ⛔ verdict is INCONCLUSIVE — failed: pseudo-cluster rho CI contains 0, every pool
+--------------------------------------------------------------------------
+  CONTROLS [warn]: 2 demonstrated · 0 waived · 7 uncontrolled
+    ⚠ NO CONTROL, so a pass establishes nothing about whether it could have failed: arm D measured DEFF within 15% of predicted, every pool, arm X measured DEFF within 10% of 8, every pool, exposures at step 5,000 within 10% of plan, every set and seed, math kernel reproduces MB-01 step 0 on athena, step-0 CI of every dose set overlaps held-out's, §3 commitment seed0, §3 commitment seed1
+--------------------------------------------------------------------------
+  INSTRUMENT: verdict.py 3027d5a29593 (linked to canonical)
+--------------------------------------------------------------------------
+  VERDICT: INCONCLUSIVE
+==========================================================================

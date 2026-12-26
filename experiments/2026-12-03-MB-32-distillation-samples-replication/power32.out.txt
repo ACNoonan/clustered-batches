@@ -1,0 +1,56 @@
+predicted ranges: 8 x 8 30.6 to 32.0; 16 x 4 43.6 to 44.8
+truth 'predicted': 8 x 8 mean 0.14574, 16 x 4 mean 0.14098
+
+== truth: predicted | seed noise: per-arm | reading: new (1,500 simulated cards) ==
+  void by check 1 or 2: 0.245
+  b64_g8: CONVERTS 0.766, COST, NOT THE PREDICTED SIZE 0.178, UNRESOLVED 0.056 | direct difference from 64 x 1 clear of 0: 0.987
+  b64_g4: CONVERTS 0.329, COST, NOT THE PREDICTED SIZE 0.026, NO COST 0.001, UNRESOLVED 0.643 | direct difference from 64 x 1 clear of 0: 0.556
+
+== truth: predicted | seed noise: per-arm | reading: six (1,500 simulated cards) ==
+  void by check 1 or 2: 0.079
+  b64_g8: CONVERTS 0.589, COST, NOT THE PREDICTED SIZE 0.411 | direct difference from 64 x 1 clear of 0: 1.000
+  b64_g4: CONVERTS 0.909, COST, NOT THE PREDICTED SIZE 0.006, UNRESOLVED 0.085 | direct difference from 64 x 1 clear of 0: 0.996
+
+== truth: predicted | seed noise: pooled | reading: new (1,500 simulated cards) ==
+  void by check 1 or 2: 0.175
+  b64_g8: CONVERTS 0.731, COST, NOT THE PREDICTED SIZE 0.198, UNRESOLVED 0.071 | direct difference from 64 x 1 clear of 0: 0.966
+  b64_g4: CONVERTS 0.317, COST, NOT THE PREDICTED SIZE 0.057, NO COST 0.014, UNRESOLVED 0.612 | direct difference from 64 x 1 clear of 0: 0.544
+
+== truth: predicted | seed noise: pooled | reading: six (1,500 simulated cards) ==
+  void by check 1 or 2: 0.028
+  b64_g8: CONVERTS 0.591, COST, NOT THE PREDICTED SIZE 0.409 | direct difference from 64 x 1 clear of 0: 1.000
+  b64_g4: CONVERTS 0.817, COST, NOT THE PREDICTED SIZE 0.031, UNRESOLVED 0.152 | direct difference from 64 x 1 clear of 0: 0.960
+
+== truth: no cost | seed noise: per-arm | reading: new (1,500 simulated cards) ==
+  void by check 1 or 2: 0.245
+  b64_g8: CONVERTS 0.001, COST, NOT THE PREDICTED SIZE 0.001, NO COST 0.885, UNRESOLVED 0.113 | direct difference from 64 x 1 clear of 0: 0.007
+  b64_g4: NO COST 0.533, UNRESOLVED 0.467 | direct difference from 64 x 1 clear of 0: 0.002
+
+== truth: no cost | seed noise: per-arm | reading: six (1,500 simulated cards) ==
+  void by check 1 or 2: 0.079
+  b64_g8: CONVERTS 0.341, NO COST 0.015, UNRESOLVED 0.644 | direct difference from 64 x 1 clear of 0: 0.655
+  b64_g4: CONVERTS 0.001, NO COST 0.001, UNRESOLVED 0.999 | direct difference from 64 x 1 clear of 0: 0.019
+
+== truth: no cost | seed noise: pooled | reading: new (1,500 simulated cards) ==
+  void by check 1 or 2: 0.175
+  b64_g8: CONVERTS 0.005, COST, NOT THE PREDICTED SIZE 0.003, NO COST 0.853, UNRESOLVED 0.139 | direct difference from 64 x 1 clear of 0: 0.037
+  b64_g4: CONVERTS 0.005, NO COST 0.469, UNRESOLVED 0.525 | direct difference from 64 x 1 clear of 0: 0.030
+
+== truth: no cost | seed noise: pooled | reading: six (1,500 simulated cards) ==
+  void by check 1 or 2: 0.029
+  b64_g8: CONVERTS 0.381, NO COST 0.023, UNRESOLVED 0.595 | direct difference from 64 x 1 clear of 0: 0.621
+  b64_g4: CONVERTS 0.017, NO COST 0.005, UNRESOLVED 0.979 | direct difference from 64 x 1 clear of 0: 0.090
+
+== Question 1 labels (score32.q1_label, three new seeds alone, 4,000 simulated cards a cell) ==
+  true difference +0.0102 (predicted size) | noise per-arm: DOES NOT REPEAT 0.000, REPEATS 0.988, UNRESOLVED 0.011
+  true difference +0.0102 (predicted size) | noise pooled: DOES NOT REPEAT 0.008, REPEATS 0.970, UNRESOLVED 0.022
+  true difference +0.0102 (predicted size) | noise pooled x 1.5: DOES NOT REPEAT 0.022, REPEATS 0.741, UNRESOLVED 0.236
+  true difference +0.0050 (half the size) | noise per-arm: DOES NOT REPEAT 0.288, REPEATS 0.484, UNRESOLVED 0.228
+  true difference +0.0050 (half the size) | noise pooled: DOES NOT REPEAT 0.368, REPEATS 0.480, UNRESOLVED 0.152
+  true difference +0.0050 (half the size) | noise pooled x 1.5: DOES NOT REPEAT 0.247, REPEATS 0.251, UNRESOLVED 0.502
+  true difference +0.0025 (a quarter) | noise per-arm: DOES NOT REPEAT 0.795, REPEATS 0.103, UNRESOLVED 0.102
+  true difference +0.0025 (a quarter) | noise pooled: DOES NOT REPEAT 0.749, REPEATS 0.160, UNRESOLVED 0.091
+  true difference +0.0025 (a quarter) | noise pooled x 1.5: DOES NOT REPEAT 0.488, REPEATS 0.097, UNRESOLVED 0.415
+  true difference +0.0000 (no cost) | noise per-arm: DOES NOT REPEAT 0.984, REPEATS 0.006, UNRESOLVED 0.009
+  true difference +0.0000 (no cost) | noise pooled: DOES NOT REPEAT 0.953, REPEATS 0.025, UNRESOLVED 0.021
+  true difference +0.0000 (no cost) | noise pooled x 1.5: DOES NOT REPEAT 0.723, REPEATS 0.025, UNRESOLVED 0.252

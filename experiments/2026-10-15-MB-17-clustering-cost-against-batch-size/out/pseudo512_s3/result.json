@@ -1,0 +1,11 @@
+{
+  "arm": "pseudo",
+  "B": 512,
+  "m": 8,
+  "seed": 3,
+  "steps_run": 740,
+  "train_seconds": 2152.8,
+  "steps_to_target": {
+    "5.1907": 724.5265972240638
+  }
+}

@@ -1,0 +1,590 @@
+{
+ "id": "MB-07",
+ "repo": "minibatch-design-effect",
+ "status": "confirmed",
+ "confidence": "pre-registered-confirmatory",
+ "date": "2026-10-11",
+ "insight": "At a fixed budget of 24,000 generated chunks, four fresh samples of a prompt close 0.85 of the loss gap from exact copies to new prompts, and splitting the budget over two generators beats the better single generator on an unseen generator's text but not on human text.",
+ "preconditions": {
+  "passed": 9,
+  "of": 9,
+  "could_have_failed": "every run finished 375 steps: a run that diverged or was cut short => steps_run below 375"
+ },
+ "verdict": "human: SAMPLES-ARE-PROMPTS, MIX-HELPS; gemma3_4b: SAMPLES-ARE-PROMPTS, BEATS-BEST",
+ "inconclusive": false,
+ "components": {
+  "human": {
+   "f": 0.84970204718591,
+   "f_ci95": [
+    0.7956911173404344,
+    0.9070852687011929
+   ],
+   "gap": 0.0598513760217807,
+   "samples": "SAMPLES-ARE-PROMPTS",
+   "mix_minus_mean": [
+    -0.008403642333578229,
+    -0.0007984643632250963
+   ],
+   "mix_minus_better": [
+    0.004998184894361335,
+    0.014239461348105931
+   ],
+   "generator": "MIX-HELPS"
+  },
+  "gemma3_4b": {
+   "f": 0.8433144507257471,
+   "f_ci95": [
+    0.764538978164959,
+    0.9257419660076149
+   ],
+   "gap": 0.057607492680483485,
+   "samples": "SAMPLES-ARE-PROMPTS",
+   "mix_minus_mean": [
+    -0.043748557165237345,
+    -0.027837075655665677
+   ],
+   "mix_minus_better": [
+    -0.026475707344528553,
+    -0.00810745805425526
+   ],
+   "generator": "BEATS-BEST"
+  }
+ },
+ "evidence_sample": [
+  {
+   "arm": "p24k_s1",
+   "seed": 0,
+   "human": 6.2073,
+   "qwen25_3b": 6.1413,
+   "llama31_8b": 6.6366,
+   "gemma3_4b": 5.837
+  },
+  {
+   "arm": "p24k_s1",
+   "seed": 1,
+   "human": 6.1991,
+   "qwen25_3b": 6.1328,
+   "llama31_8b": 6.6323,
+   "gemma3_4b": 5.8256
+  },
+  {
+   "arm": "p24k_s1",
+   "seed": 2,
+   "human": 6.2105,
+   "qwen25_3b": 6.14,
+   "llama31_8b": 6.6387,
+   "gemma3_4b": 5.8353
+  },
+  {
+   "arm": "p24k_s1",
+   "seed": 3,
+   "human": 6.2048,
+   "qwen25_3b": 6.1366,
+   "llama31_8b": 6.6391,
+   "gemma3_4b": 5.8339
+  },
+  {
+   "arm": "p24k_s1",
+   "seed": 4,
+   "human": 6.2097,
+   "qwen25_3b": 6.1444,
+   "llama31_8b": 6.6326,
+   "gemma3_4b": 5.8269
+  },
+  {
+   "arm": "p24k_s1",
+   "seed": 5,
+   "human": 6.2027,
+   "qwen25_3b": 6.1392,
+   "llama31_8b": 6.6357,
+   "gemma3_4b": 5.8317
+  },
+  {
+   "arm": "p24k_s1",
+   "seed": 6,
+   "human": 6.2108,
+   "qwen25_3b": 6.1462,
+   "llama31_8b": 6.6358,
+   "gemma3_4b": 5.8349
+  },
+  {
+   "arm": "p24k_s1",
+   "seed": 7,
+   "human": 6.1985,
+   "qwen25_3b": 6.1376,
+   "llama31_8b": 6.6378,
+   "gemma3_4b": 5.822
+  },
+  {
+   "arm": "p6k_s4",
+   "seed": 0,
+   "human": 6.2166,
+   "qwen25_3b": 6.1481,
+   "llama31_8b": 6.6456,
+   "gemma3_4b": 5.8447
+  },
+  {
+   "arm": "p6k_s4",
+   "seed": 1,
+   "human": 6.2101,
+   "qwen25_3b": 6.1408,
+   "llama31_8b": 6.6347,
+   "gemma3_4b": 5.833
+  },
+  {
+   "arm": "p6k_s4",
+   "seed": 2,
+   "human": 6.2135,
+   "qwen25_3b": 6.1461,
+   "llama31_8b": 6.6412,
+   "gemma3_4b": 5.8415
+  },
+  {
+   "arm": "p6k_s4",
+   "seed": 3,
+   "human": 6.2063,
+   "qwen25_3b": 6.1403,
+   "llama31_8b": 6.631,
+   "gemma3_4b": 5.8321
+  },
+  {
+   "arm": "p6k_s4",
+   "seed": 4,
+   "human": 6.2197,
+   "qwen25_3b": 6.1441,
+   "llama31_8b": 6.6421,
+   "gemma3_4b": 5.843
+  },
+  {
+   "arm": "p6k_s4",
+   "seed": 5,
+   "human": 6.2177,
+   "qwen25_3b": 6.1485,
+   "llama31_8b": 6.6428,
+   "gemma3_4b": 5.8532
+  },
+  {
+   "arm": "p6k_s4",
+   "seed": 6,
+   "human": 6.2155,
+   "qwen25_3b": 6.1444,
+   "llama31_8b": 6.6414,
+   "gemma3_4b": 5.8361
+  },
+  {
+   "arm": "p6k_s4",
+   "seed": 7,
+   "human": 6.216,
+   "qwen25_3b": 6.1475,
+   "llama31_8b": 6.6358,
+   "gemma3_4b": 5.8359
+  },
+  {
+   "arm": "p1500_s16",
+   "seed": 0,
+   "human": 6.2301,
+   "qwen25_3b": 6.1627,
+   "llama31_8b": 6.6653,
+   "gemma3_4b": 5.8628
+  },
+  {
+   "arm": "p1500_s16",
+   "seed": 1,
+   "human": 6.2233,
+   "qwen25_3b": 6.1575,
+   "llama31_8b": 6.6563,
+   "gemma3_4b": 5.8541
+  },
+  {
+   "arm": "p1500_s16",
+   "seed": 2,
+   "human": 6.2263,
+   "qwen25_3b": 6.1588,
+   "llama31_8b": 6.6508,
+   "gemma3_4b": 5.8529
+  },
+  {
+   "arm": "p1500_s16",
+   "seed": 3,
+   "human": 6.2345,
+   "qwen25_3b": 6.1687,
+   "llama31_8b": 6.6561,
+   "gemma3_4b": 5.8672
+  },
+  {
+   "arm": "p1500_s16",
+   "seed": 4,
+   "human": 6.2257,
+   "qwen25_3b": 6.1572,
+   "llama31_8b": 6.6487,
+   "gemma3_4b": 5.8467
+  },
+  {
+   "arm": "p1500_s16",
+   "seed": 5,
+   "human": 6.2295,
+   "qwen25_3b": 6.1609,
+   "llama31_8b": 6.651,
+   "gemma3_4b": 5.859
+  },
+  {
+   "arm": "p1500_s16",
+   "seed": 6,
+   "human": 6.218,
+   "qwen25_3b": 6.164,
+   "llama31_8b": 6.6492,
+   "gemma3_4b": 5.8405
+  },
+  {
+   "arm": "p1500_s16",
+   "seed": 7,
+   "human": 6.223,
+   "qwen25_3b": 6.1548,
+   "llama31_8b": 6.6543,
+   "gemma3_4b": 5.8435
+  },
+  {
+   "arm": "p6k_copies4",
+   "seed": 0,
+   "human": 6.2584,
+   "qwen25_3b": 6.1972,
+   "llama31_8b": 6.7058,
+   "gemma3_4b": 5.8871
+  },
+  {
+   "arm": "p6k_copies4",
+   "seed": 1,
+   "human": 6.2623,
+   "qwen25_3b": 6.2013,
+   "llama31_8b": 6.7059,
+   "gemma3_4b": 5.8872
+  },
+  {
+   "arm": "p6k_copies4",
+   "seed": 2,
+   "human": 6.2656,
+   "qwen25_3b": 6.1967,
+   "llama31_8b": 6.7087,
+   "gemma3_4b": 5.891
+  },
+  {
+   "arm": "p6k_copies4",
+   "seed": 3,
+   "human": 6.2677,
+   "qwen25_3b": 6.1966,
+   "llama31_8b": 6.7115,
+   "gemma3_4b": 5.8963
+  },
+  {
+   "arm": "p6k_copies4",
+   "seed": 4,
+   "human": 6.2633,
+   "qwen25_3b": 6.1949,
+   "llama31_8b": 6.7034,
+   "gemma3_4b": 5.8827
+  },
+  {
+   "arm": "p6k_copies4",
+   "seed": 5,
+   "human": 6.2752,
+   "qwen25_3b": 6.1991,
+   "llama31_8b": 6.7091,
+   "gemma3_4b": 5.9021
+  },
+  {
+   "arm": "p6k_copies4",
+   "seed": 6,
+   "human": 6.2666,
+   "qwen25_3b": 6.2047,
+   "llama31_8b": 6.7084,
+   "gemma3_4b": 5.8838
+  },
+  {
+   "arm": "p6k_copies4",
+   "seed": 7,
+   "human": 6.2629,
+   "qwen25_3b": 6.1965,
+   "llama31_8b": 6.7063,
+   "gemma3_4b": 5.8779
+  },
+  {
+   "arm": "b_p24k_s1",
+   "seed": 0,
+   "human": 6.2364,
+   "qwen25_3b": 6.389,
+   "llama31_8b": 6.5381,
+   "gemma3_4b": 5.8853
+  },
+  {
+   "arm": "b_p24k_s1",
+   "seed": 1,
+   "human": 6.2296,
+   "qwen25_3b": 6.3898,
+   "llama31_8b": 6.5342,
+   "gemma3_4b": 5.8518
+  },
+  {
+   "arm": "b_p24k_s1",
+   "seed": 2,
+   "human": 6.2376,
+   "qwen25_3b": 6.3975,
+   "llama31_8b": 6.5414,
+   "gemma3_4b": 5.8673
+  },
+  {
+   "arm": "b_p24k_s1",
+   "seed": 3,
+   "human": 6.2288,
+   "qwen25_3b": 6.3881,
+   "llama31_8b": 6.5331,
+   "gemma3_4b": 5.8546
+  },
+  {
+   "arm": "b_p24k_s1",
+   "seed": 4,
+   "human": 6.2457,
+   "qwen25_3b": 6.4002,
+   "llama31_8b": 6.5431,
+   "gemma3_4b": 5.8683
+  },
+  {
+   "arm": "b_p24k_s1",
+   "seed": 5,
+   "human": 6.2295,
+   "qwen25_3b": 6.3928,
+   "llama31_8b": 6.5342,
+   "gemma3_4b": 5.8738
+  },
+  {
+   "arm": "b_p24k_s1",
+   "seed": 6,
+   "human": 6.2348,
+   "qwen25_3b": 6.3983,
+   "llama31_8b": 6.5381,
+   "gemma3_4b": 5.8673
+  },
+  {
+   "arm": "b_p24k_s1",
+   "seed": 7,
+   "human": 6.2284,
+   "qwen25_3b": 6.3963,
+   "llama31_8b": 6.5279,
+   "gemma3_4b": 5.8749
+  },
+  {
+   "arm": "mix_ab",
+   "seed": 0,
+   "human": 6.2221,
+   "qwen25_3b": 6.212,
+   "llama31_8b": 6.5604,
+   "gemma3_4b": 5.8227
+  },
+  {
+   "arm": "mix_ab",
+   "seed": 1,
+   "human": 6.2051,
+   "qwen25_3b": 6.2084,
+   "llama31_8b": 6.5508,
+   "gemma3_4b": 5.805
+  },
+  {
+   "arm": "mix_ab",
+   "seed": 2,
+   "human": 6.2202,
+   "qwen25_3b": 6.2162,
+   "llama31_8b": 6.5631,
+   "gemma3_4b": 5.8175
+  },
+  {
+   "arm": "mix_ab",
+   "seed": 3,
+   "human": 6.2055,
+   "qwen25_3b": 6.2098,
+   "llama31_8b": 6.5496,
+   "gemma3_4b": 5.8015
+  },
+  {
+   "arm": "mix_ab",
+   "seed": 4,
+   "human": 6.2266,
+   "qwen25_3b": 6.2193,
+   "llama31_8b": 6.5534,
+   "gemma3_4b": 5.8258
+  },
+  {
+   "arm": "mix_ab",
+   "seed": 5,
+   "human": 6.2174,
+   "qwen25_3b": 6.2184,
+   "llama31_8b": 6.554,
+   "gemma3_4b": 5.829
+  },
+  {
+   "arm": "mix_ab",
+   "seed": 6,
+   "human": 6.2167,
+   "qwen25_3b": 6.2183,
+   "llama31_8b": 6.5519,
+   "gemma3_4b": 5.8078
+  },
+  {
+   "arm": "mix_ab",
+   "seed": 7,
+   "human": 6.2068,
+   "qwen25_3b": 6.2039,
+   "llama31_8b": 6.5495,
+   "gemma3_4b": 5.7995
+  },
+  {
+   "arm": "split_aa",
+   "seed": 0,
+   "human": 6.2073,
+   "qwen25_3b": 6.1413,
+   "llama31_8b": 6.6366,
+   "gemma3_4b": 5.837
+  },
+  {
+   "arm": "split_aa",
+   "seed": 1,
+   "human": 6.1991,
+   "qwen25_3b": 6.1328,
+   "llama31_8b": 6.6323,
+   "gemma3_4b": 5.8256
+  },
+  {
+   "arm": "split_aa",
+   "seed": 2,
+   "human": 6.2105,
+   "qwen25_3b": 6.14,
+   "llama31_8b": 6.6387,
+   "gemma3_4b": 5.8353
+  },
+  {
+   "arm": "split_aa",
+   "seed": 3,
+   "human": 6.2048,
+   "qwen25_3b": 6.1366,
+   "llama31_8b": 6.6391,
+   "gemma3_4b": 5.8339
+  },
+  {
+   "arm": "split_aa",
+   "seed": 4,
+   "human": 6.2097,
+   "qwen25_3b": 6.1444,
+   "llama31_8b": 6.6326,
+   "gemma3_4b": 5.8269
+  },
+  {
+   "arm": "split_aa",
+   "seed": 5,
+   "human": 6.2027,
+   "qwen25_3b": 6.1392,
+   "llama31_8b": 6.6357,
+   "gemma3_4b": 5.8317
+  },
+  {
+   "arm": "split_aa",
+   "seed": 6,
+   "human": 6.2108,
+   "qwen25_3b": 6.1462,
+   "llama31_8b": 6.6358,
+   "gemma3_4b": 5.8349
+  },
+  {
+   "arm": "split_aa",
+   "seed": 7,
+   "human": 6.1985,
+   "qwen25_3b": 6.1376,
+   "llama31_8b": 6.6378,
+   "gemma3_4b": 5.822
+  },
+  {
+   "arm": "human",
+   "seed": 0,
+   "human": 5.9894,
+   "qwen25_3b": 6.5777,
+   "llama31_8b": 6.7845,
+   "gemma3_4b": 5.9137
+  },
+  {
+   "arm": "human",
+   "seed": 1,
+   "human": 5.9803,
+   "qwen25_3b": 6.5621,
+   "llama31_8b": 6.7631,
+   "gemma3_4b": 5.9003
+  },
+  {
+   "arm": "human",
+   "seed": 2,
+   "human": 5.9904,
+   "qwen25_3b": 6.5677,
+   "llama31_8b": 6.7778,
+   "gemma3_4b": 5.9219
+  },
+  {
+   "arm": "human",
+   "seed": 3,
+   "human": 5.9825,
+   "qwen25_3b": 6.5566,
+   "llama31_8b": 6.7722,
+   "gemma3_4b": 5.8756
+  },
+  {
+   "arm": "human",
+   "seed": 4,
+   "human": 6.0021,
+   "qwen25_3b": 6.5773,
+   "llama31_8b": 6.7751,
+   "gemma3_4b": 5.9139
+  },
+  {
+   "arm": "human",
+   "seed": 5,
+   "human": 5.9901,
+   "qwen25_3b": 6.5605,
+   "llama31_8b": 6.7705,
+   "gemma3_4b": 5.9011
+  },
+  {
+   "arm": "human",
+   "seed": 6,
+   "human": 5.9944,
+   "qwen25_3b": 6.5718,
+   "llama31_8b": 6.7788,
+   "gemma3_4b": 5.9076
+  },
+  {
+   "arm": "human",
+   "seed": 7,
+   "human": 5.9859,
+   "qwen25_3b": 6.5663,
+   "llama31_8b": 6.7727,
+   "gemma3_4b": 5.9148
+  }
+ ],
+ "failed_preconditions": [],
+ "schema_violations": [],
+ "unfalsifiable_preconditions": [],
+ "undischarged_commitments": [],
+ "uncontrolled_preconditions": [
+  "every run finished 375 steps",
+  "step-0 loss is the same for every arm of a seed, near ln 50,257 = 10.82",
+  "pools hold the chunks the card says",
+  "the human arm wins on human text and loses on qwen25_3b text, in every seed",
+  "split_aa trains like p24k_s1 on both targets",
+  "\u00a73 commitment sources",
+  "\u00a73 commitment formula",
+  "\u00a73 commitment dose",
+  "\u00a73 commitment arms"
+ ],
+ "waived_controls": {},
+ "control_policy": "warn",
+ "instrument": {
+  "verdict_sha256": "3027d5a29593",
+  "verdict_path": "verdict.py",
+  "vendored": false,
+  "prereg_sha256": "9dc8a1f22513"
+ }
+}

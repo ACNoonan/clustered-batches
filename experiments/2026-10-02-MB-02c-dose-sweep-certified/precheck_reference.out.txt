@@ -1,0 +1,1 @@
+fam8 identical copies vs matched reference: 8.018 ± 0.042 (MB-02b, 64 distinct of 200: 8.195)

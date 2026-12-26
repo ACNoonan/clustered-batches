@@ -1,0 +1,18 @@
+{
+  "ckpt": "../data/mb03b_ckpts/seed2_ckpt_1500.pt",
+  "corpus": "pg19",
+  "conditions": [
+    "pg19_DOC",
+    "pg19_AUTH"
+  ],
+  "config": {
+    "ckpt": "../data/mb03b_ckpts/seed2_ckpt_1500.pt",
+    "corpus": "pg19",
+    "out": "../runs/pg19_seed2_ckpt_1500",
+    "n_clusters": 128,
+    "meas_seed": 212,
+    "math_sdpa": true,
+    "smoke": false
+  },
+  "seconds": 108.16866397857666
+}

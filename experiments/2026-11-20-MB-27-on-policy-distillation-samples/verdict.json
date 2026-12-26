@@ -1,0 +1,108 @@
+{
+ "id": "MB-27",
+ "repo": "minibatch-design-effect",
+ "status": "confirmed",
+ "confidence": "pre-registered-confirmatory",
+ "date": "2026-11-22",
+ "insight": "In on-policy distillation a prompt's 8 student samples repeat a shared lesson: DEFF 1.21 for the score-function gradient, so 8 samples are worth 6.6 prompts",
+ "preconditions": {
+  "passed": 8,
+  "of": 8,
+  "could_have_failed": "1 raw score reproduces MB-21: tokenisation, template, weights or row mapping differ from MB-21's run: cosines near 0, or a raw rho away from 0"
+ },
+ "verdict": "primary DEFF 1.2132 (1.1980 to 1.2297) against [0.9, 1.1]: EFFECT",
+ "inconclusive": false,
+ "components": {
+  "primary": "EFFECT"
+ },
+ "evidence_sample": [
+  {
+   "raw mean": {
+    "rho": -0.00010710288785308385,
+    "deff": 0.9992502797850285,
+    "ci95": [
+     0.9975063049964485,
+     1.0118497345349189
+    ],
+    "worth_of_8": 8.006002261736732
+   }
+  },
+  {
+   "raw sum": {
+    "rho": 0.000643143066898945,
+    "deff": 1.0045020014682926,
+    "ci95": [
+     0.9973294825538597,
+     1.012385901989674
+    ],
+    "worth_of_8": 7.964145405689888
+   }
+  },
+  {
+   "sf mean": {
+    "rho": 0.0002452999951572389,
+    "deff": 1.0017170999661007,
+    "ci95": [
+     1.0001192638266925,
+     1.2279894471596227
+    ],
+    "worth_of_8": 7.986286747296946
+   }
+  },
+  {
+   "sf sum": {
+    "rho": 0.030453026316993606,
+    "deff": 1.2131711842189552,
+    "ci95": [
+     1.1979584095577664,
+     1.2297232616062816
+    ],
+    "worth_of_8": 6.594287849946283
+   }
+  },
+  {
+   "an mean": {
+    "rho": 0.05100875281087582,
+    "deff": 1.3570612696761308,
+    "ci95": [
+     1.1531176659338236,
+     2.0511073976844676
+    ],
+    "worth_of_8": 5.895091237781208
+   }
+  },
+  {
+   "an sum": {
+    "rho": 0.14276243816723092,
+    "deff": 1.9993370671706163,
+    "ci95": [
+     1.9611872451031347,
+     2.0385619892781848
+    ],
+    "worth_of_8": 4.001326305284425
+   }
+  }
+ ],
+ "failed_preconditions": [],
+ "schema_violations": [],
+ "unfalsifiable_preconditions": [],
+ "undischarged_commitments": [],
+ "uncontrolled_preconditions": [
+  "1 raw score reproduces MB-21",
+  "2 shuffled groups read 0, copies read 1",
+  "3 teacher reads the right tokens",
+  "4 sampled KL equals analytic KL",
+  "5 sibling inner products agree across forms",
+  "6 planted share recovered; the two forms agree on a tiny model (opd.py --selftest, run in the job)",
+  "\u00a73 commitment primary",
+  "\u00a73 commitment reported"
+ ],
+ "waived_controls": {},
+ "control_policy": "warn",
+ "instrument": {
+  "verdict_sha256": "3027d5a29593",
+  "verdict_path": "verdict.py",
+  "vendored": true,
+  "prereg_sha256": "9dc8a1f22513"
+ }
+}

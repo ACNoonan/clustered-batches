@@ -1,0 +1,43 @@
+{
+  "gen": "gpu-jobs/mb-athena-gen/runs/gen4",
+  "arm": "p6k_s4",
+  "sources": [
+    "qwen25_3b"
+  ],
+  "require": [],
+  "n_prompts": 6000,
+  "samples": 4,
+  "copies": 1,
+  "min_samples": 0,
+  "eval": "gpu-jobs/mb-athena-gen/runs/eval",
+  "eval_sources": [
+    "human",
+    "qwen25_3b",
+    "llama31_8b",
+    "gemma3_4b"
+  ],
+  "val_n": 1024,
+  "eval_every": 25,
+  "seed": 1,
+  "lr": 0.0003,
+  "warmup": 100,
+  "out": "../runs/b/p6k_s4_s1",
+  "device": "cuda",
+  "chunks": 24000,
+  "steps": 375,
+  "distinct_chunks": 24000,
+  "prompts": 6000,
+  "first_prompts": [
+    9255,
+    26678,
+    12018,
+    12865,
+    19319
+  ],
+  "val_chunks": {
+    "human": 984,
+    "qwen25_3b": 979,
+    "llama31_8b": 984,
+    "gemma3_4b": 937
+  }
+}

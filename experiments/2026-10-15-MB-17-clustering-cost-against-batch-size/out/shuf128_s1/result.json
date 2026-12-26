@@ -1,0 +1,11 @@
+{
+  "arm": "shuf",
+  "B": 128,
+  "m": 8,
+  "seed": 1,
+  "steps_run": 1150,
+  "train_seconds": 839.4,
+  "steps_to_target": {
+    "5.1907": 1120.17118915534
+  }
+}

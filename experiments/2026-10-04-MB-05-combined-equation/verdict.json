@@ -1,0 +1,154 @@
+{
+ "id": "MB-05",
+ "repo": "minibatch-design-effect",
+ "status": "confirmed",
+ "confidence": "pre-registered-confirmatory",
+ "date": "2026-10-05",
+ "insight": "A batch's worth in independent tokens follows one equation: the within-sequence factor times the chunk-level design effect predicted nine measured batches from earlier experiments' numbers, and token gradients correlate more at short range than at long range.",
+ "preconditions": {
+  "passed": 4,
+  "of": 4,
+  "could_have_failed": "exactness < 1e-4: per-token vmap, chunking or the one-position head wrong => relative error far above 1e-4"
+ },
+ "verdict": "COMBINED-HOLDS \u00b7 FADES",
+ "inconclusive": false,
+ "components": {
+  "A: within 7.5% (need >= 7 of 9)": 9,
+  "A: largest |miss|": 0.034,
+  "B: pooled near - far": 0.00142,
+  "B: pooled SE": 0.00015,
+  "B: pooled 95% CI": [
+   0.00112,
+   0.00172
+  ],
+  "B: positive (need >= 7 of 9)": 7
+ },
+ "evidence_sample": [
+  {
+   "unit": "mb01_seed0_0",
+   "measured": 1.7569,
+   "predicted": 1.7743,
+   "miss": -0.0098,
+   "vs_chunks_only": 0.428,
+   "vs_tokens_only": 0.218,
+   "near": 0.00315,
+   "far": 0.00351,
+   "diff": -0.00035,
+   "diff_se": 0.00052
+  },
+  {
+   "unit": "mb01_seed0_100",
+   "measured": 1.6963,
+   "predicted": 1.756,
+   "miss": -0.034,
+   "vs_chunks_only": 0.279,
+   "vs_tokens_only": 0.282,
+   "near": 0.00138,
+   "far": 0.00224,
+   "diff": -0.00086,
+   "diff_se": 0.00042
+  },
+  {
+   "unit": "mb01_seed0_500",
+   "measured": 1.4808,
+   "predicted": 1.4846,
+   "miss": -0.0026,
+   "vs_chunks_only": 0.212,
+   "vs_tokens_only": 0.218,
+   "near": 0.00306,
+   "far": 0.0013,
+   "diff": 0.00176,
+   "diff_se": 0.00053
+  },
+  {
+   "unit": "mb01_seed0_1500",
+   "measured": 1.3675,
+   "predicted": 1.3653,
+   "miss": 0.0016,
+   "vs_chunks_only": 0.157,
+   "vs_tokens_only": 0.183,
+   "near": 0.00313,
+   "far": 0.0008,
+   "diff": 0.00233,
+   "diff_se": 0.00044
+  },
+  {
+   "unit": "mb01_seed0_5000",
+   "measured": 1.2803,
+   "predicted": 1.2956,
+   "miss": -0.0118,
+   "vs_chunks_only": 0.099,
+   "vs_tokens_only": 0.151,
+   "near": 0.00279,
+   "far": 0.00083,
+   "diff": 0.00196,
+   "diff_se": 0.00041
+  },
+  {
+   "unit": "mb01b_seed1_1500",
+   "measured": 1.3837,
+   "predicted": 1.3784,
+   "miss": 0.0039,
+   "vs_chunks_only": 0.171,
+   "vs_tokens_only": 0.187,
+   "near": 0.00333,
+   "far": 0.0013,
+   "diff": 0.00203,
+   "diff_se": 0.00049
+  },
+  {
+   "unit": "mb01b_seed1_5000",
+   "measured": 1.2887,
+   "predicted": 1.2996,
+   "miss": -0.0084,
+   "vs_chunks_only": 0.104,
+   "vs_tokens_only": 0.158,
+   "near": 0.00236,
+   "far": 0.0009,
+   "diff": 0.00146,
+   "diff_se": 0.00037
+  },
+  {
+   "unit": "mb01b_seed2_1500",
+   "measured": 1.3555,
+   "predicted": 1.3641,
+   "miss": -0.0063,
+   "vs_chunks_only": 0.151,
+   "vs_tokens_only": 0.17,
+   "near": 0.00458,
+   "far": 0.00114,
+   "diff": 0.00344,
+   "diff_se": 0.00058
+  },
+  {
+   "unit": "mb01b_seed2_5000",
+   "measured": 1.2932,
+   "predicted": 1.294,
+   "miss": -0.0007,
+   "vs_chunks_only": 0.113,
+   "vs_tokens_only": 0.162,
+   "near": 0.00145,
+   "far": 0.00043,
+   "diff": 0.00102,
+   "diff_se": 0.00039
+  }
+ ],
+ "failed_preconditions": [],
+ "schema_violations": [],
+ "unfalsifiable_preconditions": [],
+ "undischarged_commitments": [],
+ "uncontrolled_preconditions": [
+  "exactness < 1e-4",
+  "identical copies DEFF within 16 \u00b1 10%",
+  "random groups |rho| < 0.01 in every bin",
+  "\u00a73 commitment units"
+ ],
+ "waived_controls": {},
+ "control_policy": "warn",
+ "instrument": {
+  "verdict_sha256": "3027d5a29593",
+  "verdict_path": "verdict.py",
+  "vendored": false,
+  "prereg_sha256": "9dc8a1f22513"
+ }
+}

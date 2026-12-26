@@ -1,0 +1,8 @@
+# MB-03 step-0 instrument checks, untrained model, 2026-10-02 (no training, no MB-03 outcome)
+## 5 random-group sets + identical copies at K=300 (scratchpad check_mb03_controls.py)
+X DEFF 7.208  block se 0.480 523s
+
+## 20 random-group sets + per-chunk gradient tails (scratchpad check_mb03_tails.py)
+20 sets: mean +0.0001  se_of_mean 0.0020  sd_per_set 0.0090
+per-chunk |g|^2 quantiles 50/90/99/max: 31.4 41.3 141 950 ; max/median 30.2 ; top-5 of 512 share of sum 0.107
+top chunks: indented letter text, a table of contents with page numbers, an indented citation

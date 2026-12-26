@@ -1,0 +1,281 @@
+{
+ "rows": [
+  {
+   "kind": "raw",
+   "norm": "mean",
+   "rho": -0.00010710288785308385,
+   "rho_ci95": [
+    -0.0003562421433644866,
+    0.001692819219274104
+   ],
+   "rho_se": 0.0006078814547882769,
+   "deff": 0.9992502797850285,
+   "deff_ci95": [
+    0.9975063049964485,
+    1.0118497345349189
+   ],
+   "worth_of_8": 8.006002261736732,
+   "s": -7.389301036188447e-05,
+   "s_strangers": 3.320632099832549e-05,
+   "c": -0.05913414913303518,
+   "M2": 800.267154409205,
+   "Gx": 0.02657392801372857
+  },
+  {
+   "kind": "raw",
+   "norm": "sum",
+   "rho": 0.000643143066898945,
+   "rho_ci95": [
+    -0.00038150249230576433,
+    0.0017694145699534336
+   ],
+   "rho_se": 0.000554024359299579,
+   "deff": 1.0045020014682926,
+   "deff_ci95": [
+    0.9973294825538597,
+    1.012385901989674
+   ],
+   "worth_of_8": 7.964145405689888,
+   "s": 0.0006365534882098519,
+   "s_strangers": -6.593819458362172e-06,
+   "c": 10816.137085570808,
+   "M2": 16991717.56326165,
+   "Gx": -112.04031789962895
+  },
+  {
+   "kind": "sf",
+   "norm": "mean",
+   "rho": 0.0002452999951572389,
+   "rho_ci95": [
+    1.7037689527497623e-05,
+    0.03256992102280325
+   ],
+   "rho_se": 0.013527069865776176,
+   "deff": 1.0017170999661007,
+   "deff_ci95": [
+    1.0001192638266925,
+    1.2279894471596227
+   ],
+   "worth_of_8": 7.986286747296946,
+   "s": 0.00033444712715710443,
+   "s_strangers": 8.916900515639856e-05,
+   "c": 48.31206550521792,
+   "M2": 144453.5221931317,
+   "Gx": 12.880776865299294
+  },
+  {
+   "kind": "sf",
+   "norm": "sum",
+   "rho": 0.030453026316993606,
+   "rho_ci95": [
+    0.028279772793966634,
+    0.032817608800897395
+   ],
+   "rho_se": 0.0011483246467737264,
+   "deff": 1.2131711842189552,
+   "deff_ci95": [
+    1.1979584095577664,
+    1.2297232616062816
+   ],
+   "worth_of_8": 6.594287849946283,
+   "s": 0.03496747005886797,
+   "s_strangers": 0.00465624035184742,
+   "c": 5045062.172764669,
+   "M2": 144278730.03884107,
+   "Gx": 671796.4447201523
+  },
+  {
+   "kind": "an",
+   "norm": "mean",
+   "rho": 0.05100875281087582,
+   "rho_ci95": [
+    0.021873952276260523,
+    0.15015819966920962
+   ],
+   "rho_se": 0.05000142002025313,
+   "deff": 1.3570612696761308,
+   "deff_ci95": [
+    1.1531176659338236,
+    2.0511073976844676
+   ],
+   "worth_of_8": 5.895091237781208,
+   "s": 0.05905309868701715,
+   "s_strangers": 0.008476733478805391,
+   "c": 52.07945343384588,
+   "M2": 881.9089021876437,
+   "Gx": 7.475706716430508
+  },
+  {
+   "kind": "an",
+   "norm": "sum",
+   "rho": 0.14276243816723092,
+   "rho_ci95": [
+    0.1373124635861621,
+    0.14836599846831214
+   ],
+   "rho_se": 0.002862082185566646,
+   "deff": 1.9993370671706163,
+   "deff_ci95": [
+    1.9611872451031347,
+    2.0385619892781848
+   ],
+   "worth_of_8": 4.001326305284425,
+   "s": 0.16192831092273835,
+   "s_strangers": 0.022357714604258467,
+   "c": 4775679.344877924,
+   "M2": 29492553.325999722,
+   "Gx": 659386.0902135756
+  }
+ ],
+ "primary": {
+  "kind": "sf",
+  "norm": "sum",
+  "rho": 0.030453026316993606,
+  "rho_ci95": [
+   0.028279772793966634,
+   0.032817608800897395
+  ],
+  "rho_se": 0.0011483246467737264,
+  "deff": 1.2131711842189552,
+  "deff_ci95": [
+   1.1979584095577664,
+   1.2297232616062816
+  ],
+  "worth_of_8": 6.594287849946283,
+  "s": 0.03496747005886797,
+  "s_strangers": 0.00465624035184742,
+  "c": 5045062.172764669,
+  "M2": 144278730.03884107,
+  "Gx": 671796.4447201523
+ },
+ "prompts": 512,
+ "preconditions": {
+  "1 raw score reproduces MB-21": {
+   "passed": true,
+   "observed": {
+    "rows_compared": 3040,
+    "cos_min": 0.9513364438996437,
+    "cos_median": 0.9985257934256515,
+    "logprob_max_err": 0.011612415313720703,
+    "rho": -0.00010710288785308385,
+    "rho_se": 0.0006640265035060064
+   },
+   "would_fail_if": "tokenisation, template, weights or row mapping differ from MB-21's run: cosines near 0, or a raw rho away from 0"
+  },
+  "2 shuffled groups read 0, copies read 1": {
+   "passed": true,
+   "observed": {
+    "max_abs_z": 1.1799705546176387,
+    "n": 6
+   },
+   "would_fail_if": "the estimator reads a prompt-level share where rows were shuffled across prompts (nothing sums to zero here, so this has teeth for all three gradients)"
+  },
+  "3 teacher reads the right tokens": {
+   "passed": true,
+   "observed": {
+    "teacher_logp_per_token": -0.5021468575384275,
+    "student_logp_per_token": -0.30430242165786486,
+    "first_samples_right_prompt": -0.4683172548539005,
+    "first_samples_wrong_prompt": -0.8216829753364436,
+    "share_right_above_wrong": 1.0
+   },
+   "would_fail_if": "the teacher's positions are misaligned or it sees the wrong prompt: its log-probability of a sample is no higher under the sample's own prompt"
+  },
+  "4 sampled KL equals analytic KL": {
+   "passed": true,
+   "observed": {
+    "kl_sampled_per_token": 0.19784443731982115,
+    "kl_analytic_per_token": 0.19803826507583155,
+    "z_difference": -0.320639553302671,
+    "weight_sd_per_token": 0.8570511346733838
+   },
+   "would_fail_if": "the samples are not draws from the student as evaluated here, or the two distributions are misaligned: the two KL estimates differ"
+  },
+  "5 sibling inner products agree across forms": {
+   "passed": true,
+   "observed": {
+    "z_aa_vs_0": 37.02437007218836,
+    "z_sa_vs_0": 33.72677977089764,
+    "z_ss_vs_0": 24.987110503491273,
+    "z_sa_minus_aa": 1.7266792256081513,
+    "z_ss_minus_aa": 1.879597843531879,
+    "sa_over_aa": 1.0231381454700799,
+    "ss_over_aa": 1.0564072267912747
+   },
+   "would_fail_if": "a sign error (the cross product goes negative) or wrong student positions in one form (the three products differ); it does not test the teacher"
+  }
+ },
+ "check": {
+  "prompts": 512,
+  "samples": 4096,
+  "1_raw": {
+   "rows_compared": 3040,
+   "cos_min": 0.9513364438996437,
+   "cos_median": 0.9985257934256515,
+   "logprob_max_err": 0.011612415313720703,
+   "rho": -0.00010710288785308385,
+   "rho_se": 0.0006640265035060064
+  },
+  "2_controls": {
+   "raw": {
+    "mean": {
+     "shuffled": 1.003760165625241e-06,
+     "shuffled_se": 0.0001943338889719722,
+     "copies": 1.0000000000000002
+    },
+    "sum": {
+     "shuffled": 0.00024288875258965392,
+     "shuffled_se": 0.00022455985750966125,
+     "copies": 1.0
+    }
+   },
+   "sf": {
+    "mean": {
+     "shuffled": -5.113193133925427e-05,
+     "shuffled_se": 0.000237663755181864,
+     "copies": 1.0000000000000002
+    },
+    "sum": {
+     "shuffled": 0.00031581370508714375,
+     "shuffled_se": 0.00026764541187172336,
+     "copies": 1.0
+    }
+   },
+   "an": {
+    "mean": {
+     "shuffled": -5.004407486288436e-05,
+     "shuffled_se": 0.0003426026014631466,
+     "copies": 1.0
+    },
+    "sum": {
+     "shuffled": 3.647891681628467e-05,
+     "shuffled_se": 0.000296660313593336,
+     "copies": 1.0000000000000002
+    }
+   }
+  },
+  "3_teacher": {
+   "teacher_logp_per_token": -0.5021468575384275,
+   "student_logp_per_token": -0.30430242165786486,
+   "first_samples_right_prompt": -0.4683172548539005,
+   "first_samples_wrong_prompt": -0.8216829753364436,
+   "share_right_above_wrong": 1.0
+  },
+  "4_kl": {
+   "kl_sampled_per_token": 0.19784443731982115,
+   "kl_analytic_per_token": 0.19803826507583155,
+   "z_difference": -0.320639553302671,
+   "weight_sd_per_token": 0.8570511346733838
+  },
+  "5_identity": {
+   "z_aa_vs_0": 37.02437007218836,
+   "z_sa_vs_0": 33.72677977089764,
+   "z_ss_vs_0": 24.987110503491273,
+   "z_sa_minus_aa": 1.7266792256081513,
+   "z_ss_minus_aa": 1.879597843531879,
+   "sa_over_aa": 1.0231381454700799,
+   "ss_over_aa": 1.0564072267912747
+  }
+ },
+ "label": "EFFECT"
+}

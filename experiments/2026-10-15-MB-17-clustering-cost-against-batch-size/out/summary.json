@@ -1,0 +1,152 @@
+{
+  "row": {
+    "label": "PARTIAL",
+    "F": 0.4638770401150895,
+    "F_ci95": [
+      0.41993410980981,
+      0.5078199704203691
+    ],
+    "E": {
+      "32": 0.2114684906355025,
+      "128": 0.15748211299898482,
+      "512": 0.09809537751360242
+    },
+    "E_se": {
+      "32": 0.003427012324074258,
+      "128": 0.0026277874200879197,
+      "512": 0.0029458944227517356
+    },
+    "E_per_seed": {
+      "32": [
+        0.22014438916514356,
+        0.2103616847776153,
+        0.2040355556561293,
+        0.20421938668779394,
+        0.21858143689083032
+      ],
+      "128": [
+        0.16329920713067847,
+        0.16251203097582634,
+        0.15226808358147315,
+        0.1504279733818874,
+        0.15890326992505877
+      ],
+      "512": [
+        0.10372425806215468,
+        0.08931108269706556,
+        0.09281686515340781,
+        0.10311530266514346,
+        0.1015093789902406
+      ]
+    },
+    "P_noise_only": {
+      "32": 0.2553718229969637,
+      "128": 0.12135948213667325,
+      "512": 0.0391596696200307
+    },
+    "P_shrink": 0.15334373683229843,
+    "S_min": 755.7883605859507,
+    "B_crit": 54.936100140705896,
+    "fit_residual_pct": {
+      "16": -2.0166251894864984,
+      "32": 4.3819089591910165,
+      "64": 6.969286755009363,
+      "128": 3.193438082654887,
+      "256": -4.741606849963798,
+      "512": -13.293903177373556
+    },
+    "shuf_mean_steps": {
+      "16": 3283.2195028516426,
+      "32": 2143.263709507173,
+      "64": 1502.4257539678877,
+      "128": 1114.6582332294668,
+      "256": 874.4492963983379,
+      "512": 725.6279232775477
+    },
+    "copies_over_shuf_half": {
+      "32": 0.9915726740497675,
+      "128": 0.9994642639333672,
+      "512": 1.001756415449381
+    },
+    "pseudo_over_shuf": 0.9987081575555998,
+    "checks": {
+      "every_run_met_target": true,
+      "ladder_falls": true,
+      "copies_train_like_half": true,
+      "random_groups_free": true
+    }
+  },
+  "step0_max_difference": 0.0,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "shuf16_s0": true,
+  "shuf16_s1": true,
+  "shuf16_s2": true,
+  "shuf16_s3": true,
+  "shuf16_s4": true,
+  "shuf32_s0": true,
+  "shuf32_s1": true,
+  "shuf32_s2": true,
+  "shuf32_s3": true,
+  "shuf32_s4": true,
+  "shuf64_s0": true,
+  "shuf64_s1": true,
+  "shuf64_s2": true,
+  "shuf64_s3": true,
+  "shuf64_s4": true,
+  "shuf128_s0": true,
+  "shuf128_s1": true,
+  "shuf128_s2": true,
+  "shuf128_s3": true,
+  "shuf128_s4": true,
+  "shuf256_s0": true,
+  "shuf256_s1": true,
+  "shuf256_s2": true,
+  "shuf256_s3": true,
+  "shuf256_s4": true,
+  "shuf512_s0": true,
+  "shuf512_s1": true,
+  "shuf512_s2": true,
+  "shuf512_s3": true,
+  "shuf512_s4": true,
+  "clus32_s0": true,
+  "clus32_s1": true,
+  "clus32_s2": true,
+  "clus32_s3": true,
+  "clus32_s4": true,
+  "clus128_s0": true,
+  "clus128_s1": true,
+  "clus128_s2": true,
+  "clus128_s3": true,
+  "clus128_s4": true,
+  "clus512_s0": true,
+  "clus512_s1": true,
+  "clus512_s2": true,
+  "clus512_s3": true,
+  "clus512_s4": true,
+  "copies32_s0": true,
+  "copies32_s1": true,
+  "copies32_s2": true,
+  "copies32_s3": true,
+  "copies32_s4": true,
+  "copies128_s0": true,
+  "copies128_s1": true,
+  "copies128_s2": true,
+  "copies128_s3": true,
+  "copies128_s4": true,
+  "copies512_s0": true,
+  "copies512_s1": true,
+  "copies512_s2": true,
+  "copies512_s3": true,
+  "copies512_s4": true,
+  "pseudo512_s0": true,
+  "pseudo512_s1": true,
+  "pseudo512_s2": true,
+  "pseudo512_s3": true,
+  "pseudo512_s4": true
+}

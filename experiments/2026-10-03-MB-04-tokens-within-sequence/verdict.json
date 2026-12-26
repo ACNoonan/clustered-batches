@@ -1,0 +1,240 @@
+{
+ "id": "MB-04",
+ "repo": "minibatch-design-effect",
+ "status": "null-result",
+ "confidence": "pre-registered-confirmatory",
+ "date": "2026-10-03",
+ "insight": "Tokens in one 128-token Wikipedia sequence are nearly independent for gradient purposes: a sequence's gradient-variance design effect is only 1.07-1.11 after training (1.44 untrained), so a sequence is worth about 115 of its 127 tokens, unlike chunks of one document.",
+ "preconditions": {
+  "passed": 13,
+  "of": 13,
+  "could_have_failed": "exactness < 1e-4 (per-token and one-token-per-sequence vs sequence gradient): per-token vmap, chunking or the one-position head wrong => relative error far above 1e-4 (0.456 when MPS ran out of memory)"
+ },
+ "verdict": "FLAT",
+ "inconclusive": false,
+ "components": {
+  "FADES (need >= 7 of 9)": 0,
+  "FLAT, CIs overlap (need >= 7 of 9)": 9,
+  "TIME-SERIES secondary (need >= 7 of 9)": 7,
+  "effective tokens per 127": {
+   "mb01_seed0_0": 88.1,
+   "mb01_seed0_100": 96.0,
+   "mb01_seed0_500": 104.5,
+   "mb01_seed0_1500": 109.9,
+   "mb01_seed0_5000": 114.2,
+   "mb01b_seed1_1500": 108.9,
+   "mb01b_seed1_5000": 114.1,
+   "mb01b_seed2_1500": 109.6,
+   "mb01b_seed2_5000": 114.1
+  }
+ },
+ "evidence_sample": [
+  {
+   "unit": "mb01_seed0_0",
+   "fades": false,
+   "overlap": true,
+   "time_series": false,
+   "rho_lag1": 0.0016,
+   "ci_lag1": [
+    -0.0018,
+    0.0054
+   ],
+   "rho_far": 0.0012,
+   "ci_far": [
+    -0.0002,
+    0.0025
+   ],
+   "deff_meas": 1.4419,
+   "deff_pred": 1.3722,
+   "cluster_extrap": 1.4679,
+   "eff_tokens": 88.0763
+  },
+  {
+   "unit": "mb01_seed0_100",
+   "fades": false,
+   "overlap": true,
+   "time_series": false,
+   "rho_lag1": 0.0043,
+   "ci_lag1": [
+    -0.0013,
+    0.0098
+   ],
+   "rho_far": 0.0007,
+   "ci_far": [
+    -0.0011,
+    0.0024
+   ],
+   "deff_meas": 1.3236,
+   "deff_pred": 1.255,
+   "cluster_extrap": 1.4117,
+   "eff_tokens": 95.9502
+  },
+  {
+   "unit": "mb01_seed0_500",
+   "fades": false,
+   "overlap": true,
+   "time_series": true,
+   "rho_lag1": 0.0025,
+   "ci_lag1": [
+    -0.004,
+    0.0097
+   ],
+   "rho_far": 0.0001,
+   "ci_far": [
+    -0.0009,
+    0.0013
+   ],
+   "deff_meas": 1.2153,
+   "deff_pred": 1.1988,
+   "cluster_extrap": 1.7973,
+   "eff_tokens": 104.4986
+  },
+  {
+   "unit": "mb01_seed0_1500",
+   "fades": false,
+   "overlap": true,
+   "time_series": true,
+   "rho_lag1": 0.0038,
+   "ci_lag1": [
+    -0.0031,
+    0.0102
+   ],
+   "rho_far": 0.0,
+   "ci_far": [
+    -0.0004,
+    0.0005
+   ],
+   "deff_meas": 1.1556,
+   "deff_pred": 1.1364,
+   "cluster_extrap": 1.665,
+   "eff_tokens": 109.9028
+  },
+  {
+   "unit": "mb01_seed0_5000",
+   "fades": false,
+   "overlap": true,
+   "time_series": true,
+   "rho_lag1": 0.0062,
+   "ci_lag1": [
+    -0.0005,
+    0.0133
+   ],
+   "rho_far": 0.0002,
+   "ci_far": [
+    -0.0002,
+    0.0006
+   ],
+   "deff_meas": 1.1119,
+   "deff_pred": 1.1043,
+   "cluster_extrap": 1.466,
+   "eff_tokens": 114.2196
+  },
+  {
+   "unit": "mb01b_seed1_1500",
+   "fades": false,
+   "overlap": true,
+   "time_series": true,
+   "rho_lag1": 0.0041,
+   "ci_lag1": [
+    -0.0023,
+    0.0108
+   ],
+   "rho_far": 0.0002,
+   "ci_far": [
+    -0.0003,
+    0.0006
+   ],
+   "deff_meas": 1.166,
+   "deff_pred": 1.1322,
+   "cluster_extrap": 1.9063,
+   "eff_tokens": 108.9167
+  },
+  {
+   "unit": "mb01b_seed1_5000",
+   "fades": false,
+   "overlap": true,
+   "time_series": true,
+   "rho_lag1": 0.0029,
+   "ci_lag1": [
+    -0.0036,
+    0.0098
+   ],
+   "rho_far": 0.0004,
+   "ci_far": [
+    0.0,
+    0.0008
+   ],
+   "deff_meas": 1.1133,
+   "deff_pred": 1.0848,
+   "cluster_extrap": 1.6155,
+   "eff_tokens": 114.0799
+  },
+  {
+   "unit": "mb01b_seed2_1500",
+   "fades": false,
+   "overlap": true,
+   "time_series": true,
+   "rho_lag1": 0.0003,
+   "ci_lag1": [
+    -0.0075,
+    0.0074
+   ],
+   "rho_far": 0.0002,
+   "ci_far": [
+    -0.0002,
+    0.0007
+   ],
+   "deff_meas": 1.1583,
+   "deff_pred": 1.0912,
+   "cluster_extrap": 1.6998,
+   "eff_tokens": 109.6406
+  },
+  {
+   "unit": "mb01b_seed2_5000",
+   "fades": false,
+   "overlap": true,
+   "time_series": true,
+   "rho_lag1": 0.0026,
+   "ci_lag1": [
+    -0.0034,
+    0.0089
+   ],
+   "rho_far": 0.0004,
+   "ci_far": [
+    0.0,
+    0.0008
+   ],
+   "deff_meas": 1.1133,
+   "deff_pred": 1.078,
+   "cluster_extrap": 1.3195,
+   "eff_tokens": 114.0789
+  }
+ ],
+ "failed_preconditions": [],
+ "schema_violations": [],
+ "unfalsifiable_preconditions": [],
+ "undischarged_commitments": [],
+ "uncontrolled_preconditions": [
+  "exactness < 1e-4 (per-token and one-token-per-sequence vs sequence gradient)",
+  "identical copies DEFF within 16 \u00b1 10%",
+  "random groups |rho| < 0.01 in every lag bin at T = 127",
+  "self-pairs rho = 1",
+  "\u00a73 commitment mb01_seed0_0",
+  "\u00a73 commitment mb01_seed0_100",
+  "\u00a73 commitment mb01_seed0_500",
+  "\u00a73 commitment mb01_seed0_1500",
+  "\u00a73 commitment mb01_seed0_5000",
+  "\u00a73 commitment mb01b_seed1_1500",
+  "\u00a73 commitment mb01b_seed1_5000",
+  "\u00a73 commitment mb01b_seed2_1500",
+  "\u00a73 commitment mb01b_seed2_5000"
+ ],
+ "waived_controls": {},
+ "control_policy": "warn",
+ "instrument": {
+  "verdict_sha256": "3027d5a29593",
+  "verdict_path": "verdict.py",
+  "vendored": false,
+  "prereg_sha256": "9dc8a1f22513"
+ }
+}

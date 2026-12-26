@@ -1,0 +1,1 @@
+{"tied": 0.0, "head": 2.8e-07, "rebuilt": 6.2e-17, "replay_diff": 2.8e-17, "replay": "stored 0.055803, grouped code 0.055803 (athena smoke, 2026-10-05/06)", "source": "gpu-harness .state/mb-athena-groups.smoke.log"}

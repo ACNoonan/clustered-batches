@@ -1,0 +1,8 @@
+:root{--bg:#fdfdfb;--fg:#1d1d1f;--muted:#5f6368;--rule:#e2e2dc;--code:#f3f3ee}
+@media (prefers-color-scheme:dark){:root{--bg:#141416;--fg:#e8e8e3;--muted:#a3a39b;--rule:#33332f;--code:#1f1f22}}
+body{background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,"Times New Roman",serif;max-width:46rem;margin:2.5rem auto;padding:0 16px}
+h1{font-size:1.9rem;line-height:1.25;margin-bottom:.2rem}.subtitle{font-size:1.2rem;color:var(--muted);margin-top:0}
+.author,.date{color:var(--muted);margin:.1rem 0}h2{margin-top:2.4rem;border-bottom:1px solid var(--rule);padding-bottom:.2rem}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:1rem 0;display:block;overflow-x:auto}
+th,td{border-bottom:1px solid var(--rule);padding:.35rem .5rem;text-align:left}th{font-weight:600}
+code{background:var(--code);padding:.05rem .3rem;border-radius:3px;font-size:.88em}math{font-size:1.05em}

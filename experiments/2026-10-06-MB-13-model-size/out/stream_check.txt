@@ -1,0 +1,1 @@
+replay MB-01b seed1 step5000: stored 0.055803  streaming code 0.055803  diff 1.1e-10 STREAM-PASS

@@ -1,0 +1,21 @@
+{
+  "ckpt": "../data/mb06_ckpts/mb02c_seed2_5000.pt",
+  "corpus": "dose",
+  "conditions": [
+    "dose_heldout",
+    "dose_fam1",
+    "dose_fam2",
+    "dose_fam4",
+    "dose_fam8"
+  ],
+  "config": {
+    "ckpt": "../data/mb06_ckpts/mb02c_seed2_5000.pt",
+    "corpus": "dose",
+    "out": "../runs/dose_mb02c_seed2_5000",
+    "n_clusters": 128,
+    "meas_seed": 210,
+    "math_sdpa": true,
+    "smoke": false
+  },
+  "seconds": 288.41453194618225
+}

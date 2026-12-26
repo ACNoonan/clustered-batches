@@ -1,0 +1,43 @@
+
+==========================================================================
+  MB-03c — three-stage design effect on PG-19, full-pool rho, corrupted book removed
+--------------------------------------------------------------------------
+  RAW EVIDENCE (4 sample rows — read before the verdict):
+    unit='seed2_1500'  rho_doc=0.0655  ci_doc=[0.0594, 0.0717]  rho_author=0.0291  ci_author=[0.0221, 0.0366]  DOC_meas_pred=[1.436, 1.458, 0.009]  AUTH_meas_pred=[1.179, 1.204, 0.006]  NEST_meas_pred=[1.518, 1.546, 0.014]
+    unit='seed2_5000'  rho_doc=0.0637  ci_doc=[0.0591, 0.0683]  rho_author=0.0239  ci_author=[0.0186, 0.0293]  DOC_meas_pred=[1.43, 1.446, 0.004]  AUTH_meas_pred=[1.15, 1.168, 0.004]  NEST_meas_pred=[1.471, 1.479, 0.01]
+    unit='seed3_1500'  rho_doc=0.0712  ci_doc=[0.0626, 0.0806]  rho_author=0.0285  ci_author=[0.0213, 0.0357]  DOC_meas_pred=[1.458, 1.498, 0.016]  AUTH_meas_pred=[1.179, 1.199, 0.005]  NEST_meas_pred=[1.527, 1.555, 0.014]
+    unit='seed3_5000'  rho_doc=0.0666  ci_doc=[0.0619, 0.0715]  rho_author=0.025  ci_author=[0.0191, 0.0314]  DOC_meas_pred=[1.454, 1.466, 0.006]  AUTH_meas_pred=[1.162, 1.175, 0.006]  NEST_meas_pred=[1.504, 1.5, 0.01]
+--------------------------------------------------------------------------
+  COMPONENTS the verdict is computed from:
+    NEST misses >= 15%           []
+    NEST relative miss           {'seed2_1500': -0.0177, 'seed2_5000': -0.0049, 'seed3_1500': -0.0181, 'seed3_5000': 0.0028}
+    secondary: DOC relative miss {'seed2_1500': -0.0155, 'seed2_5000': -0.0114, 'seed3_1500': -0.0268, 'seed3_5000': -0.0088}
+    secondary: AUTH relative miss {'seed2_1500': -0.0205, 'seed2_5000': -0.0147, 'seed3_1500': -0.0168, 'seed3_5000': -0.011}
+--------------------------------------------------------------------------
+  §3 PRE-REGISTERED COMMITMENTS from experiments/2026-10-02-MB-03c-formula-full-pool/CARD.md (4/4 discharged):
+    ✔ §3 commitment s2-1500  [out/seed2_1500/result.json carries all 3 arms [sha 8dd8ef42f5f3]]
+        would fail if: the arm never ran, or ran without covering every value it committed to — “checkpoints: MB-03b seed 2 and seed 3, steps 1,500 and 5,000”
+    ✔ §3 commitment s2-5000  [out/seed2_5000/result.json carries all 3 arms [sha 9f701c1c42bd]]
+        would fail if: the arm never ran, or ran without covering every value it committed to — “checkpoints: MB-03b seed 2 and seed 3, steps 1,500 and 5,000”
+    ✔ §3 commitment s3-1500  [out/seed3_1500/result.json carries all 3 arms [sha 872a522875ff]]
+        would fail if: the arm never ran, or ran without covering every value it committed to — “checkpoints: MB-03b seed 2 and seed 3, steps 1,500 and 5,000”
+    ✔ §3 commitment s3-5000  [out/seed3_5000/result.json carries all 3 arms [sha 26982dafbf8c]]
+        would fail if: the arm never ran, or ran without covering every value it committed to — “checkpoints: MB-03b seed 2 and seed 3, steps 1,500 and 5,000”
+--------------------------------------------------------------------------
+  PRECONDITIONS on the instrument (4/4 passed):
+    ✔ identical copies measured DEFF within 15% of 8  [observed: {'seed2_1500': 8.021, 'seed2_5000': 8.01, 'seed3_1500': 8.008, 'seed3_5000': 8.028}]
+        would fail if: reference batch or variance estimator wrong => identical-copy batches would not read DEFF = m
+    ✔ |rho_random groups| < 0.01  [observed: {'seed2_1500': -0.0012, 'seed2_5000': -0.0004, 'seed3_1500': -0.0005, 'seed3_5000': -0.0011}]
+        would fail if: baseline centring wrong => random groups of distinct authors read rho ~ G/sigma2, not ~0
+    ✔ streaming estimator equals Gram estimator (16 clusters)  [observed: 0.05173591 vs 0.05173591, diff 3.76e-12 (2026-10-02, seed-2 step-5,000 checkpoint)]
+        would fail if: streaming algebra wrong => the two disagree far above 1e-6
+    ✔ corrupted book's author removed  [observed: {'seed2_1500': [119, 952], 'seed2_5000': [119, 952], 'seed3_1500': [119, 952], 'seed3_5000': [119, 952]}]
+        would fail if: Louis Tracy (PG-19 id 41859, 61% null bytes) still in the pool => 120 authors, 960 books
+--------------------------------------------------------------------------
+  CONTROLS [warn]: 0 demonstrated · 0 waived · 8 uncontrolled
+    ⚠ NO CONTROL, so a pass establishes nothing about whether it could have failed: corrupted book's author removed, identical copies measured DEFF within 15% of 8, streaming estimator equals Gram estimator (16 clusters), |rho_random groups| < 0.01, §3 commitment s2-1500, §3 commitment s2-5000, §3 commitment s3-1500, §3 commitment s3-5000
+--------------------------------------------------------------------------
+  INSTRUMENT: verdict.py 3027d5a29593 (linked to canonical)
+--------------------------------------------------------------------------
+  VERDICT: FORMULA-TRANSPORTS
+==========================================================================

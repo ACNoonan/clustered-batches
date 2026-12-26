@@ -1,0 +1,39 @@
+{
+  "seed": 2,
+  "out": "../runs/mb02c-seed2",
+  "steps": 5000,
+  "snapshots": [
+    0,
+    1500,
+    5000
+  ],
+  "pools": [
+    "heldout",
+    "fam1",
+    "fam2",
+    "fam4",
+    "fam8"
+  ],
+  "familiar_n": 0,
+  "familiar_per_batch": 0,
+  "n_clusters": 64,
+  "K": 300,
+  "n_boot": 2000,
+  "dose_sets": [
+    "fam1:200:1",
+    "fam2:200:2",
+    "fam4:200:4",
+    "fam8:200:8"
+  ],
+  "math_sdpa": true,
+  "smoke": false,
+  "device": "cuda",
+  "train_chunks": 834721,
+  "familiar_chunks": 0,
+  "dose_chunks": {
+    "fam1": 6351,
+    "fam2": 6342,
+    "fam4": 6378,
+    "fam8": 6148
+  }
+}

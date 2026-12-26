@@ -1,0 +1,3 @@
+# Corruption scan of all 2,784 downloaded PG-19 works (2026-10-02): flag >0.1% null, U+FFFD or control chars
+works scanned 2784 | flagged: 1 (held out)
+index 1740, PG-19 id 41859, Louis Tracy, The Terms of Surrender, null fraction 0.606 (360,448 of 595,117 chars), control fraction 0.606

@@ -1,0 +1,344 @@
+{
+  "rows": {
+    "R": {
+      "R": 1.7332224927348083,
+      "ci95": [
+        1.6290483722226394,
+        1.8492241066121902
+      ],
+      "label": "RISES"
+    },
+    "R_blocks": {
+      "R": 3.585354051344491,
+      "ci95": [
+        3.1394259587349755,
+        4.146564875850192
+      ],
+      "label": "RISES"
+    },
+    "R_embed": {
+      "R": 0.4670152369663271,
+      "ci95": [
+        0.45155052187360395,
+        0.4817309592932383
+      ]
+    },
+    "R_detok": {
+      "R": 1.6461865775429614,
+      "ci95": [
+        1.5043851777623116,
+        1.8188891092002002
+      ]
+    },
+    "final_new_by_size": {
+      "70m": 0.03687980365513777,
+      "160m": 0.02460577910866084,
+      "410m": 0.042685760152219566,
+      "1.4b": 0.06392090522272818
+    },
+    "monotone": "neither",
+    "rho_1.4b_below_0.01": false,
+    "worst_control_in_se": 1.243960389636338
+  },
+  "checks": {
+    "stream": true,
+    "checksums": true,
+    "loss_falls": true,
+    "largest_below_smallest": true,
+    "control": true,
+    "same_documents": true,
+    "sizes": true,
+    "seeds": true,
+    "arm_documents": true
+  },
+  "conditions": {
+    "pythia-70m@step1000/wiki_new": {
+      "rho_doc": 0.07852878878840759,
+      "se": 0.004117461331805167,
+      "blocks": 0.08009414452026724,
+      "embed": 0.06720511905406189,
+      "control": -3.3309192154571235e-05,
+      "control_se": 0.0003156112388927197,
+      "loss": 4.892307214089669,
+      "G_over_sigma2": 0.0107915607546832,
+      "embed_variance_share": 0.12144872674539788
+    },
+    "pythia-70m@step1000/wikitext_detok": {
+      "rho_doc": 0.058397399770156504,
+      "se": 0.0012362170346353048,
+      "blocks": 0.05968613490057082,
+      "embed": 0.04917519285424517,
+      "control": 0.0003766860978209586,
+      "control_se": 0.0004291644457040669,
+      "loss": 5.065444854437374,
+      "G_over_sigma2": 0.01681669348112374,
+      "embed_variance_share": 0.12260890838655127
+    },
+    "pythia-70m@step10000/wiki_new": {
+      "rho_doc": 0.08124482962212487,
+      "se": 0.002560944927201004,
+      "blocks": 0.08470391158056698,
+      "embed": 0.05693924877319101,
+      "control": -5.6303778794385236e-05,
+      "control_se": 0.0003724334351627198,
+      "loss": 4.0435525528591825,
+      "G_over_sigma2": 0.007641655183789087,
+      "embed_variance_share": 0.12458577229769693
+    },
+    "pythia-70m@step10000/wikitext_detok": {
+      "rho_doc": 0.06741130031609986,
+      "se": 0.0013478600007725168,
+      "blocks": 0.07073319736027202,
+      "embed": 0.04459697397485826,
+      "control": -0.00010970887229469028,
+      "control_se": 0.0004392331337091094,
+      "loss": 4.160694132966455,
+      "G_over_sigma2": 0.01417169480396144,
+      "embed_variance_share": 0.12709935154694393
+    },
+    "pythia-70m@step143000/wiki_new": {
+      "rho_doc": 0.03687980365513777,
+      "se": 0.0012661215275513705,
+      "blocks": 0.01843348212153684,
+      "embed": 0.10884992181890893,
+      "control": 0.0007334015970196316,
+      "control_se": 0.001999920844646362,
+      "loss": 3.974013467479381,
+      "G_over_sigma2": 0.003288190922167688,
+      "embed_variance_share": 0.20401512817073544
+    },
+    "pythia-70m@step143000/wikitext_detok": {
+      "rho_doc": 0.029938684073527812,
+      "se": 0.0014660889504135596,
+      "blocks": 0.015412572842474435,
+      "embed": 0.0877994879522201,
+      "control": 0.00036858820080043974,
+      "control_se": 0.0023713409387534855,
+      "loss": 4.077457610110287,
+      "G_over_sigma2": 0.010461159092257739,
+      "embed_variance_share": 0.20067316322335843
+    },
+    "pythia-160m@step1000/wiki_new": {
+      "rho_doc": 0.0603711432439996,
+      "se": 0.0031126985458834635,
+      "blocks": 0.060375560006698005,
+      "embed": 0.060315763472554414,
+      "control": -3.5023160777085133e-05,
+      "control_se": 0.00015903604250559075,
+      "loss": 4.7890610931499396,
+      "G_over_sigma2": 0.0034544733885074103,
+      "embed_variance_share": 0.07386318892347372
+    },
+    "pythia-160m@step1000/wikitext_detok": {
+      "rho_doc": 0.04704149965168448,
+      "se": 0.001066131597182947,
+      "blocks": 0.0469962914632165,
+      "embed": 0.04760133154929056,
+      "control": -6.511087197942923e-05,
+      "control_se": 0.00023315865184408968,
+      "loss": 4.963770956208464,
+      "G_over_sigma2": 0.007890667053691068,
+      "embed_variance_share": 0.07471932770821835
+    },
+    "pythia-160m@step10000/wiki_new": {
+      "rho_doc": 0.06723565721721761,
+      "se": 0.002184502798920902,
+      "blocks": 0.06871306742665056,
+      "embed": 0.0578168848289688,
+      "control": -0.0003692327210558884,
+      "control_se": 0.00029682032010989567,
+      "loss": 3.713251914639841,
+      "G_over_sigma2": 0.005707223130151915,
+      "embed_variance_share": 0.135589707329912
+    },
+    "pythia-160m@step10000/wikitext_detok": {
+      "rho_doc": 0.05598204042892309,
+      "se": 0.0011625641342096328,
+      "blocks": 0.057439799891004416,
+      "embed": 0.046906833664053134,
+      "control": 0.00026025041215402376,
+      "control_se": 0.0003779305443817207,
+      "loss": 3.786872827797197,
+      "G_over_sigma2": 0.011377102837935176,
+      "embed_variance_share": 0.13839970912954083
+    },
+    "pythia-160m@step143000/wiki_new": {
+      "rho_doc": 0.02460577910866084,
+      "se": 0.0011854614642860194,
+      "blocks": 0.01556205564544824,
+      "embed": 0.09662465986781725,
+      "control": -0.00041988019968625356,
+      "control_se": 0.0016761526140954544,
+      "loss": 3.5733914359880146,
+      "G_over_sigma2": 0.0026635688243600913,
+      "embed_variance_share": 0.11156467954575043
+    },
+    "pythia-160m@step143000/wikitext_detok": {
+      "rho_doc": 0.020780679929889627,
+      "se": 0.0007486935164620854,
+      "blocks": 0.013156431808283455,
+      "embed": 0.07937632341280662,
+      "control": 0.00038736583550719574,
+      "control_se": 0.0011686396898060367,
+      "loss": 3.626661678630626,
+      "G_over_sigma2": 0.006294165210571399,
+      "embed_variance_share": 0.11513531564109958
+    },
+    "pythia-410m@step1000/wiki_new": {
+      "rho_doc": 0.05461430274325765,
+      "se": 0.0033676990745785725,
+      "blocks": 0.054361985837530276,
+      "embed": 0.06099382903377364,
+      "control": 8.442569443435543e-05,
+      "control_se": 0.00013490835089825188,
+      "loss": 4.882223978842376,
+      "G_over_sigma2": 0.004103207767184555,
+      "embed_variance_share": 0.03804627133981628
+    },
+    "pythia-410m@step1000/wikitext_detok": {
+      "rho_doc": 0.04275982383794111,
+      "se": 0.00101127855021525,
+      "blocks": 0.042490749360279585,
+      "embed": 0.04947555518373657,
+      "control": 2.8517248697675966e-05,
+      "control_se": 0.0001889699699732914,
+      "loss": 5.053717232251074,
+      "G_over_sigma2": 0.0076337949718449545,
+      "embed_variance_share": 0.03852282861721025
+    },
+    "pythia-410m@step10000/wiki_new": {
+      "rho_doc": 0.05668798041043961,
+      "se": 0.0021579546701997847,
+      "blocks": 0.05771070673956991,
+      "embed": 0.0490303274102959,
+      "control": -3.815957768285446e-05,
+      "control_se": 0.0002356102585384765,
+      "loss": 3.499866715661483,
+      "G_over_sigma2": 0.0037881413350765256,
+      "embed_variance_share": 0.1178204650206032
+    },
+    "pythia-410m@step10000/wikitext_detok": {
+      "rho_doc": 0.046815967778994,
+      "se": 0.0010449926235511964,
+      "blocks": 0.047800497378835786,
+      "embed": 0.039656930969084764,
+      "control": 4.888733768085441e-05,
+      "control_se": 0.00032817675738641103,
+      "loss": 3.550784823630238,
+      "G_over_sigma2": 0.010735274717470095,
+      "embed_variance_share": 0.12089661338832314
+    },
+    "pythia-410m@step143000/wiki_new": {
+      "rho_doc": 0.042685760152219566,
+      "se": 0.00202163163991186,
+      "blocks": 0.04185140333954585,
+      "embed": 0.05475738285220824,
+      "control": 0.00018239910475912203,
+      "control_se": 0.000372539419654107,
+      "loss": 3.2053873139811913,
+      "G_over_sigma2": 0.0029078554238161935,
+      "embed_variance_share": 0.06464885612557329
+    },
+    "pythia-410m@step143000/wikitext_detok": {
+      "rho_doc": 0.03374043638918756,
+      "se": 0.0010822952709470162,
+      "blocks": 0.033135800626924575,
+      "embed": 0.04255735873024651,
+      "control": 0.00019723026332695983,
+      "control_se": 0.0007736517288690752,
+      "loss": 3.207225811522221,
+      "G_over_sigma2": 0.019525157908299045,
+      "embed_variance_share": 0.06417577173883847
+    },
+    "pythia-1.4b@step1000/wiki_new": {
+      "rho_doc": 0.05554543249923782,
+      "se": 0.005520286328939038,
+      "blocks": 0.05492158211031388,
+      "embed": 0.06556779763488987,
+      "control": 6.678170709462837e-05,
+      "control_se": 7.791828333742173e-05,
+      "loss": 4.625900851271581,
+      "G_over_sigma2": 0.0020631788024109464,
+      "embed_variance_share": 0.05859832421049831
+    },
+    "pythia-1.4b@step1000/wikitext_detok": {
+      "rho_doc": 0.039764738987475304,
+      "se": 0.0010606769489164055,
+      "blocks": 0.039235054609207294,
+      "embed": 0.0481157090301361,
+      "control": 4.1763102038996474e-05,
+      "control_se": 0.0001881678167412715,
+      "loss": 4.791881626122631,
+      "G_over_sigma2": 0.0051536639162862415,
+      "embed_variance_share": 0.05964474611462288
+    },
+    "pythia-1.4b@step10000/wiki_new": {
+      "rho_doc": 0.05522039788024769,
+      "se": 0.0019782266166018282,
+      "blocks": 0.05636213717333736,
+      "embed": 0.048572282590462625,
+      "control": 0.00021199214941696522,
+      "control_se": 0.00021428028936746075,
+      "loss": 3.3192456678807503,
+      "G_over_sigma2": 0.003721904138231076,
+      "embed_variance_share": 0.1465674719525152
+    },
+    "pythia-1.4b@step10000/wikitext_detok": {
+      "rho_doc": 0.04452351056936793,
+      "se": 0.001010877172899645,
+      "blocks": 0.04590505631141056,
+      "embed": 0.03680796126060293,
+      "control": -5.461024833524998e-05,
+      "control_se": 0.0003183220940705266,
+      "loss": 3.3310003858059645,
+      "G_over_sigma2": 0.009922127926592878,
+      "embed_variance_share": 0.15186669308461856
+    },
+    "pythia-1.4b@step143000/wiki_new": {
+      "rho_doc": 0.06392090522272818,
+      "se": 0.0014509058078102102,
+      "blocks": 0.06609055980483836,
+      "embed": 0.05083457203202393,
+      "control": 0.00027664147373457874,
+      "control_se": 0.0003543970666178027,
+      "loss": 2.961707292790379,
+      "G_over_sigma2": 0.005242624667881437,
+      "embed_variance_share": 0.14221659157176345
+    },
+    "pythia-1.4b@step143000/wikitext_detok": {
+      "rho_doc": 0.04928465987114072,
+      "se": 0.0011747676553555116,
+      "blocks": 0.05123159977799529,
+      "embed": 0.03769643277183282,
+      "control": -0.0003985874870624658,
+      "control_se": 0.0008128092070042076,
+      "loss": 2.909763897812809,
+      "G_over_sigma2": 0.028628846365459613,
+      "embed_variance_share": 0.14384306495576557
+    }
+  },
+  "pythia-70m@step1000/wiki_new": true,
+  "pythia-70m@step1000/wikitext_detok": true,
+  "pythia-70m@step10000/wiki_new": true,
+  "pythia-70m@step10000/wikitext_detok": true,
+  "pythia-70m@step143000/wiki_new": true,
+  "pythia-70m@step143000/wikitext_detok": true,
+  "pythia-160m@step1000/wiki_new": true,
+  "pythia-160m@step1000/wikitext_detok": true,
+  "pythia-160m@step10000/wiki_new": true,
+  "pythia-160m@step10000/wikitext_detok": true,
+  "pythia-160m@step143000/wiki_new": true,
+  "pythia-160m@step143000/wikitext_detok": true,
+  "pythia-410m@step1000/wiki_new": true,
+  "pythia-410m@step1000/wikitext_detok": true,
+  "pythia-410m@step10000/wiki_new": true,
+  "pythia-410m@step10000/wikitext_detok": true,
+  "pythia-410m@step143000/wiki_new": true,
+  "pythia-410m@step143000/wikitext_detok": true,
+  "pythia-1.4b@step1000/wiki_new": true,
+  "pythia-1.4b@step1000/wikitext_detok": true,
+  "pythia-1.4b@step10000/wiki_new": true,
+  "pythia-1.4b@step10000/wikitext_detok": true,
+  "pythia-1.4b@step143000/wiki_new": true,
+  "pythia-1.4b@step143000/wikitext_detok": true
+}

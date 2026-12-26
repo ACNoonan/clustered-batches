@@ -1,0 +1,39 @@
+
+==========================================================================
+  MB-10 — cheap stand-ins for the gradient correlation
+--------------------------------------------------------------------------
+  RAW EVIDENCE (6 sample rows — read before the verdict):
+    stand_in='out_head'  k=1.335  outcome='FAILS'  passed_of_22=9  other_seeds_pass='4/4'  familiarity_pass='5/10'  pg19_pass='0/8'  other_seeds_max_err=0.105  familiarity_max_err=0.3  pg19_max_err=0.673  doc_spearman_median=0.73
+    stand_in='norm_layers'  k=2.024  outcome='WIKIPEDIA-ONLY'  passed_of_22=17  other_seeds_pass='4/4'  familiarity_pass='10/10'  pg19_pass='3/8'  other_seeds_max_err=0.084  familiarity_max_err=0.055  pg19_max_err=0.223  doc_spearman_median=0.88
+    stand_in='last_block'  k=1.317  outcome='WIKIPEDIA-ONLY'  passed_of_22=13  other_seeds_pass='4/4'  familiarity_pass='9/10'  pg19_pass='0/8'  other_seeds_max_err=0.136  familiarity_max_err=0.179  pg19_max_err=0.543  doc_spearman_median=0.86
+    stand_in='blocks'  k=1.031  outcome='TRANSPORTS'  passed_of_22=20  other_seeds_pass='4/4'  familiarity_pass='10/10'  pg19_pass='6/8'  other_seeds_max_err=0.032  familiarity_max_err=0.01  pg19_max_err=0.163  doc_spearman_median=0.99
+    stand_in='embed'  k=0.879  outcome='WIKIPEDIA-ONLY'  passed_of_22=14  other_seeds_pass='4/4'  familiarity_pass='10/10'  pg19_pass='0/8'  other_seeds_max_err=0.027  familiarity_max_err=0.052  pg19_max_err=0.552  doc_spearman_median=0.86
+    stand_in='lex_tfidf'  k=2.168  outcome='FAILS'  passed_of_22=0  other_seeds_pass='0/4'  familiarity_pass='0/10'  pg19_pass='0/8'  other_seeds_max_err=0.367  familiarity_max_err=1.072  pg19_max_err=0.625  doc_spearman_median=0.52
+--------------------------------------------------------------------------
+  COMPONENTS the verdict is computed from:
+    tau                          0.15
+    out_head                     FAILS
+    norm_layers                  WIKIPEDIA-ONLY
+    last_block                   WIKIPEDIA-ONLY
+    lex_tfidf per-document Spearman, median of 27 0.523
+    lex_tfidf medians by corpus  {'wikipedia_type': 0.572, 'pg19': 0.293}
+--------------------------------------------------------------------------
+  §3 PRE-REGISTERED COMMITMENTS from experiments/2026-10-05-MB-10-cheap-standins/CARD.md (1/1 discharged):
+    ✔ §3 commitment conditions  [out/summary.json carries all 8 arms [sha 2f676d0ece1c]]
+        would fail if: the arm never ran, or ran without covering every value it committed to — “conditions, calibration set and families: as §2”
+--------------------------------------------------------------------------
+  PRECONDITIONS on the instrument (3/3 passed):
+    ✔ exactness (tied grad, forward-only head, rebuilt rho_all)  [observed: {'tied': 0.0, 'head': 2.8e-07, 'rebuilt': 6.2e-17, 'replay_diff': 2.8e-17, 'replay': 'stored 0.055803, grouped code 0.055803 (athena smoke, 2026-10-05/06)', 'source': 'gpu-harness .state/mb-athena-groups.smoke.log'}]
+        would fail if: a parameter group dropped or double-counted, or the head formula wrong => errors far above the bounds
+    ✔ replay of MB-01b seed 1 step 5,000 reproduces its stored rho (blind reader)  [observed: stored 0.055803, grouped code 0.055803 (athena smoke, 2026-10-05/06)]
+        would fail if: grouping changes the full-model quantity, or the shipped checkpoint is not that run's weights => rho differs
+    ✔ the TRANSPORTS gate can fail (text-only stand-in must not transport)  [observed: FAILS]
+        would fail if: a gate that passes everything => the text-only stand-in would read TRANSPORTS
+--------------------------------------------------------------------------
+  CONTROLS [warn]: 0 demonstrated · 0 waived · 4 uncontrolled
+    ⚠ NO CONTROL, so a pass establishes nothing about whether it could have failed: exactness (tied grad, forward-only head, rebuilt rho_all), replay of MB-01b seed 1 step 5,000 reproduces its stored rho (blind reader), the TRANSPORTS gate can fail (text-only stand-in must not transport), §3 commitment conditions
+--------------------------------------------------------------------------
+  INSTRUMENT: verdict.py 3027d5a29593 (linked to canonical)
+--------------------------------------------------------------------------
+  VERDICT: out_head: FAILS · norm_layers: WIKIPEDIA-ONLY · last_block: WIKIPEDIA-ONLY · lex_tfidf: RANKS-DOCUMENTS
+==========================================================================

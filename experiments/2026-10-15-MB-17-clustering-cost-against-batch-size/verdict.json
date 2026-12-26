@@ -1,0 +1,98 @@
+{
+ "id": "MB-17",
+ "repo": "minibatch-design-effect",
+ "status": "null-result",
+ "confidence": "pre-registered-confirmatory",
+ "date": "2026-10-22",
+ "insight": "Clustering 8 chunks per article costs 21% extra steps at batch 32 and 10% at 512: the cost halves (F = 0.46, 0.42-0.51) instead of fading to the 0.15 the critical-batch formula predicts, because the shuffled ladder flattens more slowly than that formula; read off the ladder itself, a clustered batch of B trains like a shuffled batch of B/1.37-1.42 at every size (post hoc)",
+ "preconditions": {
+  "passed": 10,
+  "of": 10,
+  "could_have_failed": "accumulated float32 gradients equal the float64 full batch on athena (below 1e-4 of the largest entry): slices are weighted wrongly, dropped or double-counted => B >= 128 trains on a different gradient"
+ },
+ "verdict": "PARTIAL",
+ "inconclusive": false,
+ "components": {
+  "F": 0.4638770401150895,
+  "F_ci95": [
+   0.41993410980981,
+   0.5078199704203691
+  ],
+  "P_shrink": 0.15334373683229843,
+  "B_crit": 54.936100140705896,
+  "S_min": 755.7883605859507,
+  "fit_residual_pct": {
+   "16": -2.0166251894864984,
+   "32": 4.3819089591910165,
+   "64": 6.969286755009363,
+   "128": 3.193438082654887,
+   "256": -4.741606849963798,
+   "512": -13.293903177373556
+  }
+ },
+ "evidence_sample": [
+  {
+   "B": 32,
+   "E": 0.2115,
+   "se": 0.0034,
+   "P_noise_only": 0.2554,
+   "per_seed": [
+    0.2201,
+    0.2104,
+    0.204,
+    0.2042,
+    0.2186
+   ]
+  },
+  {
+   "B": 128,
+   "E": 0.1575,
+   "se": 0.0026,
+   "P_noise_only": 0.1214,
+   "per_seed": [
+    0.1633,
+    0.1625,
+    0.1523,
+    0.1504,
+    0.1589
+   ]
+  },
+  {
+   "B": 512,
+   "E": 0.0981,
+   "se": 0.0029,
+   "P_noise_only": 0.0392,
+   "per_seed": [
+    0.1037,
+    0.0893,
+    0.0928,
+    0.1031,
+    0.1015
+   ]
+  }
+ ],
+ "failed_preconditions": [],
+ "schema_violations": [],
+ "unfalsifiable_preconditions": [],
+ "undischarged_commitments": [],
+ "uncontrolled_preconditions": [
+  "every run met the early target",
+  "each run used its arm, batch size, cluster size, seed, evaluation interval and accumulation; arms of a seed share the initialisation",
+  "every reading agrees with its own log, and every run stopped on two evaluations at the target",
+  "accumulated float32 gradients equal the float64 full batch on athena (below 1e-4 of the largest entry)",
+  "shuffled steps fall at every batch-size doubling",
+  "copies at B train like a shuffled batch of B/2 (within 6%)",
+  "random groups of 8 at B = 512 cost nothing (within 5%)",
+  "\u00a73 commitment ladder",
+  "\u00a73 commitment test",
+  "\u00a73 commitment controls"
+ ],
+ "waived_controls": {},
+ "control_policy": "warn",
+ "instrument": {
+  "verdict_sha256": "3027d5a29593",
+  "verdict_path": "verdict.py",
+  "vendored": false,
+  "prereg_sha256": "9dc8a1f22513"
+ }
+}

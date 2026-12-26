@@ -1,0 +1,21 @@
+{
+  "arm": "clus",
+  "B": 128,
+  "m": 8,
+  "seed": 4,
+  "out": "../runs/clus128_s4",
+  "lr": 0.0003,
+  "warmup": 100,
+  "targets": [
+    5.1907
+  ],
+  "max_steps": 30000,
+  "eval_every": 25,
+  "val_n": 1024,
+  "save_steps": [],
+  "micro": 64,
+  "smoke": false,
+  "device": "cuda",
+  "train_articles": 19284,
+  "val_articles": 984
+}

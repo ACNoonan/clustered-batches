@@ -1,0 +1,171 @@
+{
+  "ckpt": "../data/mb04_ckpts/precheck_mb02c_seed2_5000.pt",
+  "config": {
+    "ckpt": "../data/mb04_ckpts/precheck_mb02c_seed2_5000.pt",
+    "gen": "../experiments/2026-10-04-MB-07-generator-level/out/pilot/gen_raw",
+    "sources": [
+      "qwen25_05b",
+      "llama31_8b"
+    ],
+    "human": "human",
+    "set": "pilot",
+    "out": "../experiments/2026-10-04-MB-07-generator-level/out/pilot/meas_raw_all",
+    "screen": "all",
+    "only_crossed": true,
+    "block": 4,
+    "batch_n": 32,
+    "K": 600,
+    "others": 6,
+    "split_source": 0,
+    "n_boot": 2000,
+    "meas_seed": 1,
+    "math_sdpa": false,
+    "smoke": false
+  },
+  "sources": [
+    "qwen25_05b",
+    "llama31_8b",
+    "human"
+  ],
+  "samples": [
+    2,
+    2,
+    1
+  ],
+  "screen_rule": "all",
+  "prompts_generated": 128,
+  "prompts_kept": 47,
+  "screen": {
+    "qwen25_05b": {
+      "short": 90,
+      "loop": 19,
+      "markup": 20,
+      "chunks": 256,
+      "chunks_passed": 151,
+      "prompts_failed": 79
+    },
+    "llama31_8b": {
+      "short": 1,
+      "loop": 0,
+      "markup": 14,
+      "chunks": 256,
+      "chunks_passed": 241,
+      "prompts_failed": 14
+    },
+    "human": {
+      "short": 0,
+      "loop": 0,
+      "markup": 0,
+      "chunks": 128,
+      "chunks_passed": 128,
+      "prompts_failed": 0
+    }
+  },
+  "seconds": 428.3775610923767,
+  "crossed": {
+    "blocks": 11,
+    "block": 4,
+    "prompts": 44,
+    "chunks_by_source": [
+      88,
+      88,
+      44
+    ],
+    "generators": {
+      "rho_gen": 0.002098462024479082,
+      "rho_gen_by_source": [
+        0.007979515749194305,
+        -0.0037825917002361413
+      ],
+      "X_within": 7.14987703620324,
+      "M2": 171.05527075469945,
+      "G_mix": 6.805204509669872,
+      "sigma2": 164.2500662450296,
+      "rho_excess": 0.004188135405855605,
+      "rho_prompt": 0.04111804788294581,
+      "X_between": 6.460531983136503,
+      "rho_both": 0.04488190835685655,
+      "rho_gen_ci95": [
+        0.0007705392308935127,
+        0.003962957078235397
+      ],
+      "rho_gen_se": 0.0008288319754397212,
+      "rho_excess_ci95": [
+        0.001539891913811114,
+        0.007894628078294037
+      ],
+      "rho_excess_se": 0.001649893867313473,
+      "rho_prompt_ci95": [
+        0.022859052603472183,
+        0.06331962581519582
+      ],
+      "rho_prompt_se": 0.01048420270548231,
+      "rho_both_ci95": [
+        0.020094387709310716,
+        0.0815423076977188
+      ],
+      "rho_both_se": 0.01603696130345119,
+      "rho_gen_by_source_se": [
+        0.004399595383854624,
+        0.004137504351571692
+      ],
+      "within_minus_between_over_sigma2": [
+        0.004196924048958169,
+        0.0016283882023875994,
+        0.007309050032665409
+      ]
+    },
+    "all_sources": {
+      "rho_gen": 0.013269750937119382,
+      "rho_gen_by_source": [
+        0.037630748296761364,
+        0.023230052667450988,
+        -0.021051548152854198
+      ],
+      "X_within": 4.847688183175573,
+      "M2": 137.22259476131265,
+      "G_mix": 3.0674832667005894,
+      "sigma2": 134.15511149461207,
+      "rho_excess": 0.019773432145805646,
+      "rho_prompt": 0.03449445387037449,
+      "X_between": 2.1773808084630963,
+      "rho_both": 0.08281143774557186,
+      "rho_gen_ci95": [
+        0.00893521759617099,
+        0.01834497091947709
+      ],
+      "rho_gen_se": 0.0025292236002503864,
+      "rho_excess_ci95": [
+        0.013343214124024162,
+        0.027267347034955956
+      ],
+      "rho_excess_se": 0.003742585754927146,
+      "rho_prompt_ci95": [
+        0.023359041618036806,
+        0.044965391623534835
+      ],
+      "rho_prompt_se": 0.005959234614199353,
+      "rho_both_ci95": [
+        0.04539767895054591,
+        0.13230322790558166
+      ],
+      "rho_both_se": 0.022641277902528626,
+      "rho_gen_by_source_se": [
+        0.00815713952092331,
+        0.007520926641166417,
+        0.004496503547171024
+      ],
+      "within_minus_between_over_sigma2": [
+        0.019904626405679082,
+        0.015727428685466022,
+        0.024791126660327224
+      ]
+    },
+    "shuffled": null,
+    "split": null,
+    "human": {
+      "rho": -0.021051548152854198,
+      "se": 0.004496503547171024
+    }
+  }
+}

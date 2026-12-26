@@ -1,0 +1,12 @@
+FLOOR cuda B 256 micro 64 scale 1.3892e-01
+FLOOR  whole32a vs whole32b  0.000e+00  GPU run against itself
+FLOOR  whole32a vs whole64   1.033e-04  whole fp32 vs fp64
+FLOOR  sliced32 vs whole64   2.225e-06  sliced fp32 vs fp64
+FLOOR  sliced32 vs whole32a  1.055e-04  check_micro's reading
+FLOOR  sliced64 vs whole64   5.095e-15  sliced fp64 vs whole fp64
+FLOOR dropped32 vs whole64   2.920e-01  dropped slice (control)
+FLOOR losses whole32a 10.8683633804 whole32b 10.8683633804 sliced32 10.8683624268 whole64 10.8683627329 sliced64 10.8683624268 dropped32 8.1509952545
+FLOOR-OK
+MICRO-CHECK B 256 micro 64: max gradient difference / max gradient 1.06e-04, loss difference 9.54e-07 -> FAIL
+MICRO-CHECK B 256 micro 64: max gradient difference / max gradient 1.06e-04, loss difference 9.54e-07 -> FAIL
+MICRO-CHECK B 256 micro 64: max gradient difference / max gradient 1.06e-04, loss difference 9.54e-07 -> FAIL

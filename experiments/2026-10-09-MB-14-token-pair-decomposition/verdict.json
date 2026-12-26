@@ -1,0 +1,183 @@
+{
+ "id": "MB-14",
+ "repo": "minibatch-design-effect",
+ "status": "null-result",
+ "confidence": "pre-registered-confirmatory",
+ "date": "2026-11-30",
+ "insight": "Whether tokens with different targets pull two chunks of one article apart is not settled across checkpoints, and most of the shared part comes from the same token's gradients agreeing more within an article, not from the article repeating its tokens more often.",
+ "preconditions": {
+  "passed": 6,
+  "of": 6,
+  "could_have_failed": "at least 300 stranger pairs in each of the three bands K uses: too few same-token stranger pairs in a band => its stranger rate, and so the count term, is noise"
+ },
+ "verdict": "UNCLEAR \u00b7 AGREEMENT-LED",
+ "inconclusive": false,
+ "components": {
+  "A: V >= 1.05 (need >= 5 of 6 trained)": 4,
+  "A: V <= 1.00": 1,
+  "A: V range, trained": [
+   0.973,
+   1.133
+  ],
+  "B: K <= 0.45 (need >= 5 of 6 trained)": 6,
+  "B: K >= 0.55": 0,
+  "B: K range, trained": [
+   0.299,
+   0.316
+  ],
+  "V at step 5,000, mean of training seeds 0-2 (the bet)": 1.1124,
+  "V at steps 0, 100, 500, 1500, 5000 (seed 0)": [
+   1.011,
+   0.997,
+   0.996,
+   1.044,
+   1.133
+  ],
+  "K at steps 0, 100, 500, 1500, 5000 (seed 0)": [
+   0.769,
+   0.786,
+   0.402,
+   0.316,
+   0.303
+  ]
+ },
+ "evidence_sample": [
+  {
+   "unit": "mb01_seed0_0",
+   "V": 1.011,
+   "se_V": 0.015,
+   "K": 0.769,
+   "se_K": 0.008,
+   "rho_doc": 0.074,
+   "different_token_share": -0.011,
+   "V_input": 0.405,
+   "embed_share": 0.215,
+   "naive": 3.361,
+   "null_same_token": 0.079
+  },
+  {
+   "unit": "mb01_seed0_100",
+   "V": 0.997,
+   "se_V": 0.02,
+   "K": 0.786,
+   "se_K": 0.012,
+   "rho_doc": 0.1033,
+   "different_token_share": 0.003,
+   "V_input": 0.417,
+   "embed_share": 0.671,
+   "naive": 3.685,
+   "null_same_token": 0.104
+  },
+  {
+   "unit": "mb01_seed0_500",
+   "V": 0.996,
+   "se_V": 0.024,
+   "K": 0.402,
+   "se_K": 0.009,
+   "rho_doc": 0.0749,
+   "different_token_share": 0.004,
+   "V_input": 0.479,
+   "embed_share": 0.38,
+   "naive": 1.643,
+   "null_same_token": 0.076
+  },
+  {
+   "unit": "mb01_seed0_1500",
+   "V": 1.044,
+   "se_V": 0.022,
+   "K": 0.316,
+   "se_K": 0.009,
+   "rho_doc": 0.0582,
+   "different_token_share": -0.044,
+   "V_input": 0.498,
+   "embed_share": 0.27,
+   "naive": 0.936,
+   "null_same_token": 0.048
+  },
+  {
+   "unit": "mb01_seed0_5000",
+   "V": 1.133,
+   "se_V": 0.025,
+   "K": 0.303,
+   "se_K": 0.008,
+   "rho_doc": 0.0524,
+   "different_token_share": -0.133,
+   "V_input": 0.585,
+   "embed_share": 0.185,
+   "naive": 0.754,
+   "null_same_token": 0.03
+  },
+  {
+   "unit": "mb01b_seed1_1500",
+   "V": 0.973,
+   "se_V": 0.019,
+   "K": 0.316,
+   "se_K": 0.009,
+   "rho_doc": 0.0623,
+   "different_token_share": 0.027,
+   "V_input": 0.477,
+   "embed_share": 0.254,
+   "naive": 0.873,
+   "null_same_token": 0.042
+  },
+  {
+   "unit": "mb01b_seed1_5000",
+   "V": 1.096,
+   "se_V": 0.022,
+   "K": 0.305,
+   "se_K": 0.008,
+   "rho_doc": 0.054,
+   "different_token_share": -0.096,
+   "V_input": 0.577,
+   "embed_share": 0.182,
+   "naive": 0.726,
+   "null_same_token": 0.029
+  },
+  {
+   "unit": "mb01b_seed2_1500",
+   "V": 1.103,
+   "se_V": 0.022,
+   "K": 0.301,
+   "se_K": 0.008,
+   "rho_doc": 0.0565,
+   "different_token_share": -0.103,
+   "V_input": 0.532,
+   "embed_share": 0.279,
+   "naive": 0.974,
+   "null_same_token": 0.043
+  },
+  {
+   "unit": "mb01b_seed2_5000",
+   "V": 1.108,
+   "se_V": 0.024,
+   "K": 0.299,
+   "se_K": 0.008,
+   "rho_doc": 0.0529,
+   "different_token_share": -0.108,
+   "V_input": 0.574,
+   "embed_share": 0.179,
+   "naive": 0.736,
+   "null_same_token": 0.029
+  }
+ ],
+ "failed_preconditions": [],
+ "schema_violations": [],
+ "unfalsifiable_preconditions": [],
+ "undischarged_commitments": [],
+ "uncontrolled_preconditions": [
+  "table means and single entries match gradients formed in full, under 0.0001",
+  "rho_doc rebuilt from the cells within 15% of MB-08's value, trained checkpoints",
+  "shuffled target classes bring V within 0.01 of the shuffle's expectation",
+  "at least 300 stranger pairs in each of the three bands K uses",
+  "\u00a73 commitment checkpoints",
+  "\u00a73 commitment reported-cuts"
+ ],
+ "waived_controls": {},
+ "control_policy": "warn",
+ "instrument": {
+  "verdict_sha256": "3027d5a29593",
+  "verdict_path": "verdict.py",
+  "vendored": false,
+  "prereg_sha256": "9dc8a1f22513"
+ }
+}

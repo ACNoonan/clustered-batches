@@ -1,0 +1,3 @@
+X vs SRS reference     4.490 ± 0.622
+X vs matched reference 7.718 ± 0.969
+var(SRS)/var(matched)  1.719

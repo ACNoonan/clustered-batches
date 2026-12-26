@@ -1,0 +1,115 @@
+{
+ "id": "MB-01",
+ "repo": "minibatch-design-effect",
+ "status": "confirmed",
+ "confidence": "pre-registered-confirmatory",
+ "date": "2026-09-29",
+ "insight": "Chunks of the same Wikipedia article placed in separate sequences of one batch have gradients correlated at rho 0.055 to 0.109 throughout training of a 16M-parameter GPT, so 8 chunks from each of 8 articles is worth 37 to 47 of its 64 sequences; the correlation peaks early and falls by 1.98x, just short of the 2x the gate required.",
+ "preconditions": {
+  "passed": 11,
+  "of": 11,
+  "could_have_failed": "arm D measured DEFF within 15% of 1+7rho: per-example gradients do not add up to what the batch sees => predicted and measured DEFF diverge"
+ },
+ "verdict": "CLUSTERED (MOVES not met)",
+ "inconclusive": false,
+ "components": {
+  "clustered_snapshots (CI lower > 0.05, need >= 3 of 5)": 4,
+  "negligible (all CI upper < 0.02)": false,
+  "peak/trough ratio (need >= 2)": 1.978,
+  "peak step / trough step": [
+   100,
+   5000
+  ],
+  "peak and trough CIs disjoint": true
+ },
+ "evidence_sample": [
+  {
+   "step": 0,
+   "val_loss": 10.868,
+   "rho_D": 0.0768,
+   "ci95": [
+    0.0623,
+    0.0954
+   ],
+   "rho_embed": 0.0706,
+   "rho_blocks": 0.0787,
+   "DEFF_pred": 1.538,
+   "DEFF_meas": 1.517
+  },
+  {
+   "step": 100,
+   "val_loss": 6.981,
+   "rho_D": 0.1089,
+   "ci95": [
+    0.091,
+    0.1277
+   ],
+   "rho_embed": 0.1075,
+   "rho_blocks": 0.1117,
+   "DEFF_pred": 1.762,
+   "DEFF_meas": 1.712
+  },
+  {
+   "step": 500,
+   "val_loss": 5.926,
+   "rho_D": 0.0739,
+   "ci95": [
+    0.0635,
+    0.0856
+   ],
+   "rho_embed": 0.063,
+   "rho_blocks": 0.0833,
+   "DEFF_pred": 1.517,
+   "DEFF_meas": 1.512
+  },
+  {
+   "step": 1500,
+   "val_loss": 5.219,
+   "rho_D": 0.0605,
+   "ci95": [
+    0.0525,
+    0.0689
+   ],
+   "rho_embed": 0.0543,
+   "rho_blocks": 0.0634,
+   "DEFF_pred": 1.424,
+   "DEFF_meas": 1.418
+  },
+  {
+   "step": 5000,
+   "val_loss": 4.724,
+   "rho_D": 0.0551,
+   "ci95": [
+    0.0476,
+    0.063
+   ],
+   "rho_embed": 0.0521,
+   "rho_blocks": 0.0558,
+   "DEFF_pred": 1.385,
+   "DEFF_meas": 1.368
+  }
+ ],
+ "failed_preconditions": [],
+ "schema_violations": [],
+ "unfalsifiable_preconditions": [],
+ "undischarged_commitments": [],
+ "uncontrolled_preconditions": [
+  "arm X measured DEFF within 10% of 8",
+  "arm D measured DEFF within 15% of 1+7rho",
+  "per-example grads sum to batch grad (step 0)",
+  "model trained",
+  "\u00a73 commitment arm-S",
+  "\u00a73 commitment arm-D",
+  "\u00a73 commitment arm-X",
+  "\u00a73 commitment pseudo",
+  "\u00a73 commitment layers"
+ ],
+ "waived_controls": {},
+ "control_policy": "warn",
+ "instrument": {
+  "verdict_sha256": "3027d5a29593",
+  "verdict_path": "verdict.py",
+  "vendored": false,
+  "prereg_sha256": "9dc8a1f22513"
+ }
+}

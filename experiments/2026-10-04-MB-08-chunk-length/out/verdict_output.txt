@@ -1,0 +1,44 @@
+
+==========================================================================
+  MB-08 — averaging (A), the start of a chunk (B), learned (C)
+--------------------------------------------------------------------------
+  RAW EVIDENCE (9 sample rows — read before the verdict):
+    unit='mb01_seed0_0'  rho_127=0.0696  F_16=0.0118  a_16=1.14  a_64=1.06  e_16=1.07  e_64=1.03  last_16=1.2  last_64=1.16
+    unit='mb01_seed0_100'  rho_127=0.1047  F_16=0.0173  a_16=0.87  a_64=0.96  e_16=1.06  e_64=1.05  last_16=1.08  last_64=1.01
+    unit='mb01_seed0_500'  rho_127=0.0676  F_16=0.0101  a_16=1.06  a_64=1.03  e_16=2.0  e_64=1.34  last_16=1.25  last_64=1.22
+    unit='mb01_seed0_1500'  rho_127=0.0582  F_16=0.0081  a_16=0.98  a_64=1.05  e_16=3.56  e_64=1.39  last_16=1.56  last_64=0.98
+    unit='mb01_seed0_5000'  rho_127=0.0498  F_16=0.0068  a_16=1.07  a_64=1.2  e_16=4.43  e_64=1.53  last_16=0.97  last_64=1.04
+    unit='mb01b_seed1_1500'  rho_127=0.0617  F_16=0.0086  a_16=0.97  a_64=0.99  e_16=3.58  e_64=1.49  last_16=1.21  last_64=1.01
+    unit='mb01b_seed1_5000'  rho_127=0.0525  F_16=0.0071  a_16=1.03  a_64=1.08  e_16=4.01  e_64=1.5  last_16=0.84  last_64=0.91
+    unit='mb01b_seed2_1500'  rho_127=0.0613  F_16=0.0086  a_16=0.9  a_64=1.06  e_16=3.21  e_64=1.31  last_16=1.0  last_64=0.98
+    unit='mb01b_seed2_5000'  rho_127=0.0533  F_16=0.0072  a_16=0.92  a_64=0.99  e_16=4.02  e_64=1.56  last_16=1.17  last_64=0.82
+--------------------------------------------------------------------------
+  COMPONENTS the verdict is computed from:
+    A: both a in 0.75-1.33 (need >= 5 of 6) 6
+    A: a range, trained          [0.9, 1.2]
+    B: e(16) >= 2 and above e(64) (need >= 5 of 6) 6
+    B: e(16) range, trained      [3.21, 4.43]
+    B: e(64) range, trained      [1.31, 1.56]
+    C: e(16) at steps 0, 100, 500, 1500, 5000 [1.07, 1.06, 2.0, 3.56, 4.43]
+--------------------------------------------------------------------------
+  §3 PRE-REGISTERED COMMITMENTS from experiments/2026-10-04-MB-08-chunk-length/CARD.md (2/2 discharged):
+    ✔ §3 commitment checkpoints  [out/summary.json carries all 9 arms [sha 20160c225ed9]]
+        would fail if: the arm never ran, or ran without covering every value it committed to — “9 checkpoints, measurement seeds 21-29, one per checkpoint”
+    ✔ §3 commitment gate  [out/summary.json carries all 4 arms [sha 20160c225ed9]]
+        would fail if: the arm never ran, or ran without covering every value it committed to — “a(T) and e(T) at T = 16 and 64 for every checkpoint, by analyze.py”
+--------------------------------------------------------------------------
+  PRECONDITIONS on the instrument (3/3 passed):
+    ✔ identical copies DEFF within 8 ± 5%  [observed: [7.935, 8.12]]
+        would fail if: the variance estimator or the batch builder wrong => eight copies of one chunk would not read 8
+    ✔ random groups |rho| under 0.003 (0.006 at steps 0, 100, 500)  [observed: {'mb01_seed0_0': 0.00089, 'mb01_seed0_100': 0.00308, 'mb01_seed0_500': 0.00156, 'mb01_seed0_1500': 0.00094, 'mb01_seed0_5000': 0.00074, 'mb01b_seed1_1500': 0.00157, 'mb01b_seed1_5000': 0.00025, 'mb01b_seed2_1500': 0.00073, 'mb01b_seed2_5000': 0.0011}]
+        would fail if: centring wrong, or the bound too loose to tell 0.0075 from zero => chunks of different articles read a nonzero rho
+    ✔ measured DEFF within 5% of 1 + 7 rho  [observed: 0.0298]
+        would fail if: rho and the batch variance measured on different things => the identity 1 + (m - 1) rho would not close
+--------------------------------------------------------------------------
+  CONTROLS [warn]: 0 demonstrated · 0 waived · 5 uncontrolled
+    ⚠ NO CONTROL, so a pass establishes nothing about whether it could have failed: identical copies DEFF within 8 ± 5%, measured DEFF within 5% of 1 + 7 rho, random groups |rho| under 0.003 (0.006 at steps 0, 100, 500), §3 commitment checkpoints, §3 commitment gate
+--------------------------------------------------------------------------
+  INSTRUMENT: verdict.py 3027d5a29593 (linked to canonical)
+--------------------------------------------------------------------------
+  VERDICT: AGGREGATES · START-SPECIAL · LEARNED
+==========================================================================

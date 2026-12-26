@@ -1,0 +1,58 @@
+
+==========================================================================
+  MB-04 — tokens within a sequence
+--------------------------------------------------------------------------
+  RAW EVIDENCE (9 sample rows — read before the verdict):
+    unit='mb01_seed0_0'  fades=False  overlap=True  time_series=False  rho_lag1=0.0016  ci_lag1=[-0.0018, 0.0054]  rho_far=0.0012  ci_far=[-0.0002, 0.0025]  deff_meas=1.4419  deff_pred=1.3722  cluster_extrap=1.4679  eff_tokens=88.0763
+    unit='mb01_seed0_100'  fades=False  overlap=True  time_series=False  rho_lag1=0.0043  ci_lag1=[-0.0013, 0.0098]  rho_far=0.0007  ci_far=[-0.0011, 0.0024]  deff_meas=1.3236  deff_pred=1.255  cluster_extrap=1.4117  eff_tokens=95.9502
+    unit='mb01_seed0_500'  fades=False  overlap=True  time_series=True  rho_lag1=0.0025  ci_lag1=[-0.004, 0.0097]  rho_far=0.0001  ci_far=[-0.0009, 0.0013]  deff_meas=1.2153  deff_pred=1.1988  cluster_extrap=1.7973  eff_tokens=104.4986
+    unit='mb01_seed0_1500'  fades=False  overlap=True  time_series=True  rho_lag1=0.0038  ci_lag1=[-0.0031, 0.0102]  rho_far=0.0  ci_far=[-0.0004, 0.0005]  deff_meas=1.1556  deff_pred=1.1364  cluster_extrap=1.665  eff_tokens=109.9028
+    unit='mb01_seed0_5000'  fades=False  overlap=True  time_series=True  rho_lag1=0.0062  ci_lag1=[-0.0005, 0.0133]  rho_far=0.0002  ci_far=[-0.0002, 0.0006]  deff_meas=1.1119  deff_pred=1.1043  cluster_extrap=1.466  eff_tokens=114.2196
+    unit='mb01b_seed1_1500'  fades=False  overlap=True  time_series=True  rho_lag1=0.0041  ci_lag1=[-0.0023, 0.0108]  rho_far=0.0002  ci_far=[-0.0003, 0.0006]  deff_meas=1.166  deff_pred=1.1322  cluster_extrap=1.9063  eff_tokens=108.9167
+    unit='mb01b_seed1_5000'  fades=False  overlap=True  time_series=True  rho_lag1=0.0029  ci_lag1=[-0.0036, 0.0098]  rho_far=0.0004  ci_far=[0.0, 0.0008]  deff_meas=1.1133  deff_pred=1.0848  cluster_extrap=1.6155  eff_tokens=114.0799
+    unit='mb01b_seed2_1500'  fades=False  overlap=True  time_series=True  rho_lag1=0.0003  ci_lag1=[-0.0075, 0.0074]  rho_far=0.0002  ci_far=[-0.0002, 0.0007]  deff_meas=1.1583  deff_pred=1.0912  cluster_extrap=1.6998  eff_tokens=109.6406
+    unit='mb01b_seed2_5000'  fades=False  overlap=True  time_series=True  rho_lag1=0.0026  ci_lag1=[-0.0034, 0.0089]  rho_far=0.0004  ci_far=[0.0, 0.0008]  deff_meas=1.1133  deff_pred=1.078  cluster_extrap=1.3195  eff_tokens=114.0789
+--------------------------------------------------------------------------
+  COMPONENTS the verdict is computed from:
+    FADES (need >= 7 of 9)       0
+    FLAT, CIs overlap (need >= 7 of 9) 9
+    TIME-SERIES secondary (need >= 7 of 9) 7
+    effective tokens per 127     {'mb01_seed0_0': 88.1, 'mb01_seed0_100': 96.0, 'mb01_seed0_500': 104.5, 'mb01_seed0_1500': 109.9, 'mb01_seed0_5000': 114.2, 'mb01b_seed1_1500': 108.9, 'mb01b_seed1_5000': 114.1, 'mb01b_seed2_1500': 109.6, 'mb01b_seed2_5000': 114.1}
+--------------------------------------------------------------------------
+  §3 PRE-REGISTERED COMMITMENTS from experiments/2026-10-03-MB-04-tokens-within-sequence/CARD.md (9/9 discharged):
+    ✔ §3 commitment mb01_seed0_0  [out/mb01_seed0_0/result.json carries all 5 arms [sha e761dd1dc97c]]
+        would fail if: the arm never ran, or ran without covering every value it committed to — “checkpoints: MB-01 seed 0 at 0, 100, 500, 1,500, 5,000; MB-01b seeds 1, 2 at 1,500, 5,000”
+    ✔ §3 commitment mb01_seed0_100  [out/mb01_seed0_100/result.json carries all 5 arms [sha a2cd7d60ac4a]]
+        would fail if: the arm never ran, or ran without covering every value it committed to — “checkpoints: MB-01 seed 0 at 0, 100, 500, 1,500, 5,000; MB-01b seeds 1, 2 at 1,500, 5,000”
+    ✔ §3 commitment mb01_seed0_500  [out/mb01_seed0_500/result.json carries all 5 arms [sha abcfb04a46c2]]
+        would fail if: the arm never ran, or ran without covering every value it committed to — “checkpoints: MB-01 seed 0 at 0, 100, 500, 1,500, 5,000; MB-01b seeds 1, 2 at 1,500, 5,000”
+    ✔ §3 commitment mb01_seed0_1500  [out/mb01_seed0_1500/result.json carries all 5 arms [sha a8966d6592fa]]
+        would fail if: the arm never ran, or ran without covering every value it committed to — “checkpoints: MB-01 seed 0 at 0, 100, 500, 1,500, 5,000; MB-01b seeds 1, 2 at 1,500, 5,000”
+    ✔ §3 commitment mb01_seed0_5000  [out/mb01_seed0_5000/result.json carries all 5 arms [sha 42392b14f790]]
+        would fail if: the arm never ran, or ran without covering every value it committed to — “checkpoints: MB-01 seed 0 at 0, 100, 500, 1,500, 5,000; MB-01b seeds 1, 2 at 1,500, 5,000”
+    ✔ §3 commitment mb01b_seed1_1500  [out/mb01b_seed1_1500/result.json carries all 5 arms [sha 7c679285bab5]]
+        would fail if: the arm never ran, or ran without covering every value it committed to — “checkpoints: MB-01 seed 0 at 0, 100, 500, 1,500, 5,000; MB-01b seeds 1, 2 at 1,500, 5,000”
+    ✔ §3 commitment mb01b_seed1_5000  [out/mb01b_seed1_5000/result.json carries all 5 arms [sha e84c0b4a62f6]]
+        would fail if: the arm never ran, or ran without covering every value it committed to — “checkpoints: MB-01 seed 0 at 0, 100, 500, 1,500, 5,000; MB-01b seeds 1, 2 at 1,500, 5,000”
+    ✔ §3 commitment mb01b_seed2_1500  [out/mb01b_seed2_1500/result.json carries all 5 arms [sha 421a6c5afa2e]]
+        would fail if: the arm never ran, or ran without covering every value it committed to — “checkpoints: MB-01 seed 0 at 0, 100, 500, 1,500, 5,000; MB-01b seeds 1, 2 at 1,500, 5,000”
+    ✔ §3 commitment mb01b_seed2_5000  [out/mb01b_seed2_5000/result.json carries all 5 arms [sha 19b8e33374d5]]
+        would fail if: the arm never ran, or ran without covering every value it committed to — “checkpoints: MB-01 seed 0 at 0, 100, 500, 1,500, 5,000; MB-01b seeds 1, 2 at 1,500, 5,000”
+--------------------------------------------------------------------------
+  PRECONDITIONS on the instrument (4/4 passed):
+    ✔ exactness < 1e-4 (per-token and one-token-per-sequence vs sequence gradient)  [observed: {'mb01_seed0_0': ['4.2e-06', '1.5e-06'], 'mb01_seed0_100': ['2.5e-06', '1.0e-06'], 'mb01_seed0_500': ['2.2e-06', '1.3e-06'], 'mb01_seed0_1500': ['4.1e-06', '1.6e-06'], 'mb01_seed0_5000': ['3.5e-06', '1.7e-06'], 'mb01b_seed1_1500': ['3.6e-06', '1.6e-06'], 'mb01b_seed1_5000': ['3.6e-06', '1.8e-06'], 'mb01b_seed2_1500': ['3.9e-06', '1.6e-06'], 'mb01b_seed2_5000': ['3.7e-06', '1.8e-06']}]
+        would fail if: per-token vmap, chunking or the one-position head wrong => relative error far above 1e-4 (0.456 when MPS ran out of memory)
+    ✔ identical copies DEFF within 16 ± 10%  [observed: {'mb01_seed0_0': 15.96, 'mb01_seed0_100': 15.91, 'mb01_seed0_500': 15.61, 'mb01_seed0_1500': 15.48, 'mb01_seed0_5000': 15.58, 'mb01b_seed1_1500': 15.87, 'mb01b_seed1_5000': 15.64, 'mb01b_seed2_1500': 15.85, 'mb01b_seed2_5000': 15.59}]
+        would fail if: reference or variance estimator wrong => 8 sequences × 16 copies would not read DEFF = 16
+    ✔ random groups |rho| < 0.01 in every lag bin at T = 127  [observed: {'mb01_seed0_0': 0.0028, 'mb01_seed0_100': 0.0037, 'mb01_seed0_500': 0.0029, 'mb01_seed0_1500': 0.0049, 'mb01_seed0_5000': 0.0017, 'mb01b_seed1_1500': 0.003, 'mb01b_seed1_5000': 0.0022, 'mb01b_seed2_1500': 0.0038, 'mb01b_seed2_5000': 0.0023}]
+        would fail if: centring wrong => tokens from different sequences read rho ~ G/sigma2 (0.2 at init in MB-02b)
+    ✔ self-pairs rho = 1  [observed: {'mb01_seed0_0': 1.0, 'mb01_seed0_100': 1.0, 'mb01_seed0_500': 1.0, 'mb01_seed0_1500': 1.0, 'mb01_seed0_5000': 1.0, 'mb01b_seed1_1500': 1.0, 'mb01b_seed1_5000': 1.0, 'mb01b_seed2_1500': 1.0, 'mb01b_seed2_5000': 1.0}]
+        would fail if: pairing of identical token gradients wrong => rho != 1
+--------------------------------------------------------------------------
+  CONTROLS [warn]: 0 demonstrated · 0 waived · 13 uncontrolled
+    ⚠ NO CONTROL, so a pass establishes nothing about whether it could have failed: exactness < 1e-4 (per-token and one-token-per-sequence vs sequence gradient), identical copies DEFF within 16 ± 10%, random groups |rho| < 0.01 in every lag bin at T = 127, self-pairs rho = 1, §3 commitment mb01_seed0_0, §3 commitment mb01_seed0_100, §3 commitment mb01_seed0_1500, §3 commitment mb01_seed0_500, §3 commitment mb01_seed0_5000, §3 commitment mb01b_seed1_1500, §3 commitment mb01b_seed1_5000, §3 commitment mb01b_seed2_1500, §3 commitment mb01b_seed2_5000
+--------------------------------------------------------------------------
+  INSTRUMENT: verdict.py 3027d5a29593 (linked to canonical)
+--------------------------------------------------------------------------
+  VERDICT: FLAT
+==========================================================================

@@ -1,0 +1,183 @@
+{
+ "id": "MB-03b",
+ "repo": "minibatch-design-effect",
+ "status": "confirmed",
+ "confidence": "pre-registered-confirmatory",
+ "date": "2026-10-02",
+ "insight": "Same-author chunks from different PG-19 books have gradients correlated at rho 0.017-0.024, a third to a half of same-book chunks' 0.052-0.057, and the author term matches its measured design effect; but the three-stage formula underpredicts the nested batch (1.37-1.45 against 1.88-2.04 measured).",
+ "preconditions": {
+  "passed": 6,
+  "of": 6,
+  "could_have_failed": "arm X measured DEFF within 15% of 8: reference batch or variance estimator wrong => identical-copy batches would not read DEFF = m"
+ },
+ "verdict": "AUTHOR-CLUSTERED",
+ "inconclusive": false,
+ "components": {
+  "seed2": {
+   "author_clustered": true,
+   "author_negligible": false,
+   "doc_beyond_author_at_5000": true,
+   "nest_within_15pct": false
+  },
+  "seed3": {
+   "author_clustered": true,
+   "author_negligible": false,
+   "doc_beyond_author_at_5000": true,
+   "nest_within_15pct": false
+  },
+  "AUTHOR-CLUSTERED (both seeds, both snapshots)": true,
+  "DOC-BEYOND-AUTHOR at 5000 (both seeds)": true,
+  "FORMULA-TRANSPORTS (both seeds, both snapshots)": false,
+  "reported, not gated: DOC and AUTH measured vs 1+7rho": [
+   [
+    "seed2",
+    1500,
+    "DOC",
+    2.263,
+    1.362
+   ],
+   [
+    "seed2",
+    1500,
+    "AUTH",
+    1.14,
+    1.158
+   ],
+   [
+    "seed2",
+    5000,
+    "DOC",
+    2.463,
+    1.384
+   ],
+   [
+    "seed2",
+    5000,
+    "AUTH",
+    1.106,
+    1.118
+   ],
+   [
+    "seed3",
+    1500,
+    "DOC",
+    2.25,
+    1.397
+   ],
+   [
+    "seed3",
+    1500,
+    "AUTH",
+    1.135,
+    1.164
+   ],
+   [
+    "seed3",
+    5000,
+    "DOC",
+    2.678,
+    1.385
+   ],
+   [
+    "seed3",
+    5000,
+    "AUTH",
+    1.104,
+    1.126
+   ]
+  ],
+  "AUTHOR-NEGLIGIBLE (both seeds, all)": false
+ },
+ "evidence_sample": [
+  {
+   "seed": "seed2",
+   "step": 1500,
+   "val_loss": 4.81,
+   "rho_doc": 0.0517,
+   "ci_doc": [
+    0.0337,
+    0.074
+   ],
+   "rho_author": 0.0226,
+   "ci_author": [
+    0.0128,
+    0.0377
+   ],
+   "nest_pred": 1.426,
+   "nest_meas": 1.878,
+   "X_meas": 8.1
+  },
+  {
+   "seed": "seed2",
+   "step": 5000,
+   "val_loss": 4.43,
+   "rho_doc": 0.0549,
+   "ci_doc": [
+    0.0406,
+    0.07
+   ],
+   "rho_author": 0.0169,
+   "ci_author": [
+    0.0103,
+    0.0256
+   ],
+   "nest_pred": 1.367,
+   "nest_meas": 1.927,
+   "X_meas": 8.099
+  },
+  {
+   "seed": "seed3",
+   "step": 1500,
+   "val_loss": 4.81,
+   "rho_doc": 0.0567,
+   "ci_doc": [
+    0.0387,
+    0.0784
+   ],
+   "rho_author": 0.0235,
+   "ci_author": [
+    0.0139,
+    0.0356
+   ],
+   "nest_pred": 1.452,
+   "nest_meas": 1.877,
+   "X_meas": 8.098
+  },
+  {
+   "seed": "seed3",
+   "step": 5000,
+   "val_loss": 4.44,
+   "rho_doc": 0.055,
+   "ci_doc": [
+    0.0413,
+    0.0688
+   ],
+   "rho_author": 0.018,
+   "ci_author": [
+    0.0115,
+    0.0261
+   ],
+   "nest_pred": 1.381,
+   "nest_meas": 2.035,
+   "X_meas": 8.123
+  }
+ ],
+ "failed_preconditions": [],
+ "schema_violations": [],
+ "unfalsifiable_preconditions": [],
+ "undischarged_commitments": [],
+ "uncontrolled_preconditions": [
+  "arm X measured DEFF within 15% of 8",
+  "loss falls by >= 3 nats",
+  "\u00a73 commitment seed2",
+  "\u00a73 commitment seed3"
+ ],
+ "waived_controls": {},
+ "control_policy": "warn",
+ "instrument": {
+  "verdict_sha256": "3027d5a29593",
+  "verdict_path": "verdict.py",
+  "vendored": false,
+  "prereg_sha256": "9dc8a1f22513"
+ }
+}

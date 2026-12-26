@@ -1,0 +1,11 @@
+{
+  "arm": "copies",
+  "B": 32,
+  "m": 2,
+  "seed": 0,
+  "steps_run": 3350,
+  "train_seconds": 623.0,
+  "steps_to_target": {
+    "5.1907": 3261.406140407092
+  }
+}

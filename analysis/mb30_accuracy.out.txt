@@ -1,0 +1,16 @@
+arm      accuracy at update 100 by seed      mean    seed sd
+b16_g1   [0.5781 0.6172 0.625 ]  0.6068  0.0251
+b32_g1   [0.5898 0.6289 0.6367]  0.6185  0.0251
+b64_g1   [0.6719 0.6406 0.6367]  0.6497  0.0193
+b64_g4   [0.6133 0.6289 0.625 ]  0.6224  0.0081
+b64_g8   [0.6289 0.6055 0.5898]  0.6081  0.0197
+pooled seed sd 0.0204 (df 10); binomial sd of one run at p = 0.62 on 256 prompts: 0.0303
+se of a difference of two 3-seed means 0.0167; smallest difference detectable at 80% power: 0.0518
+b64_g1 - b64_g8: +0.0417  95% [+0.0045, +0.0788]  t = 2.50  p = 0.032
+b64_g1 - b64_g4: +0.0273  95% [-0.0098, +0.0645]  t = 1.64  p = 0.132
+b64_g1 - b32_g1: +0.0312  95% [-0.0059, +0.0684]  t = 1.87  p = 0.090
+b64_g1 - b16_g1: +0.0430  95% [+0.0058, +0.0801]  t = 2.58  p = 0.028
+accuracy ruler: 0.5176 + 0.0215 per doubling (ruler means [0.6068 0.6185 0.6497])
+b64_g8: accuracy reads like 18.5 separate-prompt samples (point estimate, no interval: ruler slope is 2.6 se from 0)
+b64_g4: accuracy reads like 29.4 separate-prompt samples (point estimate, no interval: ruler slope is 2.6 se from 0)
+across the 15 runs, held-out KL against accuracy: r = -0.75 (p = 0.0012)

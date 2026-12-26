@@ -1,0 +1,181 @@
+{
+ "id": "MB-02c",
+ "repo": "minibatch-design-effect",
+ "status": "confirmed",
+ "confidence": "pre-registered-confirmatory",
+ "date": "2026-10-02",
+ "insight": "Document-level gradient correlation falls monotonically with familiarity, certified on fresh seeds: relative to never-seen articles it drops with every added exposure up to 6.5, and the curve is a quick fall to a floor rather than a steady line.",
+ "preconditions": {
+  "passed": 9,
+  "of": 9,
+  "could_have_failed": "arm D measured DEFF within 15% of predicted, every pool: per-example gradients do not add up to what the batch sees => predicted and measured DEFF diverge"
+ },
+ "verdict": "DOSE-RESPONSE",
+ "inconclusive": false,
+ "components": {
+  "fam8 below held-out (seed2, seed3)": [
+   true,
+   true
+  ],
+  "seed-mean exposures": [
+   0.0,
+   0.79,
+   1.58,
+   3.14,
+   6.5
+  ],
+  "seed-mean rho": [
+   0.0529,
+   0.0501,
+   0.0438,
+   0.0406,
+   0.0375
+  ],
+  "relative to dose 0": [
+   1.0,
+   0.947,
+   0.827,
+   0.767,
+   0.709
+  ],
+  "Spearman (need <= -0.9)": -1.0,
+  "fits": {
+   "exp(-e/tau)": {
+    "param": 15.3266,
+    "sse": 0.0109
+   },
+   "1/(1+e/e0)": {
+    "param": 12.5822,
+    "sse": 0.0074
+   },
+   "floor+(1-floor)exp(-e/tau)": {
+    "floor": 0.68,
+    "tau": 2.494,
+    "sse": 0.0017
+   }
+  }
+ },
+ "evidence_sample": [
+  {
+   "seed": "seed2",
+   "pool": "heldout",
+   "exposures": 0.0,
+   "rho": 0.0518,
+   "ci95": [
+    0.0453,
+    0.0586
+   ]
+  },
+  {
+   "seed": "seed2",
+   "pool": "fam1",
+   "exposures": 0.79,
+   "rho": 0.0492,
+   "ci95": [
+    0.0433,
+    0.0559
+   ]
+  },
+  {
+   "seed": "seed2",
+   "pool": "fam2",
+   "exposures": 1.58,
+   "rho": 0.0443,
+   "ci95": [
+    0.0389,
+    0.0505
+   ]
+  },
+  {
+   "seed": "seed2",
+   "pool": "fam4",
+   "exposures": 3.14,
+   "rho": 0.0407,
+   "ci95": [
+    0.035,
+    0.0467
+   ]
+  },
+  {
+   "seed": "seed2",
+   "pool": "fam8",
+   "exposures": 6.5,
+   "rho": 0.0364,
+   "ci95": [
+    0.0322,
+    0.0409
+   ]
+  },
+  {
+   "seed": "seed3",
+   "pool": "heldout",
+   "exposures": 0.0,
+   "rho": 0.0541,
+   "ci95": [
+    0.0472,
+    0.0617
+   ]
+  },
+  {
+   "seed": "seed3",
+   "pool": "fam1",
+   "exposures": 0.79,
+   "rho": 0.0511,
+   "ci95": [
+    0.0447,
+    0.0585
+   ]
+  },
+  {
+   "seed": "seed3",
+   "pool": "fam2",
+   "exposures": 1.58,
+   "rho": 0.0433,
+   "ci95": [
+    0.0385,
+    0.0486
+   ]
+  },
+  {
+   "seed": "seed3",
+   "pool": "fam4",
+   "exposures": 3.13,
+   "rho": 0.0405,
+   "ci95": [
+    0.0349,
+    0.0461
+   ]
+  },
+  {
+   "seed": "seed3",
+   "pool": "fam8",
+   "exposures": 6.5,
+   "rho": 0.0386,
+   "ci95": [
+    0.0344,
+    0.0428
+   ]
+  }
+ ],
+ "failed_preconditions": [],
+ "schema_violations": [],
+ "unfalsifiable_preconditions": [],
+ "undischarged_commitments": [],
+ "uncontrolled_preconditions": [
+  "arm X measured DEFF within 10% of 8, every pool",
+  "arm D measured DEFF within 15% of predicted, every pool",
+  "exposures at step 5,000 within 10% of plan, every set and seed",
+  "step-0 CI of every dose set overlaps held-out's",
+  "math kernel reproduces MB-01 step 0 on athena",
+  "\u00a73 commitment seed2",
+  "\u00a73 commitment seed3"
+ ],
+ "waived_controls": {},
+ "control_policy": "warn",
+ "instrument": {
+  "verdict_sha256": "3027d5a29593",
+  "verdict_path": "verdict.py",
+  "vendored": false,
+  "prereg_sha256": "9dc8a1f22513"
+ }
+}

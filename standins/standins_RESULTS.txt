@@ -1,0 +1,92 @@
+Section 4.9 and Summary item 11: a cheap slice of the model as a stand-in
+=========================================================================
+where       what                                                            note prints  recomputed  level              source
+----------  --------------------------------------------------------------  -----------  ----------  --------  -------  ---------------------------------------------------------------------
+§4.9        recomputed against the scorer's summary                                                  INFO               experiments/2026-10-05-MB-10-cheap-standins/out/summary.json
+            ^ largest difference: rho_all 7e-18 over 27 conditions, k 0e+00 over 5 slices
+§4.9        parameter groups                                                25           25.00       RAW       OK       experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+§4.9        saved models (run folders with tables)                          15           15.00       RAW       OK       experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+§4.9        conditions                                                      27           27.00       RAW       OK       experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+§4.9        Wikipedia checkpoints that fit k                                5            5.00        RAW       OK       experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+§4.9        conditions not used to fit k                                    22           22.00       RAW       OK       experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+§4.9        unseen: other seeds                                             4            4.00        RAW       OK       experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+§4.9        unseen: familiarity                                             10           10.00       RAW       OK       experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+§4.9        unseen: PG-19                                                   8            8.00        RAW       OK       experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+§4.9        k as defined in the text: 'the median of rho_all / rho_slice'                            INFO               experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+            ^ the printed k values are the median of rho_slice / rho_all, as the scorer computes it. The median of rho_all / rho_slice is 0.749 (output layer), 0.494 (normalization layers), 0.759 (last block)
+§4.9        output layer: k (median of rho_slice / rho_all)                 1.34         1.3351      RAW       OK       experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+§4.9        output layer: other seeds within 15%, of 4                      4            4.00        RAW       OK       experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+§4.9        output layer: familiarity within 15%, of 10                     5            5.00        RAW       OK       experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+§4.9        output layer: PG-19 within 15%, of 8                            0            0.00        RAW       OK       experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+§4.9        output layer: PG-19 error nearest zero, %                       −48          -47.95      RAW       OK       experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+§4.9        output layer: PG-19 error farthest from zero, %                 −67          -67.28      RAW       OK       experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+§4.9        normalization layers: k (median of rho_slice / rho_all)         2.02         2.0243      RAW       OK       experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+§4.9        normalization layers: other seeds within 15%, of 4              4            4.00        RAW       OK       experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+§4.9        normalization layers: familiarity within 15%, of 10             10           10.00       RAW       OK       experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+§4.9        normalization layers: PG-19 within 15%, of 8                    3            3.00        RAW       OK       experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+§4.9        normalization layers: PG-19 error nearest zero, %               +9           8.73        RAW       OK       experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+§4.9        normalization layers: PG-19 error farthest from zero, %         +22          22.29       RAW       OK       experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+§4.9        last block: k (median of rho_slice / rho_all)                   1.32         1.3169      RAW       OK       experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+§4.9        last block: other seeds within 15%, of 4                        4            4.00        RAW       OK       experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+§4.9        last block: familiarity within 15%, of 10                       9            9.00        RAW       OK       experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+§4.9        last block: PG-19 within 15%, of 8                              0            0.00        RAW       OK       experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+§4.9        last block: PG-19 error nearest zero, %                         −21          -21.10      RAW       OK       experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+§4.9        last block: PG-19 error farthest from zero, %                   −54          -54.32      RAW       OK       experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+§4.9        output layer: familiarity error, low end, %                     +2           1.68        RAW       OK       experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+§4.9        output layer: familiarity error, high end, %                    +30          30.01       RAW       OK       experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+§4.9        normalization layers: familiarity, largest |error|, %           5.5          5.499       RAW       OK       experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+§4.9        output layer 'reads a half to a third of the expected value on                           INFO               experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+            ^ 0.52 to 0.33 of the expected value
+§4.9        output layer 'falls less with familiarity than the full model                            INFO               experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+            ^ its error rises with exposure in both seeds: +5% +11% +16% +22% +30%; +2% +8% +14% +17% +24%
+§4.9        normalization layers: seeds and familiarity, largest |error|,   8            8.42        RAW       OK       experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+§4.9        normalization layers: parameters                                4,608        4608.00     RAW       OK       src/mbde/model.py
+            ^ from the model's shapes, not from run output
+§4.9        normalization layers: share of the model's parameters, %        0.03         0.0287      RAW       OK       src/mbde/model.py
+            ^ of 16,058,112 parameters
+§4.9        four MLPs: parameters, millions                                 2.1          2.102       RAW       OK       src/mbde/model.py
+§4.9        four MLPs: share of the model's parameters, %                   13           13.09       RAW       OK       src/mbde/model.py
+§4.9        normalization layers: ratio to the full model at step 0         1.60         1.6006      RAW       OK       experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+§4.9        normalization layers: ratio at step 100                         1.45         1.4537      RAW       OK       experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+§4.9        normalization layers: ratio at steps 500 to 5,000, low end      2.0          2.024       RAW       OK       experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+§4.9        normalization layers: ratio at steps 500 to 5,000, high end     2.2          2.216       RAW       OK       experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+§4.9        normalization layers: k fitted on steps 500 to 5,000            2.10         2.0982      RAW       OK       experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+§4.9        normalization layers: within 15% under the refit, of 22         21           21.00       RAW       OK       experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+§4.9        four MLPs: within 15%, of 22                                    22           22.00       RAW       OK       experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+§4.9        four MLPs: k                                                    0.926        0.92575     RAW       OK       experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+§4.9        four MLPs: PG-19 error, low end, %                              −3           -3.30       RAW       OK       experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+§4.9        four MLPs: PG-19 error, high end, %                             +11          10.54       RAW       OK       experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+§4.9        'rho_all is exactly the variance-weighted sum of the groups' r                           INFO               experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+            ^ embeddings and blocks, weights M2 - Gx: largest gap over 27 conditions 3e-17
+§4.9        embeddings: share of gradient variance, low end, %              11           17.24       RAW       DIFFERS  experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+            ^ the note's range is not reproduced by any one definition tried; the audit's computation is not committed
+§4.9        embeddings: share of gradient variance, high end, %             26           31.94       RAW       DIFFERS  experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+            ^ the note's range is not reproduced by any one definition tried; the audit's computation is not committed
+§4.9        embeddings: rho relative to the blocks', Wikipedia, low end (1  0.80         0.8044      RAW       OK       experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+            ^ every Wikipedia condition after step 500, familiarity included
+§4.9        embeddings: rho relative to the blocks', Wikipedia, high end    0.88         0.9066      RAW       DIFFERS  experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+            ^ over the 16 Wikipedia conditions after step 500 the high end is 0.91; the 8 on articles not seen in training read 0.804 to 0.875
+§4.9        embeddings: rho relative to the blocks', PG-19, low end (8 con  0.35         0.3490      RAW       OK       experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+§4.9        embeddings: rho relative to the blocks', PG-19, high end        0.48         0.4762      RAW       OK       experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+§4.9        'at step 5,000 about 13% remains inside the blocks'             13                       NOT-HERE           experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+            ^ the audit's decomposition is not committed and the text does not define the quantity
+§4.9        one reading of it: normalization layers' rho over the blocks'                            INFO               experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+            ^ PG-19 mean 2.147 against Wikipedia mean 1.914 (three seeds): +12.2%
+§4.9        rank agreement recomputed against the scorer's summary                                   INFO               experiments/2026-10-05-MB-10-cheap-standins/out/summary.json
+            ^ largest difference over 6 slices 0e+00
+§4.9        model-based slices: rank agreement with the full model, lowest  0.73         0.7260      RAW       OK       experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+            ^ median over the 27 conditions for each of the five model-based slices the scorer reports; the range is over slices
+§4.9        model-based slices: rank agreement, highest (all blocks)        0.99         0.9929      RAW       OK       experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+§4.9        the same rank agreement condition by condition                                           INFO               experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+            ^ 0.32 to 1.00 over 135 slice-condition pairs
+§4.9        TF-IDF overlap: median rank agreement, 27 conditions            0.52         0.5235      RAW       OK       experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+§4.9        TF-IDF overlap: median rank agreement, PG-19                    0.29         0.2926      RAW       OK       experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+Summary 11  cheap slices tested as stand-ins                                3            3.00        RAW       OK       experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+Summary 11  'None carried over to Project Gutenberg within 15%'                                      INFO               experiments/2026-10-05-MB-10-cheap-standins/out/<run>/<condition>.npz
+            ^ PG-19 conditions within 15%: 0 of 8, 3 of 8, 0 of 8 (output layer, normalization layers, last block)
+
+rows: INFO 9, NOT-HERE 1, RAW 55; MISMATCH 0
+DIFFERS (documented in the README) 3
+  DIFFERS  §4.9  embeddings: share of gradient variance, low end, %: note prints 11, recomputed 17.24
+  DIFFERS  §4.9  embeddings: share of gradient variance, high end, %: note prints 26, recomputed 31.94
+  DIFFERS  §4.9  embeddings: rho relative to the blocks', Wikipedia, high end: note prints 0.88, recomputed 0.9066

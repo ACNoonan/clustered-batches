@@ -1,0 +1,54 @@
+
+==========================================================================
+  MB-02b — familiarity dose sweep
+--------------------------------------------------------------------------
+  RAW EVIDENCE (10 sample rows — read before the verdict):
+    seed='seed2'  pool='heldout'  exposures=0.0  rho=0.0518  ci95=[0.0453, 0.0586]
+    seed='seed2'  pool='fam1'  exposures=0.79  rho=0.0492  ci95=[0.0433, 0.0559]
+    seed='seed2'  pool='fam2'  exposures=1.58  rho=0.0443  ci95=[0.0389, 0.0505]
+    seed='seed2'  pool='fam4'  exposures=3.14  rho=0.0407  ci95=[0.035, 0.0467]
+    seed='seed2'  pool='fam8'  exposures=6.5  rho=0.0364  ci95=[0.0322, 0.0409]
+    seed='seed3'  pool='heldout'  exposures=0.0  rho=0.0541  ci95=[0.0472, 0.0617]
+    seed='seed3'  pool='fam1'  exposures=0.79  rho=0.0511  ci95=[0.0447, 0.0585]
+    seed='seed3'  pool='fam2'  exposures=1.58  rho=0.0433  ci95=[0.0385, 0.0486]
+    seed='seed3'  pool='fam4'  exposures=3.13  rho=0.0405  ci95=[0.0349, 0.0461]
+    seed='seed3'  pool='fam8'  exposures=6.5  rho=0.0386  ci95=[0.0344, 0.0428]
+--------------------------------------------------------------------------
+  COMPONENTS the verdict is computed from:
+    fam8 below held-out (seed2, seed3) (True, True)
+    seed-mean exposures          [np.float64(0.0), np.float64(0.79), np.float64(1.58), np.float64(3.14), np.float64(6.5)]
+    seed-mean rho                [np.float64(0.0529), np.float64(0.0501), np.float64(0.0438), np.float64(0.0406), np.float64(0.0375)]
+    relative to dose 0           [np.float64(1.0), np.float64(0.947), np.float64(0.827), np.float64(0.767), np.float64(0.709)]
+    Spearman (need <= -0.9)      -1.0
+    fits                         {'exp(-e/tau)': {'param': 15.3266, 'sse': 0.0109}, '1/(1+e/e0)': {'param': 12.5822, 'sse': 0.0074}, 'floor+(1-floor)exp(-e/tau)': {'floor': 0.68, 'tau': 2.494, 'sse': 0.0017}}
+--------------------------------------------------------------------------
+  §3 PRE-REGISTERED COMMITMENTS from experiments/2026-10-02-MB-02c-dose-sweep-certified/CARD.md (2/2 discharged):
+    ✔ §3 commitment seed2  [out/seed2/rho_by_snapshot.json carries all 7 arms [sha cf15b33f5609]]
+        would fail if: the arm never ran, or ran without covering every value it committed to — “seeds: 2 and 3”
+    ✔ §3 commitment seed3  [out/seed3/rho_by_snapshot.json carries all 7 arms [sha b0c6c6654e87]]
+        would fail if: the arm never ran, or ran without covering every value it committed to — “seeds: 2 and 3”
+--------------------------------------------------------------------------
+  PRECONDITIONS on the instrument (7/7 passed):
+    ✔ arm X rho = 1, every pool  [observed: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]]
+        would fail if: fails on the negative control by construction (identical copies give rho = 1)
+    ✔ arm X measured DEFF within 10% of 8, every pool  [observed: [7.99, 7.888, 7.999, 8.029, 8.023, 8.065, 8.014, 8.015, 7.99, 7.925, 8.044, 7.967, 8.085, 7.975, 7.931, 7.891, 7.962, 7.892, 8.002, 7.978, 8.068, 7.96, 7.986, 7.894, 7.913, 8.073, 7.955, 8.052, 7.942, 7.92]]
+        would fail if: variance estimator or batch construction wrong => identical-copy batches would not read DEFF = m
+    ✔ |rho_random groups| < 0.01, every pool  [observed: [-0.0003, 0.0003, -0.0004, 0.0001, -0.0009, 0.0006, 0.0003, 0.0004, -0.0001, 0.0005, -0.0004, 0.0006, 0.0004, 0.0, -0.0001, -0.0001, -0.0016, -0.0006, -0.0014, -0.0006, 0.0006, 0.0002, -0.0001, 0.0001, 0.0001, -0.0011, -0.0002, 0.0002, 0.0006, -0.0001]]
+        would fail if: fails on the negative control by construction (random groups of distinct articles read |rho| < 0.01)
+    ✔ arm D measured DEFF within 15% of predicted, every pool  [observed: [-0.0228, -0.0471, -0.05, 0.02, -0.0091, -0.0121, -0.0465, -0.0275, -0.014, -0.0145, 0.0033, -0.0318, -0.0154, -0.0122, -0.0111, -0.0412, -0.0385, -0.0486, 0.0361, -0.011, -0.0184, -0.0458, -0.0064, -0.012, -0.0185, -0.0073, -0.0327, -0.0116, -0.0021, -0.0195]]
+        would fail if: per-example gradients do not add up to what the batch sees => predicted and measured DEFF diverge
+    ✔ exposures at step 5,000 within 10% of plan, every set and seed  [observed: {'seed2': {'fam1': 0.787, 'fam2': 1.577, 'fam4': 3.136, 'fam8': 6.503}, 'seed3': {'fam1': 0.787, 'fam2': 1.577, 'fam4': 3.135, 'fam8': 6.502}}]
+        would fail if: a dose set not fed at its rate => exposures far from 0.79/1.58/3.14/6.51
+    ✔ step-0 CI of every dose set overlaps held-out's  [observed: {'seed2': {'heldout': [0.0625, 0.093], 'fam1': [0.0677, 0.0858], 'fam2': [0.0679, 0.0869], 'fam4': [0.0592, 0.0778], 'fam8': [0.0649, 0.0833]}, 'seed3': {'heldout': [0.0587, 0.0901], 'fam1': [0.0603, 0.0776], 'fam2': [0.0608, 0.079], 'fam4': [0.053, 0.0703], 'fam8': [0.0587, 0.0748]}}]
+        would fail if: dose sets differ from held-out before training => dose confounded with article choice
+    ✔ math kernel reproduces MB-01 step 0 on athena  [observed: 0.076839 vs 0.076839, diff 2.88e-09, 'math attention kernel on' (smoke log)]
+        would fail if: kernel or ROCm changed the estimator => diff far above 1e-4
+--------------------------------------------------------------------------
+  CONTROLS [warn]: 2 demonstrated · 0 waived · 7 uncontrolled
+    ⚠ NO CONTROL, so a pass establishes nothing about whether it could have failed: arm D measured DEFF within 15% of predicted, every pool, arm X measured DEFF within 10% of 8, every pool, exposures at step 5,000 within 10% of plan, every set and seed, math kernel reproduces MB-01 step 0 on athena, step-0 CI of every dose set overlaps held-out's, §3 commitment seed2, §3 commitment seed3
+--------------------------------------------------------------------------
+  INSTRUMENT: verdict.py 3027d5a29593 (linked to canonical)
+--------------------------------------------------------------------------
+  VERDICT: DOSE-RESPONSE
+==========================================================================
+POOLED 4 SEEDS (0,1 from MB-02b; 2,3 here): exposures [np.float64(0.0), np.float64(0.79), np.float64(1.58), np.float64(3.13), np.float64(6.5)] relative [np.float64(1.0), np.float64(0.936), np.float64(0.812), np.float64(0.758), np.float64(0.697)] floor fit 0.68 tau 2.195 sse 0.0016

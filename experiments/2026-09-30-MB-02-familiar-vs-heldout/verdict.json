@@ -1,0 +1,126 @@
+{
+ "id": "MB-02",
+ "repo": "minibatch-design-effect",
+ "status": "confirmed",
+ "confidence": "pre-registered-confirmatory",
+ "date": "2026-10-01",
+ "insight": "After about six exposures, chunks of an article the model has trained on have gradients correlated at rho 0.038, against 0.055 for never-seen articles in the same model, so familiar text costs a batch less effective size than new text.",
+ "preconditions": {
+  "passed": 9,
+  "of": 9,
+  "could_have_failed": "arm D measured DEFF within 15% of predicted, both pools: per-example gradients do not add up to what the batch sees => predicted and measured DEFF diverge"
+ },
+ "verdict": "FAMILIAR LOWER",
+ "inconclusive": false,
+ "components": {
+  "step-5000 familiar rho, CI": [
+   0.0378,
+   [
+    0.0329,
+    0.043
+   ]
+  ],
+  "step-5000 heldout rho, CI": [
+   0.0545,
+   [
+    0.0469,
+    0.0628
+   ]
+  ],
+  "familiar CI upper < heldout CI lower": true,
+  "familiar CI lower > heldout CI upper": false
+ },
+ "evidence_sample": [
+  {
+   "step": 0,
+   "exposures": 0.0,
+   "rho_heldout": 0.0768,
+   "ci_heldout": [
+    0.0623,
+    0.0954
+   ],
+   "rho_familiar": 0.0709,
+   "ci_familiar": [
+    0.0625,
+    0.0796
+   ]
+  },
+  {
+   "step": 100,
+   "exposures": 0.12,
+   "rho_heldout": 0.1023,
+   "ci_heldout": [
+    0.0876,
+    0.1179
+   ],
+   "rho_familiar": 0.0915,
+   "ci_familiar": [
+    0.0816,
+    0.1021
+   ]
+  },
+  {
+   "step": 500,
+   "exposures": 0.61,
+   "rho_heldout": 0.0689,
+   "ci_heldout": [
+    0.0581,
+    0.0811
+   ],
+   "rho_familiar": 0.0644,
+   "ci_familiar": [
+    0.0557,
+    0.0734
+   ]
+  },
+  {
+   "step": 1500,
+   "exposures": 1.82,
+   "rho_heldout": 0.0616,
+   "ci_heldout": [
+    0.0532,
+    0.0704
+   ],
+   "rho_familiar": 0.0526,
+   "ci_familiar": [
+    0.0458,
+    0.0595
+   ]
+  },
+  {
+   "step": 5000,
+   "exposures": 6.08,
+   "rho_heldout": 0.0545,
+   "ci_heldout": [
+    0.0469,
+    0.0628
+   ],
+   "rho_familiar": 0.0378,
+   "ci_familiar": [
+    0.0329,
+    0.043
+   ]
+  }
+ ],
+ "failed_preconditions": [],
+ "schema_violations": [],
+ "unfalsifiable_preconditions": [],
+ "undischarged_commitments": [],
+ "uncontrolled_preconditions": [
+  "arm X measured DEFF within 10% of 8, both pools",
+  "arm D measured DEFF within 15% of predicted, both pools",
+  "familiar exposures at step 5,000 within 10% of 6.1",
+  "step-0 CIs of the two pools overlap",
+  "\u00a73 commitment heldout",
+  "\u00a73 commitment familiar",
+  "\u00a73 commitment exposures"
+ ],
+ "waived_controls": {},
+ "control_policy": "warn",
+ "instrument": {
+  "verdict_sha256": "3027d5a29593",
+  "verdict_path": "verdict.py",
+  "vendored": false,
+  "prereg_sha256": "9dc8a1f22513"
+ }
+}

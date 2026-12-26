@@ -1,0 +1,21 @@
+{
+  "arm": "shuf",
+  "B": 16,
+  "m": 8,
+  "seed": 1,
+  "out": "../runs/shuf16_s1",
+  "lr": 0.0003,
+  "warmup": 100,
+  "targets": [
+    5.1907,
+    4.4365
+  ],
+  "max_steps": 30000,
+  "eval_every": 50,
+  "val_n": 1024,
+  "save_steps": [],
+  "smoke": false,
+  "device": "cuda",
+  "train_articles": 19284,
+  "val_articles": 984
+}

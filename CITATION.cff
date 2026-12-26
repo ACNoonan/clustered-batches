@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this note or its verification package, please cite the note. The note is CC BY 4.0; the code in this repository is MIT. The version 1 PDF carries the earlier title 'How many examples is a batch of correlated text worth?'."
+title: "Clustered batches cost training steps: a design effect on language-model gradients that predicts the cost before the run"
+type: article
+version: "v1"
+date-released: "2026-12-12"
+doi: "10.5281/zenodo.25130594"
+url: "https://zenodo.org/records/25130594"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25130594"
+    description: "Zenodo, working note version 1 (2026-12-12)"
+  - type: doi
+    value: "10.5281/zenodo.25130593"
+    description: "Zenodo concept DOI (all versions)"
+abstract: >-
+  A minibatch gradient's variance shrinks like 1/B only if the B examples are
+  independent. This working note measures the survey-statistics design effect on
+  language-model gradients: the centred gradient correlation between chunks of one
+  document, books by one author, tokens of one sequence and outputs of one generator,
+  how it moves with training stage, familiarity, chunk length and model size, how well
+  the nested formula predicts the variance of clustered batches out of sample, and
+  what that variance costs in training steps against bands written before the runs.
+authors:
+  - family-names: Noonan
+    given-names: Adam
+    orcid: "https://orcid.org/0009-0000-7506-6395"
+license: CC-BY-4.0
+repository-code: "https://github.com/ACNoonan/clustered-batches"
+keywords:
+  - design effect
+  - gradient variance
+  - minibatch
+  - intraclass correlation
+  - language models
+  - pre-registration

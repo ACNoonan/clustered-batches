@@ -1,0 +1,215 @@
+The formula (note §3 controls, §4.1, §4.3, §4.4, Appendix A)
+============================================================
+where           what                                                            note prints  recomputed  level              source
+--------------  --------------------------------------------------------------  -----------  ----------  --------  -------  ------------------------------------------------------------------------------------
+§4.1 Table 1    step 0: validation loss, seed 0                                 10.87        10.8677     SUMMARY   OK       experiments/2026-09-29-MB-01-clustered-batch-design-effect/out/rho_by_snapshot.json
+§4.1 Table 1    step 0: rho_doc, seed 0                                         0.077        0.07684     SUMMARY   OK       experiments/2026-09-29-MB-01-clustered-batch-design-effect/out/rho_by_snapshot.json
+§4.1 Table 1    step 0: rho_doc, seed 1                                         0.074        0.07388     SUMMARY   OK       experiments/2026-09-30-MB-01b-seed-replicates/out/seed1/rho_by_snapshot.json
+§4.1 Table 1    step 0: rho_doc, seed 2                                         0.076        0.07574     SUMMARY   OK       experiments/2026-09-30-MB-01b-seed-replicates/out/seed2/rho_by_snapshot.json
+§4.1 Table 1    step 0: measured DEFF, seed 0                                   1.52         1.5173      SUMMARY   OK       experiments/2026-09-29-MB-01-clustered-batch-design-effect/out/rho_by_snapshot.json
+§4.1 Table 1    step 100: validation loss, seed 0                               6.98         6.9813      SUMMARY   OK       experiments/2026-09-29-MB-01-clustered-batch-design-effect/out/rho_by_snapshot.json
+§4.1 Table 1    step 100: rho_doc, seed 0                                       0.109        0.10890     SUMMARY   OK       experiments/2026-09-29-MB-01-clustered-batch-design-effect/out/rho_by_snapshot.json
+§4.1 Table 1    step 100: rho_doc, seed 1                                       0.109        0.10944     SUMMARY   OK       experiments/2026-09-30-MB-01b-seed-replicates/out/seed1/rho_by_snapshot.json
+§4.1 Table 1    step 100: rho_doc, seed 2                                       0.102        0.10236     SUMMARY   OK       experiments/2026-09-30-MB-01b-seed-replicates/out/seed2/rho_by_snapshot.json
+§4.1 Table 1    step 100: measured DEFF, seed 0                                 1.71         1.7120      SUMMARY   OK       experiments/2026-09-29-MB-01-clustered-batch-design-effect/out/rho_by_snapshot.json
+§4.1 Table 1    step 500: validation loss, seed 0                               5.93         5.9261      SUMMARY   OK       experiments/2026-09-29-MB-01-clustered-batch-design-effect/out/rho_by_snapshot.json
+§4.1 Table 1    step 500: rho_doc, seed 0                                       0.074        0.07386     SUMMARY   OK       experiments/2026-09-29-MB-01-clustered-batch-design-effect/out/rho_by_snapshot.json
+§4.1 Table 1    step 500: rho_doc, seed 1                                       0.077        0.07665     SUMMARY   OK       experiments/2026-09-30-MB-01b-seed-replicates/out/seed1/rho_by_snapshot.json
+§4.1 Table 1    step 500: rho_doc, seed 2                                       0.076        0.07557     SUMMARY   OK       experiments/2026-09-30-MB-01b-seed-replicates/out/seed2/rho_by_snapshot.json
+§4.1 Table 1    step 500: measured DEFF, seed 0                                 1.51         1.5121      SUMMARY   OK       experiments/2026-09-29-MB-01-clustered-batch-design-effect/out/rho_by_snapshot.json
+§4.1 Table 1    step 1500: validation loss, seed 0                              5.22         5.2194      SUMMARY   OK       experiments/2026-09-29-MB-01-clustered-batch-design-effect/out/rho_by_snapshot.json
+§4.1 Table 1    step 1500: rho_doc, seed 0                                      0.061        0.06051     SUMMARY   OK       experiments/2026-09-29-MB-01-clustered-batch-design-effect/out/rho_by_snapshot.json
+§4.1 Table 1    step 1500: rho_doc, seed 1                                      0.061        0.06071     SUMMARY   OK       experiments/2026-09-30-MB-01b-seed-replicates/out/seed1/rho_by_snapshot.json
+§4.1 Table 1    step 1500: rho_doc, seed 2                                      0.059        0.05923     SUMMARY   OK       experiments/2026-09-30-MB-01b-seed-replicates/out/seed2/rho_by_snapshot.json
+§4.1 Table 1    step 1500: measured DEFF, seed 0                                1.42         1.4179      SUMMARY   OK       experiments/2026-09-29-MB-01-clustered-batch-design-effect/out/rho_by_snapshot.json
+§4.1 Table 1    step 5000: validation loss, seed 0                              4.72         4.7235      SUMMARY   OK       experiments/2026-09-29-MB-01-clustered-batch-design-effect/out/rho_by_snapshot.json
+§4.1 Table 1    step 5000: rho_doc, seed 0                                      0.055        0.05506     SUMMARY   OK       experiments/2026-09-29-MB-01-clustered-batch-design-effect/out/rho_by_snapshot.json
+§4.1 Table 1    step 5000: rho_doc, seed 1                                      0.056        0.05580     SUMMARY   OK       experiments/2026-09-30-MB-01b-seed-replicates/out/seed1/rho_by_snapshot.json
+§4.1 Table 1    step 5000: rho_doc, seed 2                                      0.054        0.05411     SUMMARY   OK       experiments/2026-09-30-MB-01b-seed-replicates/out/seed2/rho_by_snapshot.json
+§4.1 Table 1    step 5000: measured DEFF, seed 0                                1.37         1.3684      SUMMARY   OK       experiments/2026-09-29-MB-01-clustered-batch-design-effect/out/rho_by_snapshot.json
+§4.1            snapshots whose interval's low end clears 0.05, seed 0 (of 5)   4            4.00        SUMMARY   OK       experiments/2026-09-29-MB-01-clustered-batch-design-effect/out/rho_by_snapshot.json
+§4.1            snapshots whose interval's low end clears 0.05, seed 1 (of 5)   4            4.00        SUMMARY   OK       experiments/2026-09-30-MB-01b-seed-replicates/out/seed1/rho_by_snapshot.json
+§4.1            snapshots whose interval's low end clears 0.05, seed 2 (of 5)   4            4.00        SUMMARY   OK       experiments/2026-09-30-MB-01b-seed-replicates/out/seed2/rho_by_snapshot.json
+§4.1            a batch of 64 behaves like, step 100                            37           37.38       SUMMARY   OK       experiments/2026-09-29-MB-01-clustered-batch-design-effect/out/rho_by_snapshot.json
+§4.1            a batch of 64 behaves like, step 5,000                          47           46.77       SUMMARY   OK       experiments/2026-09-29-MB-01-clustered-batch-design-effect/out/rho_by_snapshot.json
+§4.1            peak over final rho_doc, across seeds (low end)                 1.9          1.892       SUMMARY   OK       experiments/2026-09-30-MB-01b-seed-replicates/out
+§4.1            peak over final rho_doc, across seeds (high end)                2.0          1.978       SUMMARY   OK       experiments/2026-09-30-MB-01b-seed-replicates/out
+§4.1            pooled peak over final ratio                                    1.94         1.9436      SUMMARY   OK       experiments/2026-09-30-MB-01b-seed-replicates/out
+§4.1            step at which rho_doc peaks, seed 0                             100          100.00      SUMMARY   OK       experiments/2026-09-29-MB-01-clustered-batch-design-effect/out/rho_by_snapshot.json
+§4.1            step at which rho_doc peaks, seed 1                             100          100.00      SUMMARY   OK       experiments/2026-09-30-MB-01b-seed-replicates/out/seed1/rho_by_snapshot.json
+§4.1            step at which rho_doc peaks, seed 2                             100          100.00      SUMMARY   OK       experiments/2026-09-30-MB-01b-seed-replicates/out/seed2/rho_by_snapshot.json
+§4.1            blocks rho_doc above the embedding table's from step 500 on, a                           INFO               experiments/2026-09-30-MB-01b-seed-replicates/out
+                ^ yes
+§3 controls     15 checkpoints (3 seeds x 5 steps)                                                       INFO               experiments/2026-09-30-MB-01b-seed-replicates/out
+                ^ 15 found
+§3 controls     identical copies: rho (low end)                                 1.00         1.0000      SUMMARY   OK       experiments/2026-09-30-MB-01b-seed-replicates/out
+§3 controls     identical copies: rho (high end)                                1.00         1.0000      SUMMARY   OK       experiments/2026-09-30-MB-01b-seed-replicates/out
+§3 controls     identical copies: measured DEFF (must be 8)                                              INFO               experiments/2026-09-30-MB-01b-seed-replicates/out
+                ^ 7.94 to 8.04 across checkpoints
+§3 controls     random groups: largest |rho| (bound 0.01)                                                INFO               experiments/2026-09-30-MB-01b-seed-replicates/out
+                ^ 0.0030, inside the bound
+§3 controls     measured DEFF against 1 + 7 rho, largest relative gap                                    INFO               experiments/2026-09-30-MB-01b-seed-replicates/out
+                ^ 5.1%
+§3              per-example gradients sum to the batch gradient, relative erro  5                        NOT-HERE           check_grads.py
+                ^ needs the model; experiments/2026-09-29-MB-01-clustered-batch-design-effect/check_grads.py is the check
+§4.3 MB-03b     nested batch, measured DEFF (low end)                           1.88         1.8770      SUMMARY   OK       experiments/2026-10-02-MB-03b-author-level-matched/out
+§4.3 MB-03b     nested batch, measured DEFF (high end)                          2.04         2.0347      SUMMARY   DIFFERS  experiments/2026-10-02-MB-03b-author-level-matched/out
+                ^ the largest of the four stored values is 2.035, which rounds to 2.03
+§4.3 MB-03b     nested batch, predicted DEFF (low end)                          1.37         1.3675      SUMMARY   OK       experiments/2026-10-02-MB-03b-author-level-matched/out
+§4.3 MB-03b     nested batch, predicted DEFF (high end)                         1.45         1.4518      SUMMARY   OK       experiments/2026-10-02-MB-03b-author-level-matched/out
+§4.3 MB-03b     same-book block standard error, with the corrupt file (low end  0.30         0.2979      SUMMARY   OK       experiments/2026-10-02-MB-03b-author-level-matched/out
+§4.3 MB-03b     same-book block standard error, with the corrupt file (high en  0.47         0.4688      SUMMARY   OK       experiments/2026-10-02-MB-03b-author-level-matched/out
+§4.3 diagnosis  held-out books                                                  960          960.00      SUMMARY   OK       experiments/2026-10-02-MB-03b-author-level-matched/diag_doc_tails.out.txt
+§4.3 diagnosis  null bytes in the corrupt file, %                               61%          60.60       SUMMARY   OK       experiments/2026-10-02-MB-03b-author-level-matched/pg19_corruption_scan.txt
+§4.3 diagnosis  its excess covariance over per-chunk variance                   162          161.69      SUMMARY   OK       experiments/2026-10-02-MB-03b-author-level-matched/diag_doc_tails.out.txt
+§4.3 diagnosis  works scanned                                                   2,784        2784.00     SUMMARY   OK       experiments/2026-10-02-MB-03b-author-level-matched/pg19_corruption_scan.txt
+§4.3 diagnosis  works flagged                                                   1            1.00        SUMMARY   OK       experiments/2026-10-02-MB-03b-author-level-matched/pg19_corruption_scan.txt
+§4.3 diagnosis  64-book sample: median rho_doc                                  0.066        0.06560     SUMMARY   OK       experiments/2026-10-02-MB-03b-author-level-matched/diag_doc_tails.out.txt
+§4.3 diagnosis  64-book sample: 95th percentile                                 0.69         0.6882      SUMMARY   OK       experiments/2026-10-02-MB-03b-author-level-matched/diag_doc_tails.out.txt
+§4.3 diagnosis  population mean, corrupt file in                                0.22         0.2206      SUMMARY   OK       experiments/2026-10-02-MB-03b-author-level-matched/diag_doc_tails.out.txt
+§4.3 diagnosis  level                                                                                    INFO               experiments/2026-10-02-MB-03b-author-level-matched/diag_doc_tails.out.txt
+                ^ these two text files are the diagnosis scripts' printed output; the book texts are not in this repository
+§4.3 Table 3    seed 2, step 1500: rho_doc                                      0.066        0.06549     SUMMARY   DIFFERS  experiments/2026-10-02-MB-03c-formula-full-pool/out/seed2_1500/result.json
+                ^ last printed digit: the unrounded value rounds the other way (the note rounded an already-rounded number)
+§4.3 Table 3    seed 2, step 1500: rho_author                                   0.029        0.02910     SUMMARY   OK       experiments/2026-10-02-MB-03c-formula-full-pool/out/seed2_1500/result.json
+§4.3 Table 3    seed 2, step 1500: measured DEFF (4x4x4)                        1.518        1.51836     SUMMARY   OK       experiments/2026-10-02-MB-03c-formula-full-pool/out/seed2_1500/result.json
+§4.3 Table 3    seed 2, step 1500: its block standard error                     0.014        0.01412     SUMMARY   OK       experiments/2026-10-02-MB-03c-formula-full-pool/out/seed2_1500/result.json
+§4.3 Table 3    seed 2, step 1500: predicted 1 + 3 rho_doc + 12 rho_author      1.546        1.54571     SUMMARY   OK       experiments/2026-10-02-MB-03c-formula-full-pool/out/seed2_1500/result.json
+                ^ recomputed here from the two correlations
+§4.3 Table 3    seed 2, step 1500: miss %                                       −1.8%        -1.769      SUMMARY   OK       experiments/2026-10-02-MB-03c-formula-full-pool/out/seed2_1500/result.json
+§4.3 MB-03c     books in the estimate                                           952          952.00      SUMMARY   OK       experiments/2026-10-02-MB-03c-formula-full-pool/out/seed2_1500/result.json
+§4.3 MB-03c     authors in the estimate                                         119          119.00      SUMMARY   OK       experiments/2026-10-02-MB-03c-formula-full-pool/out/seed2_1500/result.json
+§4.3 Table 3    seed 2, step 5000: rho_doc                                      0.064        0.06373     SUMMARY   OK       experiments/2026-10-02-MB-03c-formula-full-pool/out/seed2_5000/result.json
+§4.3 Table 3    seed 2, step 5000: rho_author                                   0.024        0.02395     SUMMARY   OK       experiments/2026-10-02-MB-03c-formula-full-pool/out/seed2_5000/result.json
+§4.3 Table 3    seed 2, step 5000: measured DEFF (4x4x4)                        1.471        1.47134     SUMMARY   OK       experiments/2026-10-02-MB-03c-formula-full-pool/out/seed2_5000/result.json
+§4.3 Table 3    seed 2, step 5000: its block standard error                     0.010        0.01023     SUMMARY   OK       experiments/2026-10-02-MB-03c-formula-full-pool/out/seed2_5000/result.json
+§4.3 Table 3    seed 2, step 5000: predicted 1 + 3 rho_doc + 12 rho_author      1.479        1.47854     SUMMARY   OK       experiments/2026-10-02-MB-03c-formula-full-pool/out/seed2_5000/result.json
+                ^ recomputed here from the two correlations
+§4.3 Table 3    seed 2, step 5000: miss %                                       −0.5%        -0.487      SUMMARY   OK       experiments/2026-10-02-MB-03c-formula-full-pool/out/seed2_5000/result.json
+§4.3 Table 3    seed 3, step 1500: rho_doc                                      0.071        0.07117     SUMMARY   OK       experiments/2026-10-02-MB-03c-formula-full-pool/out/seed3_1500/result.json
+§4.3 Table 3    seed 3, step 1500: rho_author                                   0.029        0.02846     SUMMARY   DIFFERS  experiments/2026-10-02-MB-03c-formula-full-pool/out/seed3_1500/result.json
+                ^ last printed digit: the unrounded value rounds the other way (the note rounded an already-rounded number)
+§4.3 Table 3    seed 3, step 1500: measured DEFF (4x4x4)                        1.527        1.52692     SUMMARY   OK       experiments/2026-10-02-MB-03c-formula-full-pool/out/seed3_1500/result.json
+§4.3 Table 3    seed 3, step 1500: its block standard error                     0.014        0.01417     SUMMARY   OK       experiments/2026-10-02-MB-03c-formula-full-pool/out/seed3_1500/result.json
+§4.3 Table 3    seed 3, step 1500: predicted 1 + 3 rho_doc + 12 rho_author      1.555        1.55505     SUMMARY   OK       experiments/2026-10-02-MB-03c-formula-full-pool/out/seed3_1500/result.json
+                ^ recomputed here from the two correlations
+§4.3 Table 3    seed 3, step 1500: miss %                                       −1.8%        -1.809      SUMMARY   OK       experiments/2026-10-02-MB-03c-formula-full-pool/out/seed3_1500/result.json
+§4.3 Table 3    seed 3, step 5000: rho_doc                                      0.067        0.06664     SUMMARY   OK       experiments/2026-10-02-MB-03c-formula-full-pool/out/seed3_5000/result.json
+§4.3 Table 3    seed 3, step 5000: rho_author                                   0.025        0.02499     SUMMARY   OK       experiments/2026-10-02-MB-03c-formula-full-pool/out/seed3_5000/result.json
+§4.3 Table 3    seed 3, step 5000: measured DEFF (4x4x4)                        1.504        1.50404     SUMMARY   OK       experiments/2026-10-02-MB-03c-formula-full-pool/out/seed3_5000/result.json
+§4.3 Table 3    seed 3, step 5000: its block standard error                     0.010        0.01030     SUMMARY   OK       experiments/2026-10-02-MB-03c-formula-full-pool/out/seed3_5000/result.json
+§4.3 Table 3    seed 3, step 5000: predicted 1 + 3 rho_doc + 12 rho_author      1.500        1.49986     SUMMARY   OK       experiments/2026-10-02-MB-03c-formula-full-pool/out/seed3_5000/result.json
+                ^ recomputed here from the two correlations
+§4.3 Table 3    seed 3, step 5000: miss %                                       +0.3%        0.279       SUMMARY   OK       experiments/2026-10-02-MB-03c-formula-full-pool/out/seed3_5000/result.json
+§4.3 MB-03c     same-book DEFF against 1 + 7 rho_doc (note: within 3%)                                   INFO               experiments/2026-10-02-MB-03c-formula-full-pool/out
+                ^ largest gap 2.7%
+§4.3 MB-03c     same-author DEFF against 1 + 7 rho_author (note: within 2%)                              INFO               experiments/2026-10-02-MB-03c-formula-full-pool/out
+                ^ largest gap 2.1%
+§4.3 MB-03c     same-book block standard error, corrupt file's author removed   0.004        0.00427     SUMMARY   OK       experiments/2026-10-02-MB-03c-formula-full-pool/out
+§4.3 MB-03c     same-book block standard error, corrupt file's author removed   0.016        0.01584     SUMMARY   OK       experiments/2026-10-02-MB-03c-formula-full-pool/out
+§4.4 MB-04      127-token sequence design effect, seed 0, step 0                1.44         1.4419      SUMMARY   OK       experiments/2026-10-03-MB-04-tokens-within-sequence/out/mb01_seed0_0/result.json
+§4.4 MB-04      127-token sequence design effect, seed 0, step 500              1.22         1.2153      SUMMARY   OK       experiments/2026-10-03-MB-04-tokens-within-sequence/out/mb01_seed0_500/result.json
+§4.4 MB-04      127-token sequence design effect, seed 0, step 5,000            1.11         1.1119      SUMMARY   OK       experiments/2026-10-03-MB-04-tokens-within-sequence/out/mb01_seed0_5000/result.json
+§4.4 MB-04      the same at step 5,000 in all three seeds (low end)             1.11         1.1119      SUMMARY   OK       experiments/2026-10-03-MB-04-tokens-within-sequence/out
+§4.4 MB-04      the same at step 5,000 in all three seeds (high end)            1.11         1.1133      SUMMARY   OK       experiments/2026-10-03-MB-04-tokens-within-sequence/out
+§4.4 MB-04      tokens a trained 127-token sequence is worth                    114          114.13      SUMMARY   OK       experiments/2026-10-03-MB-04-tokens-within-sequence/out
+§4.4 MB-04      DEFF - 1 after training at T = 16, seed 0                       0.03         0.0333      SUMMARY   OK       experiments/2026-10-03-MB-04-tokens-within-sequence/out/mb01_seed0_5000/result.json
+                ^ seeds 0, 1, 2 at step 5,000: 0.033, 0.039, 0.035; mean 0.036
+§4.4 MB-04      DEFF - 1 after training at T = 64, seed 0                       0.07         0.0715      SUMMARY   OK       experiments/2026-10-03-MB-04-tokens-within-sequence/out/mb01_seed0_5000/result.json
+                ^ seeds 0, 1, 2 at step 5,000: 0.072, 0.070, 0.069; mean 0.070
+§4.4 MB-04      DEFF - 1 after training at T = 127, seed 0                      0.11         0.1119      SUMMARY   OK       experiments/2026-10-03-MB-04-tokens-within-sequence/out/mb01_seed0_5000/result.json
+                ^ seeds 0, 1, 2 at step 5,000: 0.112, 0.113, 0.113; mean 0.113
+§4.4 MB-04      cluster model extrapolated from the 16-token window (low end)   1.3          1.320       SUMMARY   OK       experiments/2026-10-03-MB-04-tokens-within-sequence/out/summary.json
+§4.4 MB-04      cluster model extrapolated from the 16-token window (high end)  1.9          1.906       SUMMARY   OK       experiments/2026-10-03-MB-04-tokens-within-sequence/out/summary.json
+§4.4 MB-05      lags 1-4 minus lags 33-63, pooled over nine checkpoints         0.0014       0.001420    SUMMARY   OK       experiments/2026-10-04-MB-05-combined-equation/out
+§4.4 MB-05      its standard error                                              0.00015      0.0001549   SUMMARY   OK       experiments/2026-10-04-MB-05-combined-equation/out
+§4.4 MB-05      difference at seed 0, step 0                                    −0.0004      -0.000354   SUMMARY   OK       experiments/2026-10-04-MB-05-combined-equation/out/mb01_seed0_0/result.json
+§4.4 MB-05      its standard error, seed 0, step 0                              0.0005       0.000519    SUMMARY   OK       experiments/2026-10-04-MB-05-combined-equation/out/mb01_seed0_0/result.json
+§4.4 MB-05      difference at seed 0, step 100                                  −0.0009      -0.000863   SUMMARY   OK       experiments/2026-10-04-MB-05-combined-equation/out/mb01_seed0_100/result.json
+§4.4 MB-05      its standard error, seed 0, step 100                            0.0004       0.000420    SUMMARY   OK       experiments/2026-10-04-MB-05-combined-equation/out/mb01_seed0_100/result.json
+§4.4 MB-05      from step 500 on: difference in standard errors (low end)       2.6          2.648       SUMMARY   OK       experiments/2026-10-04-MB-05-combined-equation/out
+§4.4 MB-05      from step 500 on: difference in standard errors (high end)      5.9          5.973       SUMMARY   DIFFERS  experiments/2026-10-04-MB-05-combined-equation/out
+                ^ the largest is 5.97, which rounds to 6.0; the note truncated it
+§4.4 Table 4    seed 0, step 0: measured                                        1.757        1.75693     SUMMARY   OK       experiments/2026-10-04-MB-05-combined-equation/out/mb01_seed0_0/result.json
+§4.4 Table 4    seed 0, step 0: predicted, as written down before the run       1.774        1.77430     SUMMARY   OK       experiments/2026-10-04-MB-05-combined-equation/predictions.json
+§4.4 Table 4    seed 0, step 0: predicted, rebuilt as DEFF_seq(127) x (1 + 3 r  1.774        1.77415     SUMMARY   OK       experiments/2026-10-03-MB-04-tokens-within-sequence/out/mb01_seed0_0/result.json
+§4.4 Table 4    seed 0, step 0: miss %                                          −1.0%        -0.979      SUMMARY   OK       experiments/2026-10-04-MB-05-combined-equation/predictions.json
+§4.4 Table 4    seed 0, step 0: chunks only                                     1.231        1.23040     SUMMARY   DIFFERS  experiments/2026-10-04-MB-05-combined-equation/predictions.json
+                ^ last printed digit: the unrounded value rounds the other way (the note rounded an already-rounded number)
+§4.4 Table 4    seed 0, step 0: tokens only                                     1.442        1.44193     SUMMARY   OK       experiments/2026-10-03-MB-04-tokens-within-sequence/out/mb01_seed0_0/result.json
+§4.4 Table 4    seed 0, step 100: measured                                      1.696        1.69635     SUMMARY   OK       experiments/2026-10-04-MB-05-combined-equation/out/mb01_seed0_100/result.json
+§4.4 Table 4    seed 0, step 100: predicted, as written down before the run     1.756        1.75600     SUMMARY   OK       experiments/2026-10-04-MB-05-combined-equation/predictions.json
+§4.4 Table 4    seed 0, step 100: predicted, rebuilt as DEFF_seq(127) x (1 + 3  1.756        1.75602     SUMMARY   OK       experiments/2026-10-03-MB-04-tokens-within-sequence/out/mb01_seed0_100/result.json
+§4.4 Table 4    seed 0, step 100: miss %                                        −3.4%        -3.397      SUMMARY   OK       experiments/2026-10-04-MB-05-combined-equation/predictions.json
+§4.4 Table 4    seed 0, step 100: chunks only                                   1.327        1.32670     SUMMARY   OK       experiments/2026-10-04-MB-05-combined-equation/predictions.json
+§4.4 Table 4    seed 0, step 100: tokens only                                   1.324        1.32360     SUMMARY   OK       experiments/2026-10-03-MB-04-tokens-within-sequence/out/mb01_seed0_100/result.json
+§4.4 Table 4    seed 0, step 500: measured                                      1.481        1.48075     SUMMARY   OK       experiments/2026-10-04-MB-05-combined-equation/out/mb01_seed0_500/result.json
+§4.4 Table 4    seed 0, step 500: predicted, as written down before the run     1.485        1.48460     SUMMARY   OK       experiments/2026-10-04-MB-05-combined-equation/predictions.json
+§4.4 Table 4    seed 0, step 500: predicted, rebuilt as DEFF_seq(127) x (1 + 3  1.485        1.48477     SUMMARY   OK       experiments/2026-10-03-MB-04-tokens-within-sequence/out/mb01_seed0_500/result.json
+§4.4 Table 4    seed 0, step 500: miss %                                        −0.3%        -0.259      SUMMARY   OK       experiments/2026-10-04-MB-05-combined-equation/predictions.json
+§4.4 Table 4    seed 0, step 500: chunks only                                   1.222        1.22170     SUMMARY   OK       experiments/2026-10-04-MB-05-combined-equation/predictions.json
+§4.4 Table 4    seed 0, step 500: tokens only                                   1.215        1.21533     SUMMARY   OK       experiments/2026-10-03-MB-04-tokens-within-sequence/out/mb01_seed0_500/result.json
+§4.4 Table 4    seed 0, step 1,500: measured                                    1.368        1.36745     SUMMARY   DIFFERS  experiments/2026-10-04-MB-05-combined-equation/out/mb01_seed0_1500/result.json
+                ^ last printed digit: the unrounded value rounds the other way (the note rounded an already-rounded number)
+§4.4 Table 4    seed 0, step 1,500: predicted, as written down before the run   1.365        1.36530     SUMMARY   OK       experiments/2026-10-04-MB-05-combined-equation/predictions.json
+§4.4 Table 4    seed 0, step 1,500: predicted, rebuilt as DEFF_seq(127) x (1 +  1.365        1.36530     SUMMARY   OK       experiments/2026-10-03-MB-04-tokens-within-sequence/out/mb01_seed0_1500/result.json
+§4.4 Table 4    seed 0, step 1,500: miss %                                      +0.2%        0.158       SUMMARY   OK       experiments/2026-10-04-MB-05-combined-equation/predictions.json
+§4.4 Table 4    seed 0, step 1,500: chunks only                                 1.182        1.18150     SUMMARY   OK       experiments/2026-10-04-MB-05-combined-equation/predictions.json
+§4.4 Table 4    seed 0, step 1,500: tokens only                                 1.156        1.15557     SUMMARY   OK       experiments/2026-10-03-MB-04-tokens-within-sequence/out/mb01_seed0_1500/result.json
+§4.4 Table 4    seed 0, step 5,000: measured                                    1.280        1.28025     SUMMARY   OK       experiments/2026-10-04-MB-05-combined-equation/out/mb01_seed0_5000/result.json
+§4.4 Table 4    seed 0, step 5,000: predicted, as written down before the run   1.296        1.29560     SUMMARY   OK       experiments/2026-10-04-MB-05-combined-equation/predictions.json
+§4.4 Table 4    seed 0, step 5,000: predicted, rebuilt as DEFF_seq(127) x (1 +  1.296        1.29569     SUMMARY   OK       experiments/2026-10-03-MB-04-tokens-within-sequence/out/mb01_seed0_5000/result.json
+§4.4 Table 4    seed 0, step 5,000: miss %                                      −1.2%        -1.185      SUMMARY   OK       experiments/2026-10-04-MB-05-combined-equation/predictions.json
+§4.4 Table 4    seed 0, step 5,000: chunks only                                 1.165        1.16530     SUMMARY   OK       experiments/2026-10-04-MB-05-combined-equation/predictions.json
+§4.4 Table 4    seed 0, step 5,000: tokens only                                 1.112        1.11189     SUMMARY   OK       experiments/2026-10-03-MB-04-tokens-within-sequence/out/mb01_seed0_5000/result.json
+§4.4 Table 4    seed 1, step 1,500: measured                                    1.384        1.38375     SUMMARY   OK       experiments/2026-10-04-MB-05-combined-equation/out/mb01b_seed1_1500/result.json
+§4.4 Table 4    seed 1, step 1,500: predicted, as written down before the run   1.378        1.37840     SUMMARY   OK       experiments/2026-10-04-MB-05-combined-equation/predictions.json
+§4.4 Table 4    seed 1, step 1,500: predicted, rebuilt as DEFF_seq(127) x (1 +  1.378        1.37836     SUMMARY   OK       experiments/2026-10-03-MB-04-tokens-within-sequence/out/mb01b_seed1_1500/result.json
+§4.4 Table 4    seed 1, step 1,500: miss %                                      +0.4%        0.388       SUMMARY   OK       experiments/2026-10-04-MB-05-combined-equation/predictions.json
+§4.4 Table 4    seed 1, step 1,500: chunks only                                 1.182        1.18210     SUMMARY   OK       experiments/2026-10-04-MB-05-combined-equation/predictions.json
+§4.4 Table 4    seed 1, step 1,500: tokens only                                 1.166        1.16603     SUMMARY   OK       experiments/2026-10-03-MB-04-tokens-within-sequence/out/mb01b_seed1_1500/result.json
+§4.4 Table 4    seed 1, step 5,000: measured                                    1.289        1.28867     SUMMARY   OK       experiments/2026-10-04-MB-05-combined-equation/out/mb01b_seed1_5000/result.json
+§4.4 Table 4    seed 1, step 5,000: predicted, as written down before the run   1.300        1.29960     SUMMARY   OK       experiments/2026-10-04-MB-05-combined-equation/predictions.json
+§4.4 Table 4    seed 1, step 5,000: predicted, rebuilt as DEFF_seq(127) x (1 +  1.300        1.29961     SUMMARY   OK       experiments/2026-10-03-MB-04-tokens-within-sequence/out/mb01b_seed1_5000/result.json
+§4.4 Table 4    seed 1, step 5,000: miss %                                      −0.8%        -0.841      SUMMARY   OK       experiments/2026-10-04-MB-05-combined-equation/predictions.json
+§4.4 Table 4    seed 1, step 5,000: chunks only                                 1.167        1.16740     SUMMARY   OK       experiments/2026-10-04-MB-05-combined-equation/predictions.json
+§4.4 Table 4    seed 1, step 5,000: tokens only                                 1.113        1.11325     SUMMARY   OK       experiments/2026-10-03-MB-04-tokens-within-sequence/out/mb01b_seed1_5000/result.json
+§4.4 Table 4    seed 2, step 1,500: measured                                    1.356        1.35553     SUMMARY   OK       experiments/2026-10-04-MB-05-combined-equation/out/mb01b_seed2_1500/result.json
+§4.4 Table 4    seed 2, step 1,500: predicted, as written down before the run   1.364        1.36410     SUMMARY   OK       experiments/2026-10-04-MB-05-combined-equation/predictions.json
+§4.4 Table 4    seed 2, step 1,500: predicted, rebuilt as DEFF_seq(127) x (1 +  1.364        1.36405     SUMMARY   OK       experiments/2026-10-03-MB-04-tokens-within-sequence/out/mb01b_seed2_1500/result.json
+§4.4 Table 4    seed 2, step 1,500: miss %                                      −0.6%        -0.628      SUMMARY   OK       experiments/2026-10-04-MB-05-combined-equation/predictions.json
+§4.4 Table 4    seed 2, step 1,500: chunks only                                 1.178        1.17760     SUMMARY   OK       experiments/2026-10-04-MB-05-combined-equation/predictions.json
+§4.4 Table 4    seed 2, step 1,500: tokens only                                 1.158        1.15833     SUMMARY   OK       experiments/2026-10-03-MB-04-tokens-within-sequence/out/mb01b_seed2_1500/result.json
+§4.4 Table 4    seed 2, step 5,000: measured                                    1.293        1.29315     SUMMARY   OK       experiments/2026-10-04-MB-05-combined-equation/out/mb01b_seed2_5000/result.json
+§4.4 Table 4    seed 2, step 5,000: predicted, as written down before the run   1.294        1.29400     SUMMARY   OK       experiments/2026-10-04-MB-05-combined-equation/predictions.json
+§4.4 Table 4    seed 2, step 5,000: predicted, rebuilt as DEFF_seq(127) x (1 +  1.294        1.29395     SUMMARY   OK       experiments/2026-10-03-MB-04-tokens-within-sequence/out/mb01b_seed2_5000/result.json
+§4.4 Table 4    seed 2, step 5,000: miss %                                      −0.1%        -0.065      SUMMARY   OK       experiments/2026-10-04-MB-05-combined-equation/predictions.json
+§4.4 Table 4    seed 2, step 5,000: chunks only                                 1.162        1.16230     SUMMARY   OK       experiments/2026-10-04-MB-05-combined-equation/predictions.json
+§4.4 Table 4    seed 2, step 5,000: tokens only                                 1.113        1.11326     SUMMARY   OK       experiments/2026-10-03-MB-04-tokens-within-sequence/out/mb01b_seed2_5000/result.json
+§4.4            checkpoints within 1.2% (of 9)                                  8            8.00        SUMMARY   OK       experiments/2026-10-04-MB-05-combined-equation/out
+§4.4            largest miss %                                                  3.4          3.397       SUMMARY   OK       experiments/2026-10-04-MB-05-combined-equation/out
+§4.4            the measurement exceeds a one-level prediction by, % (low end)  10           9.86        SUMMARY   OK       experiments/2026-10-04-MB-05-combined-equation/out
+§4.4            the measurement exceeds a one-level prediction by, % (high end  43           42.79       SUMMARY   OK       experiments/2026-10-04-MB-05-combined-equation/out
+§4.4            multiplying against adding the two terms differs by, % (low en  1            1.44        SUMMARY   OK       experiments/2026-10-04-MB-05-combined-equation/out
+§4.4            multiplying against adding the two terms differs by, % (high e  6            6.41        SUMMARY   OK       experiments/2026-10-04-MB-05-combined-equation/out
+App. A MB-02b   chance that one of 30 independent 95% checks fails              0.79         0.7854      RAW       OK       arithmetic
+App. A MB-03    reference variance, simple random sample over the arms' margin  1.72         1.7190      SUMMARY   OK       experiments/2026-10-01-MB-03-author-level/diag_reference.out.txt
+App. A MB-03    identical copies read (should be 8): lowest, on the saved-mode  4.5          4.490       SUMMARY   OK       experiments/2026-10-01-MB-03-author-level/diag_reference.out.txt
+App. A MB-03    identical copies read (should be 8): highest, in the run        7.4          7.414       SUMMARY   OK       experiments/2026-10-01-MB-03-author-level/out
+                ^ the run's eight checkpoints read 5.3 to 7.4
+App. A MB-03    after the fix, identical copies on the saved models (note: 8.0                           INFO               experiments/2026-10-02-MB-03c-formula-full-pool/out
+                ^ 8.02 ± 0.02; 8.01 ± 0.02; 8.01 ± 0.04; 8.03 ± 0.03
+App. A MB-04    lag-1 standard error (median over 9 checkpoints, from the inte  0.003        0.00337     SUMMARY   OK       experiments/2026-10-03-MB-04-tokens-within-sequence/out/summary.json
+App. A MB-04    adjacent pairs per checkpoint (note: about 2,000)                                        INFO               experiments/2026-10-03-MB-04-tokens-within-sequence/out
+                ^ 1995 to 1995
+App. A MB-04    checkpoints where lag 1 exceeds the far lags (of 9)             9            9.00        SUMMARY   OK       experiments/2026-10-03-MB-04-tokens-within-sequence/out/summary.json
+App. A MB-04    verdicts that read 'fades' (of 9)                               0            0.00        SUMMARY   OK       experiments/2026-10-03-MB-04-tokens-within-sequence/out/summary.json
+
+rows: INFO 10, NOT-HERE 1, RAW 1, SUMMARY 165; MISMATCH 0
+DIFFERS (documented in the README) 6
+  DIFFERS  §4.3 MB-03b  nested batch, measured DEFF (high end): note prints 2.04, recomputed 2.0347
+  DIFFERS  §4.3 Table 3  seed 2, step 1500: rho_doc: note prints 0.066, recomputed 0.06549
+  DIFFERS  §4.3 Table 3  seed 3, step 1500: rho_author: note prints 0.029, recomputed 0.02846
+  DIFFERS  §4.4 MB-05  from step 500 on: difference in standard errors (high end): note prints 5.9, recomputed 5.973
+  DIFFERS  §4.4 Table 4  seed 0, step 0: chunks only: note prints 1.231, recomputed 1.23040
+  DIFFERS  §4.4 Table 4  seed 0, step 1,500: measured: note prints 1.368, recomputed 1.36745

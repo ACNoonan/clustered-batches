@@ -1,0 +1,15 @@
+books 960  M2 106.5  G 0.04973  sigma2 106.4
+rho_doc over all 960 books: 0.2206   ->  1 + 7 rho = 2.544   (MB-03b measured DOC DEFF 2.463)
+  without the top 1% of books by excess covariance: rho 0.0581
+  without the top 5% of books by excess covariance: rho 0.0437
+64-book subsets: median 0.0656  mean 0.1092  5-95% [0.0451, 0.6882]
+share of total positive excess covariance in the top 1% / 5% / 10% of books: 0.79 / 0.85 / 0.89
+top 8 books by excess covariance (excess / sigma2):
+  161.694  Louis Tracy                   The Terms of Surrender
+    0.883  Herman Melville               Moby Dick
+    0.878  Charles Kingsley              At Last
+    0.735  William Shakespeare           The Tempest
+    0.694  William Shakespeare           The Winters Tale
+    0.625  Henry Wadsworth Longfellow    The Song Of Hiawatha
+    0.606  R. F. Weymouth                Weymouth New Testament in Modern Speech 2 Timothy
+    0.586  Dante Alighieri               Divine Comedy Hell

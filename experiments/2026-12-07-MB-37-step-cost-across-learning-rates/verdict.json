@@ -1,0 +1,221 @@
+{
+ "id": "MB-37",
+ "repo": "minibatch-design-effect",
+ "status": "confirmed",
+ "confidence": "pre-registered-confirmatory",
+ "date": "2026-12-11",
+ "insight": "8 articles x 8 chunks against 64 / (1 + 7 rho) at learning rates 1e-4 and 1e-3, early and late: DEFF-PREDICTS in 3 of 4 cells; 1e-4/early DEFF-PREDICTS, 1e-4/late DEFF-PREDICTS, 1e-3/early DEFF-PREDICTS, 1e-3/late UNRESOLVED",
+ "preconditions": {
+  "passed": 4,
+  "of": 4,
+  "could_have_failed": "0 the trainer and data are MB-06's: the trainer, the data or the machine moved since MB-06: shuffled 64, seed 0, lr 3e-4 reaches MB-06's two targets more than 2% of the steps away from 1,501 and 5,022"
+ },
+ "verdict": "8 articles x 8 chunks against 64 / (1 + 7 rho) at learning rates 1e-4 and 1e-3, early and late: DEFF-PREDICTS in 3 of 4 cells; 1e-4/early DEFF-PREDICTS, 1e-4/late DEFF-PREDICTS, 1e-3/early DEFF-PREDICTS, 1e-3/late UNRESOLVED",
+ "inconclusive": false,
+ "components": {
+  "1e-4/early": "DEFF-PREDICTS",
+  "1e-4/late": "DEFF-PREDICTS",
+  "1e-3/early": "DEFF-PREDICTS",
+  "1e-3/late": "UNRESOLVED"
+ },
+ "evidence_sample": [
+  {
+   "1e-4/early": {
+    "label": "DEFF-PREDICTS",
+    "clus8": {
+     "per_seed": [
+      44.55137502024952,
+      44.91924629241051,
+      44.95453450964953
+     ],
+     "mean": 44.80838527410319,
+     "ci95": [
+      44.25369303677677,
+      45.36307751142961
+     ],
+     "steps": [
+      1704.8868573261007,
+      1705.5776936061488,
+      1718.6197587651145
+     ]
+    },
+    "pseudo8": {
+     "per_seed": [
+      63.68006644579134,
+      63.26303476313259,
+      64.27633298701427
+     ],
+     "mean": 63.73981139864606,
+     "ci95": [
+      62.474577150947646,
+      65.00504564634448
+     ],
+     "steps": [
+      1490.5585296621077,
+      1497.2067825305355,
+      1514.612511814098
+     ]
+    },
+    "band": [
+     40.629186375209734,
+     45.478502270817394
+    ],
+    "slope_32_64": 0.38583359494059055,
+    "target": 5.7939
+   }
+  },
+  {
+   "1e-4/late": {
+    "label": "DEFF-PREDICTS",
+    "clus8": {
+     "per_seed": [
+      46.54475094517721,
+      46.54732120062748,
+      46.661347286967505
+     ],
+     "mean": 46.5844731442574,
+     "ci95": [
+      46.419047614071076,
+      46.74989867444373
+     ],
+     "steps": [
+      5661.38244826121,
+      5694.597048623566,
+      5691.943934874471
+     ]
+    },
+    "pseudo8": {
+     "per_seed": [
+      64.60363006045672,
+      63.3402446714999,
+      63.86812983180234
+     ],
+     "mean": 63.93733485458632,
+     "ci95": [
+      62.360949021838216,
+      65.51372068733443
+     ],
+     "steps": [
+      4929.587641960306,
+      5004.440990583424,
+      4999.068351878125
+     ]
+    },
+    "band": [
+     40.629186375209734,
+     46.98115062483315
+    ],
+    "slope_32_64": 0.4396321748079427,
+    "target": 4.982
+   }
+  },
+  {
+   "1e-3/early": {
+    "label": "DEFF-PREDICTS",
+    "clus8": {
+     "per_seed": [
+      46.54430351078675,
+      46.93882850959979,
+      46.79740248416042
+     ],
+     "mean": 46.760178168182314,
+     "ci95": [
+      46.26361040864472,
+      47.256745927719905
+     ],
+     "steps": [
+      1931.2670357637649,
+      1917.0743780516902,
+      1894.9460823670543
+     ]
+    },
+    "pseudo8": {
+     "per_seed": [
+      66.2843933713319,
+      64.49804986657533,
+      64.65365250663724
+     ],
+     "mean": 65.14536524818149,
+     "ci95": [
+      62.68713569663692,
+      67.60359479972607
+     ],
+     "steps": [
+      1484.0680872907271,
+      1504.904644427697,
+      1499.3217191959352
+     ]
+    },
+    "band": [
+     43.62710629066542,
+     47.04317611714655
+    ],
+    "slope_32_64": 0.7963229076672749,
+    "target": 4.7874
+   }
+  },
+  {
+   "1e-3/late": {
+    "label": "UNRESOLVED",
+    "clus8": {
+     "per_seed": [
+      52.53134967019692,
+      50.01717273293451,
+      49.91831304791275
+     ],
+     "mean": 50.822278483681394,
+     "ci95": [
+      47.14316185662963,
+      54.50139511073316
+     ],
+     "steps": [
+      6047.244511109472,
+      6038.917299137543,
+      6110.796935400046
+     ]
+    },
+    "pseudo8": {
+     "per_seed": [
+      67.16153918257626,
+      64.3835039053969,
+      66.19361979835668
+     ],
+     "mean": 65.91288762877662,
+     "ci95": [
+      62.40963783994857,
+      69.41613741760466
+     ],
+     "steps": [
+      4796.483304756216,
+      4904.510971824028,
+      4846.889215266412
+     ]
+    },
+    "band": [
+     43.62710629066542,
+     48.455668753415864
+    ],
+    "slope_32_64": 0.92046260379137,
+    "target": 4.2501
+   }
+  }
+ ],
+ "failed_preconditions": [],
+ "schema_violations": [],
+ "unfalsifiable_preconditions": [],
+ "undischarged_commitments": [],
+ "uncontrolled_preconditions": [
+  "0 the trainer and data are MB-06's",
+  "1 rho's controls read 0 and 1 in the pilots",
+  "\u00a73 commitment cells",
+  "\u00a73 commitment reported"
+ ],
+ "waived_controls": {},
+ "control_policy": "warn",
+ "instrument": {
+  "verdict_sha256": "3027d5a29593",
+  "verdict_path": "verdict.py",
+  "vendored": true,
+  "prereg_sha256": "9dc8a1f22513"
+ }
+}

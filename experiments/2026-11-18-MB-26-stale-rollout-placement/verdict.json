@@ -1,0 +1,151 @@
+{
+ "id": "MB-26",
+ "repo": "minibatch-design-effect",
+ "status": "null-result",
+ "confidence": "pre-registered-confirmatory",
+ "date": "2026-11-20",
+ "insight": "A stale GRPO group's step is as noisy as a scattered one: DEFF_u 1.016 at 16 steps and 0.54 nats of drift per rollout",
+ "preconditions": {
+  "passed": 7,
+  "of": 7,
+  "could_have_failed": "1 step 0 reproduces MB-21: tokenisation, template, weights or row mapping differ from MB-21's run: cosines near 0"
+ },
+ "verdict": "primary DEFF_u 1.0156 (1.0040 to 1.0275) against [0.9, 1.1]: FREE",
+ "inconclusive": false,
+ "components": {
+  "primary": "FREE"
+ },
+ "evidence_sample": [
+  {
+   "lr 1e-05 reused t=16": {
+    "deff": 1.0063540434632636,
+    "ci95": [
+     1.0042339754122713,
+     1.066083254122079
+    ],
+    "kl_per_rollout": 28.806609536990617
+   }
+  },
+  {
+   "lr 1e-05 stale t=1": {
+    "deff": 1.0190025143194443,
+    "ci95": [
+     1.0120337077459076,
+     1.0360938324761133
+    ],
+    "kl_per_rollout": 12.921310302814083
+   }
+  },
+  {
+   "lr 1e-05 stale t=4": {
+    "deff": 1.0462484958888174,
+    "ci95": [
+     1.03207396446895,
+     1.0652772338931766
+    ],
+    "kl_per_rollout": 13.472286399437365
+   }
+  },
+  {
+   "lr 1e-05 stale t=16": {
+    "deff": 1.0391643921543559,
+    "ci95": [
+     1.0191340019478443,
+     1.0715383972083552
+    ],
+    "kl_per_rollout": 16.728696765520933
+   }
+  },
+  {
+   "lr 1e-06 reused t=16": {
+    "deff": 0.969101428843188,
+    "ci95": [
+     0.9596965641463759,
+     0.9785053614974571
+    ],
+    "kl_per_rollout": 1.4527109609740887
+   }
+  },
+  {
+   "lr 1e-06 stale t=1": {
+    "deff": 1.0091311132599634,
+    "ci95": [
+     0.9981505094527894,
+     1.0213125431515235
+    ],
+    "kl_per_rollout": 0.19834515552593665
+   }
+  },
+  {
+   "lr 1e-06 stale t=2": {
+    "deff": 1.0094641363807693,
+    "ci95": [
+     0.9985180095002032,
+     1.0214790177951845
+    ],
+    "kl_per_rollout": 0.30543550612812337
+   }
+  },
+  {
+   "lr 1e-06 stale t=3": {
+    "deff": 1.0096745540320917,
+    "ci95": [
+     0.99893572523357,
+     1.020965954529578
+    ],
+    "kl_per_rollout": 0.30863279246219344
+   }
+  },
+  {
+   "lr 1e-06 stale t=4": {
+    "deff": 1.0105826784227339,
+    "ci95": [
+     0.9988918873419653,
+     1.0225176103193816
+    ],
+    "kl_per_rollout": 0.3179167112120453
+   }
+  },
+  {
+   "lr 1e-06 stale t=8": {
+    "deff": 1.0131943734770277,
+    "ci95": [
+     1.0011428557603008,
+     1.0251824409931203
+    ],
+    "kl_per_rollout": 0.44892299191304225
+   }
+  },
+  {
+   "lr 1e-06 stale t=16": {
+    "deff": 1.0155503202840495,
+    "ci95": [
+     1.004019069003657,
+     1.027546902279206
+    ],
+    "kl_per_rollout": 0.538040014626115
+   }
+  }
+ ],
+ "failed_preconditions": [],
+ "schema_violations": [],
+ "unfalsifiable_preconditions": [],
+ "undischarged_commitments": [],
+ "uncontrolled_preconditions": [
+  "1 step 0 reproduces MB-21",
+  "2 ratios average to 1",
+  "3 shuffled groups read 0",
+  "5 drift grows",
+  "4 planted direction recovered; 6 loss form (stale.py --selftest, run in the job)",
+  "\u00a73 commitment primary",
+  "\u00a73 commitment reported"
+ ],
+ "waived_controls": {},
+ "control_policy": "warn",
+ "instrument": {
+  "verdict_sha256": "3027d5a29593",
+  "verdict_path": "verdict.py",
+  "vendored": true,
+  "prereg_sha256": "9dc8a1f22513"
+ }
+}

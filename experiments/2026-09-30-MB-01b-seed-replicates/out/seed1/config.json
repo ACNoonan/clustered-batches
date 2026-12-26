@@ -1,0 +1,24 @@
+{
+  "seed": 1,
+  "out": "../runs/mb01b-seed1",
+  "steps": 5000,
+  "snapshots": [
+    0,
+    100,
+    500,
+    1500,
+    5000
+  ],
+  "pools": [
+    "heldout"
+  ],
+  "familiar_n": 0,
+  "familiar_per_batch": 0,
+  "n_clusters": 64,
+  "K": 1000,
+  "n_boot": 2000,
+  "smoke": false,
+  "device": "cuda",
+  "train_chunks": 859940,
+  "familiar_chunks": 0
+}

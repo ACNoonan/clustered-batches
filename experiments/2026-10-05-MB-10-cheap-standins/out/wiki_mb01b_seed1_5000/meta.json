@@ -1,0 +1,17 @@
+{
+  "ckpt": "../data/mb04_ckpts/mb01b_seed1_5000.pt",
+  "corpus": "wiki",
+  "conditions": [
+    "wiki_D"
+  ],
+  "config": {
+    "ckpt": "../data/mb04_ckpts/mb01b_seed1_5000.pt",
+    "corpus": "wiki",
+    "out": "../runs/wiki_mb01b_seed1_5000",
+    "n_clusters": 128,
+    "meas_seed": 207,
+    "math_sdpa": true,
+    "smoke": false
+  },
+  "seconds": 66.54293465614319
+}

@@ -1,0 +1,11 @@
+{
+  "arm": "clus",
+  "B": 512,
+  "m": 8,
+  "seed": 2,
+  "steps_run": 820,
+  "train_seconds": 2376.1,
+  "steps_to_target": {
+    "5.1907": 802.636983445068
+  }
+}

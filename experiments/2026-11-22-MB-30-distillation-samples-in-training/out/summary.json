@@ -1,0 +1,464 @@
+{
+ "means": {
+  "b16_g1": 0.1480085223479417,
+  "b32_g1": 0.14563103158193863,
+  "b64_g1": 0.1355082828130373,
+  "b64_g4": 0.14117334368079412,
+  "b64_g8": 0.14577534343178794
+ },
+ "seed_sd": {
+  "b16_g1": 0.004219201375668608,
+  "b32_g1": 0.003708281274080716,
+  "b64_g1": 0.0016041407641042085,
+  "b64_g4": 0.00201528562320529,
+  "b64_g8": 0.00229403452493093
+ },
+ "pooled_sd": 0.0029478890207019466,
+ "df": 10,
+ "ruler": {
+  "a": 0.17429987775156683,
+  "b_per_doubling": -0.00625011976745219,
+  "residual_at_32": 0.0025817526676327474
+ },
+ "slope_z": 5.193412694313384,
+ "monotone": true,
+ "arms": {
+  "b64_g8": {
+   "n_eff": 23.65114354656721,
+   "ci95": [
+    12.669605786769582,
+    38.6577250423168
+   ],
+   "redraws_without_slope": 4.999999999999449e-05,
+   "G": 8,
+   "minus_64x1": {
+    "difference": 0.010267060618750629,
+    "ci95": [
+     0.004895436212367372,
+     0.015638685025133884
+    ]
+   },
+   "label_at_mb27_rho": "CONVERTS",
+   "n_eff_piecewise": 30.681577875601068,
+   "ci95_per_arm_spread": [
+    3.953845660865275,
+    202.0646911097279
+   ],
+   "predicted": {
+    "MB-27 step 0": 32.00640128025605,
+    "t0": 31.543763783587313,
+    "t100": 30.5949529031996,
+    "t30": 30.722791098080183
+   },
+   "predicted_range": [
+    30.5949529031996,
+    32.00640128025605
+   ],
+   "label": "CONVERTS"
+  },
+  "b64_g4": {
+   "n_eff": 39.40055060614027,
+   "ci95": [
+    23.88351295750912,
+    70.94550145363627
+   ],
+   "redraws_without_slope": 4.999999999999449e-05,
+   "G": 4,
+   "minus_64x1": {
+    "difference": 0.00566506086775681,
+    "ci95": [
+     0.00029343646137355416,
+     0.011036685274140066
+    ]
+   },
+   "label_at_mb27_rho": "UNRESOLVED",
+   "n_eff_piecewise": 43.42227423617998,
+   "ci95_per_arm_spread": [
+    14.096884006640456,
+    655.9152178458856
+   ],
+   "predicted": {
+    "MB-27 step 0": 44.80537664519743,
+    "t0": 44.41456345180817,
+    "t100": 43.59866121910809,
+    "t30": 43.70973837421391
+   },
+   "predicted_range": [
+    43.59866121910809,
+    44.80537664519743
+   ],
+   "label": "UNRESOLVED"
+  }
+ },
+ "grad_noise": {
+  "S": -0.7340066547893518,
+  "V": 341.22529738449913,
+  "mean_sq_norm": {
+   "b16_g1": 20.709777139267985,
+   "b32_g1": 9.57767576589781,
+   "b64_g1": 4.832044031895734,
+   "b64_g4": 7.265672013315364,
+   "b64_g8": 10.378764474075503
+  },
+  "n_eff": {
+   "b64_g8": 30.705689285562972,
+   "b64_g4": 42.654875469559606
+  }
+ },
+ "preconditions": {
+  "1 the ruler has a slope": {
+   "passed": true,
+   "observed": {
+    "slope_z": 5.193412694313384,
+    "means": {
+     "b16_g1": 0.1480085223479417,
+     "b32_g1": 0.14563103158193863,
+     "b64_g1": 0.1355082828130373
+    }
+   },
+   "would_fail_if": "batch size does not change progress at this learning rate (the regime is not noise-limited): 16 and 64 per update end at the same held-out KL"
+  },
+  "2 the ruler is monotone through 32": {
+   "passed": true,
+   "observed": {
+    "a": 0.17429987775156683,
+    "b_per_doubling": -0.00625011976745219,
+    "residual_at_32": 0.0025817526676327474
+   },
+   "would_fail_if": "32 per update does not fall between 16 and 64: seed noise is as large as the ruler's span"
+  },
+  "3 every run completed, none diverged, 3 seeds per arm": {
+   "passed": true,
+   "observed": {
+    "b16_g1": 3,
+    "b32_g1": 3,
+    "b64_g1": 3,
+    "b64_g4": 3,
+    "b64_g8": 3
+   },
+   "would_fail_if": "a run diverged or stopped early"
+  },
+  "4 step 0 matches MB-27 and is the same in every run": {
+   "passed": true,
+   "observed": {
+    "mean": 0.1982324695460732,
+    "spread": 0.0
+   },
+   "would_fail_if": "the trainer's student, teacher, template or positions differ from MB-27's (KL before any update away from 0.198 nats per token), or runs do not start from one student"
+  },
+  "5 a prompt's samples are separate draws": {
+   "passed": true,
+   "observed": {
+    "max_groups_with_identical_siblings": 0.0,
+    "max_truncated": 0.074375
+   },
+   "would_fail_if": "the sampler returns one draw repeated within a prompt (the clustered arm would then be trivially worse), or far more samples hit the 512-token cap than the pilot's 6 to 7%"
+  },
+  "6 the rho probe reproduces MB-27 at update 0 and its controls read 0 and 1": {
+   "passed": true,
+   "observed": {
+    "rho_t0": 0.14698959850142346,
+    "se": 0.007392806815195707,
+    "controls": [
+     [
+      0.5889234483341247,
+      1.0
+     ],
+     [
+      -1.13351610585558,
+      1.0
+     ],
+     [
+      2.226559655975843,
+      1.0
+     ]
+    ]
+   },
+   "would_fail_if": "the probe on the untrained student, on new prompts and samples, reads a rho away from MB-27's 0.143, or reads a prompt share where rows were shuffled"
+  }
+ },
+ "runs": [
+  {
+   "run": "b16_g1_s0",
+   "arm": "b16_g1",
+   "diverged": null,
+   "kl0": 0.1982324695460732,
+   "truncated": 0.069375,
+   "identical_siblings": 0.0,
+   "accuracy_end": 0.578125,
+   "accuracy_start": 0.46484375,
+   "clipped": 100,
+   "steps": 100
+  },
+  {
+   "run": "b16_g1_s1",
+   "arm": "b16_g1",
+   "diverged": null,
+   "kl0": null,
+   "truncated": 0.059375,
+   "identical_siblings": 0.0,
+   "accuracy_end": 0.6171875,
+   "accuracy_start": null,
+   "clipped": 100,
+   "steps": 100
+  },
+  {
+   "run": "b16_g1_s2",
+   "arm": "b16_g1",
+   "diverged": null,
+   "kl0": null,
+   "truncated": 0.074375,
+   "identical_siblings": 0.0,
+   "accuracy_end": 0.625,
+   "accuracy_start": null,
+   "clipped": 100,
+   "steps": 100
+  },
+  {
+   "run": "b32_g1_s0",
+   "arm": "b32_g1",
+   "diverged": null,
+   "kl0": 0.1982324695460732,
+   "truncated": 0.0678125,
+   "identical_siblings": 0.0,
+   "accuracy_end": 0.58984375,
+   "accuracy_start": 0.46484375,
+   "clipped": 100,
+   "steps": 100
+  },
+  {
+   "run": "b32_g1_s1",
+   "arm": "b32_g1",
+   "diverged": null,
+   "kl0": null,
+   "truncated": 0.068125,
+   "identical_siblings": 0.0,
+   "accuracy_end": 0.62890625,
+   "accuracy_start": null,
+   "clipped": 100,
+   "steps": 100
+  },
+  {
+   "run": "b32_g1_s2",
+   "arm": "b32_g1",
+   "diverged": null,
+   "kl0": null,
+   "truncated": 0.0628125,
+   "identical_siblings": 0.0,
+   "accuracy_end": 0.63671875,
+   "accuracy_start": null,
+   "clipped": 100,
+   "steps": 100
+  },
+  {
+   "run": "b64_g1_s0",
+   "arm": "b64_g1",
+   "diverged": null,
+   "kl0": 0.1982324695460732,
+   "truncated": 0.06546875,
+   "identical_siblings": 0.0,
+   "accuracy_end": 0.671875,
+   "accuracy_start": 0.46484375,
+   "clipped": 100,
+   "steps": 100
+  },
+  {
+   "run": "b64_g1_s1",
+   "arm": "b64_g1",
+   "diverged": null,
+   "kl0": null,
+   "truncated": 0.06609375,
+   "identical_siblings": 0.0,
+   "accuracy_end": 0.640625,
+   "accuracy_start": null,
+   "clipped": 100,
+   "steps": 100
+  },
+  {
+   "run": "b64_g1_s2",
+   "arm": "b64_g1",
+   "diverged": null,
+   "kl0": null,
+   "truncated": 0.0665625,
+   "identical_siblings": 0.0,
+   "accuracy_end": 0.63671875,
+   "accuracy_start": null,
+   "clipped": 100,
+   "steps": 100
+  },
+  {
+   "run": "b64_g4_s0",
+   "arm": "b64_g4",
+   "diverged": null,
+   "kl0": 0.1982324695460732,
+   "truncated": 0.07078125,
+   "identical_siblings": 0.0,
+   "accuracy_end": 0.61328125,
+   "accuracy_start": 0.46484375,
+   "clipped": 100,
+   "steps": 100
+  },
+  {
+   "run": "b64_g4_s1",
+   "arm": "b64_g4",
+   "diverged": null,
+   "kl0": null,
+   "truncated": 0.05875,
+   "identical_siblings": 0.0,
+   "accuracy_end": 0.62890625,
+   "accuracy_start": null,
+   "clipped": 100,
+   "steps": 100
+  },
+  {
+   "run": "b64_g4_s2",
+   "arm": "b64_g4",
+   "diverged": null,
+   "kl0": null,
+   "truncated": 0.06484375,
+   "identical_siblings": 0.0,
+   "accuracy_end": 0.625,
+   "accuracy_start": null,
+   "clipped": 100,
+   "steps": 100
+  },
+  {
+   "run": "b64_g8_s0",
+   "arm": "b64_g8",
+   "diverged": null,
+   "kl0": 0.1982324695460732,
+   "truncated": 0.0684375,
+   "identical_siblings": 0.0,
+   "accuracy_end": 0.62890625,
+   "accuracy_start": 0.46484375,
+   "clipped": 100,
+   "steps": 100
+  },
+  {
+   "run": "b64_g8_s1",
+   "arm": "b64_g8",
+   "diverged": null,
+   "kl0": null,
+   "truncated": 0.055,
+   "identical_siblings": 0.0,
+   "accuracy_end": 0.60546875,
+   "accuracy_start": null,
+   "clipped": 100,
+   "steps": 100
+  },
+  {
+   "run": "b64_g8_s2",
+   "arm": "b64_g8",
+   "diverged": null,
+   "kl0": null,
+   "truncated": 0.06296875,
+   "identical_siblings": 0.0,
+   "accuracy_end": 0.58984375,
+   "accuracy_start": null,
+   "clipped": 100,
+   "steps": 100
+  }
+ ],
+ "rho": {
+  "t0": {
+   "t": 0,
+   "student": "Qwen/Qwen2.5-0.5B-Instruct",
+   "prompts": 128,
+   "G": 8,
+   "rho": 0.14698959850142346,
+   "rho_ci95": [
+    0.13306035804553454,
+    0.16183808403699382
+   ],
+   "rho_se": 0.007392806815195707,
+   "deff_8": 2.028927189509964,
+   "deff_4": 1.4409687955042703,
+   "strangers_over_own": 0.022156669981338858,
+   "controls": {
+    "shuffled": 0.00045931224270715133,
+    "shuffled_se": 0.0007799184155536652,
+    "copies": 1.0
+   },
+   "kl_per_token": 0.21252563928439544,
+   "truncated": 0.091796875,
+   "accuracy": 0.4462890625,
+   "seconds": 1846
+  },
+  "t100": {
+   "t": 100,
+   "student": "gpu-jobs/mb-athena-mb30/runs/main/b64_g1_s0/student_t100",
+   "prompts": 128,
+   "G": 8,
+   "rho": 0.1559783275482059,
+   "rho_ci95": [
+    0.13404122537549898,
+    0.18405095010338854
+   ],
+   "rho_se": 0.012992296109989606,
+   "deff_8": 2.091848292837441,
+   "deff_4": 1.4679349826446177,
+   "strangers_over_own": 0.0008664020466097084,
+   "controls": {
+    "shuffled": -0.0006832347640853833,
+    "shuffled_se": 0.0006027569970606429,
+    "copies": 1.0
+   },
+   "kl_per_token": 0.15007672146625683,
+   "truncated": 0.0869140625,
+   "accuracy": 0.5751953125,
+   "seconds": 1803
+  },
+  "t30": {
+   "t": 30,
+   "student": "gpu-jobs/mb-athena-mb30/runs/main/b64_g1_s0/student_t30",
+   "prompts": 128,
+   "G": 8,
+   "rho": 0.15473486672523082,
+   "rho_ci95": [
+    0.1287933811887818,
+    0.18254790143813937
+   ],
+   "rho_se": 0.014206417785019245,
+   "deff_8": 2.0831440670766157,
+   "deff_4": 1.4642046001756923,
+   "strangers_over_own": 0.0015499132086591262,
+   "controls": {
+    "shuffled": 0.0015572223986713412,
+    "shuffled_se": 0.0006993849881775799,
+    "copies": 1.0
+   },
+   "kl_per_token": 0.15199891519555564,
+   "truncated": 0.0693359375,
+   "accuracy": 0.5400390625,
+   "seconds": 1804
+  }
+ },
+ "outcomes": {
+  "b16_g1": [
+   0.15200336891187222,
+   0.14359602951285105,
+   0.14842616861910188
+  ],
+  "b32_g1": [
+   0.14977078800840013,
+   0.1426134389840562,
+   0.14450886775335953
+  ],
+  "b64_g1": [
+   0.13396726560614391,
+   0.13716885718209051,
+   0.13538872565087753
+  ],
+  "b64_g4": [
+   0.14326720567535428,
+   0.14100572070912298,
+   0.13924710465790507
+  ],
+  "b64_g8": [
+   0.14805752399938577,
+   0.14579887037877098,
+   0.14346963591720707
+  ]
+ },
+ "label": "CONVERTS"
+}

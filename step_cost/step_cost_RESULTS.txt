@@ -1,0 +1,175 @@
+Step cost (note §4.8, and the AdamW-frame limitation in §6)
+===========================================================
+where       what                                                            note prints  recomputed  level              source
+----------  --------------------------------------------------------------  -----------  ----------  --------  -------  ------------------------------------------------------------------------------
+§4.8 MB-06  runs whose crossing step was re-derived from log.jsonl                                   INFO               experiments/2026-10-04-MB-06-training-speed/out
+            ^ 27 runs x 2 targets, all equal to the stored result.json
+§4.8 MB-06  8 x 8 behaves like, early target                                45.6         45.580      RAW       OK       experiments/2026-10-04-MB-06-training-speed/out
+§4.8 MB-06  8 x 8 95% interval, early (low end)                             42.8         42.788      RAW       OK       experiments/2026-10-04-MB-06-training-speed/out
+§4.8 MB-06  8 x 8 95% interval, early (high end)                            48.4         48.371      RAW       OK       experiments/2026-10-04-MB-06-training-speed/out
+§4.8 MB-06  8 x 8 behaves like, late target                                 49.1         49.088      RAW       OK       experiments/2026-10-04-MB-06-training-speed/out
+§4.8 MB-06  8 x 8 95% interval, late (low end)                              47.1         47.122      RAW       OK       experiments/2026-10-04-MB-06-training-speed/out
+§4.8 MB-06  8 x 8 95% interval, late (high end)                             51.1         51.053      RAW       OK       experiments/2026-10-04-MB-06-training-speed/out
+§4.8 MB-06  4 x 16 behaves like, early target                               35.8         35.778      RAW       OK       experiments/2026-10-04-MB-06-training-speed/out
+§4.8 MB-06  4 x 16 95% interval, early (low end)                            34.2         34.232      RAW       OK       experiments/2026-10-04-MB-06-training-speed/out
+§4.8 MB-06  4 x 16 95% interval, early (high end)                           37.3         37.325      RAW       OK       experiments/2026-10-04-MB-06-training-speed/out
+§4.8 MB-06  4 x 16 behaves like, late target                                38.5         38.496      RAW       OK       experiments/2026-10-04-MB-06-training-speed/out
+§4.8 MB-06  4 x 16 95% interval, late (low end)                             38.0         37.964      RAW       OK       experiments/2026-10-04-MB-06-training-speed/out
+§4.8 MB-06  4 x 16 95% interval, late (high end)                            39.0         39.028      RAW       OK       experiments/2026-10-04-MB-06-training-speed/out
+§4.8 MB-06  late target, shuffled 64: steps                                 5,062        5061.88     RAW       OK       experiments/2026-10-04-MB-06-training-speed/out
+§4.8 MB-06  late target, 8 x 8: steps                                       5,872        5872.15     RAW       OK       experiments/2026-10-04-MB-06-training-speed/out
+§4.8 MB-06  late target, 8 x 8: extra steps %                               16%          16.01       RAW       OK       experiments/2026-10-04-MB-06-training-speed/out
+§4.8 MB-06  late target, 4 x 16: steps                                      6,854        6853.74     RAW       OK       experiments/2026-10-04-MB-06-training-speed/out
+§4.8 MB-06  late target, 4 x 16: extra steps %                              35%          35.40       RAW       OK       experiments/2026-10-04-MB-06-training-speed/out
+§4.8 MB-06  means above their band                                                                   INFO               experiments/2026-10-04-MB-06-training-speed/out
+            ^ 3 of 4 (note: three of the four)
+§4.8 MB-06  distance above the band, sequences (low end)                    1.6          1.588       RAW       OK       experiments/2026-10-04-MB-06-training-speed/out
+            ^ bands as printed in the note; means recomputed
+§4.8 MB-06  distance above the band, sequences (high end)                   2.2          2.196       RAW       OK       experiments/2026-10-04-MB-06-training-speed/out
+            ^ bands as printed in the note; means recomputed
+§4.8 MB-06  read back as a correlation, early (low end)                     0.053        0.05259     RAW       OK       experiments/2026-10-04-MB-06-training-speed/out
+§4.8 MB-06  read back as a correlation, early (high end)                    0.058        0.05773     RAW       OK       experiments/2026-10-04-MB-06-training-speed/out
+§4.8 MB-06  read back as a correlation, late (low end)                      0.043        0.04340     RAW       OK       experiments/2026-10-04-MB-06-training-speed/out
+§4.8 MB-06  read back as a correlation, late (high end)                     0.044        0.04417     RAW       OK       experiments/2026-10-04-MB-06-training-speed/out
+§4.8 MB-06  measured rho_doc, clusters of 8, step 1500                      0.055        0.05532     SUMMARY   OK       experiments/2026-10-04-MB-06-training-speed/out/precheck/meas_1500/result.json
+            ^ the pilot's gradient measurement, as its script stored it
+§4.8 MB-06  measured rho_doc, clusters of 8, step 5000                      0.051        0.05054     SUMMARY   OK       experiments/2026-10-04-MB-06-training-speed/out/precheck/meas_5000/result.json
+            ^ the pilot's gradient measurement, as its script stored it
+§4.8 MB-06  control: 40 chunks x 2 copies reads                             40.2         40.198      RAW       OK       experiments/2026-10-04-MB-06-training-speed/out
+§4.8 MB-06  control: random groups read, early                              64.4         64.377      RAW       OK       experiments/2026-10-04-MB-06-training-speed/out
+§4.8 MB-06  control: random groups read, late                               65.8         65.772      RAW       OK       experiments/2026-10-04-MB-06-training-speed/out
+§4.8 MB-06  steps ratio per halving of B, from the 16-to-64 slope, early    1.48         1.4791      RAW       OK       experiments/2026-10-04-MB-06-training-speed/out
+            ^ this is the number the note prints as 'halving from 64 to 32'
+§4.8 MB-06  halving the shuffled batch 64 to 32 costs, early                1.48         1.4242      RAW       DIFFERS  experiments/2026-10-04-MB-06-training-speed/out
+            ^ the note's 16M figure is the average per halving over B = 16 to 64; the direct 64-to-32 ratio, which is what the 124M figures 1.76 and 1.90 are, is lower
+§4.8 MB-06  steps ratio per halving of B, from the 16-to-64 slope, late     1.63         1.6330      RAW       OK       experiments/2026-10-04-MB-06-training-speed/out
+            ^ this is the number the note prints as 'halving from 64 to 32'
+§4.8 MB-06  halving the shuffled batch 64 to 32 costs, late                 1.63         1.5246      RAW       DIFFERS  experiments/2026-10-04-MB-06-training-speed/out
+            ^ the note's 16M figure is the average per halving over B = 16 to 64; the direct 64-to-32 ratio, which is what the 124M figures 1.76 and 1.90 are, is lower
+§4.8 MB-06  64 / measured DEFF over the pilot checkpoints, clusters of 8                             INFO               experiments/2026-10-04-MB-06-training-speed/out/precheck2
+            ^ steps 0-1,500: 34.1-45.8; steps 0-5,000: 34.1-47.5; note's bands 34.1-45.8 and 34.1-47.5
+§4.8 MB-06  64 / measured DEFF over the pilot checkpoints, clusters of 16                            INFO               experiments/2026-10-04-MB-06-training-speed/out/precheck2
+            ^ steps 0-1,500: 22.1-34.1; steps 0-5,000: 22.1-36.3; note's bands 22.1-34.1 and 22.1-36.3
+§4.8 MB-29  level                                                                                    INFO               experiments/2026-11-22-MB-29-step-cost-at-124m/out/summary.json
+            ^ behavioural batch sizes recomputed from the per-seed steps in summary.json; the 27 runs' logs are not in this repository
+§4.8 MB-29  8 x 8 behaves like, early target                                46.3         46.275      SUMMARY   OK       experiments/2026-11-22-MB-29-step-cost-at-124m/out/summary.json
+§4.8 MB-29  8 x 8 95% interval, early (low end)                             45.7         45.688      SUMMARY   OK       experiments/2026-11-22-MB-29-step-cost-at-124m/out/summary.json
+§4.8 MB-29  8 x 8 95% interval, early (high end)                            46.9         46.862      SUMMARY   OK       experiments/2026-11-22-MB-29-step-cost-at-124m/out/summary.json
+§4.8 MB-29  8 x 8 early: mean inside the locked band 45.7-48.6                                       INFO               experiments/2026-11-22-MB-29-step-cost-at-124m/out/summary.json
+            ^ yes
+§4.8 MB-29  8 x 8 behaves like, late target                                 50.3         50.334      SUMMARY   OK       experiments/2026-11-22-MB-29-step-cost-at-124m/out/summary.json
+§4.8 MB-29  8 x 8 95% interval, late (low end)                              49.1         49.103      SUMMARY   OK       experiments/2026-11-22-MB-29-step-cost-at-124m/out/summary.json
+§4.8 MB-29  8 x 8 95% interval, late (high end)                             51.6         51.565      SUMMARY   OK       experiments/2026-11-22-MB-29-step-cost-at-124m/out/summary.json
+§4.8 MB-29  8 x 8 late: mean inside the locked band 45.7-54.1                                        INFO               experiments/2026-11-22-MB-29-step-cost-at-124m/out/summary.json
+            ^ yes
+§4.8 MB-29  4 x 16 behaves like, early target                               35.8         35.847      SUMMARY   OK       experiments/2026-11-22-MB-29-step-cost-at-124m/out/summary.json
+§4.8 MB-29  4 x 16 95% interval, early (low end)                            35.6         35.595      SUMMARY   OK       experiments/2026-11-22-MB-29-step-cost-at-124m/out/summary.json
+§4.8 MB-29  4 x 16 95% interval, early (high end)                           36.1         36.100      SUMMARY   OK       experiments/2026-11-22-MB-29-step-cost-at-124m/out/summary.json
+§4.8 MB-29  4 x 16 early: mean inside the locked band 33.8-38.2                                      INFO               experiments/2026-11-22-MB-29-step-cost-at-124m/out/summary.json
+            ^ yes
+§4.8 MB-29  4 x 16 behaves like, late target                                41.2         41.191      SUMMARY   OK       experiments/2026-11-22-MB-29-step-cost-at-124m/out/summary.json
+§4.8 MB-29  4 x 16 95% interval, late (low end)                             40.3         40.315      SUMMARY   OK       experiments/2026-11-22-MB-29-step-cost-at-124m/out/summary.json
+§4.8 MB-29  4 x 16 95% interval, late (high end)                            42.1         42.068      SUMMARY   OK       experiments/2026-11-22-MB-29-step-cost-at-124m/out/summary.json
+§4.8 MB-29  4 x 16 late: mean inside the locked band 33.8-47.0                                       INFO               experiments/2026-11-22-MB-29-step-cost-at-124m/out/summary.json
+            ^ yes
+§4.8 MB-29  8 x 8 extra steps %, early                                      28%          28.04       SUMMARY   OK       experiments/2026-11-22-MB-29-step-cost-at-124m/out/summary.json
+§4.8 MB-29  8 x 8 extra steps %, late                                       23%          22.73       SUMMARY   OK       experiments/2026-11-22-MB-29-step-cost-at-124m/out/summary.json
+§4.8 MB-29  4 x 16 extra steps %, early                                     60%          59.74       SUMMARY   OK       experiments/2026-11-22-MB-29-step-cost-at-124m/out/summary.json
+§4.8 MB-29  4 x 16 extra steps %, late                                      49%          48.54       SUMMARY   OK       experiments/2026-11-22-MB-29-step-cost-at-124m/out/summary.json
+§4.8 MB-29  8 x 8 read back as a correlation, early                         0.055        0.05472     SUMMARY   OK       experiments/2026-11-22-MB-29-step-cost-at-124m/out/summary.json
+§4.8 MB-29  4 x 16 read back as a correlation, early                        0.052        0.05236     SUMMARY   OK       experiments/2026-11-22-MB-29-step-cost-at-124m/out/summary.json
+§4.8 MB-29  8 x 8 read back as a correlation, late                          0.039        0.03879     SUMMARY   OK       experiments/2026-11-22-MB-29-step-cost-at-124m/out/summary.json
+§4.8 MB-29  4 x 16 read back as a correlation, late                         0.037        0.03692     SUMMARY   OK       experiments/2026-11-22-MB-29-step-cost-at-124m/out/summary.json
+§4.8 MB-29  control copies2 reads, early                                    39.8         39.749      SUMMARY   DIFFERS  experiments/2026-11-22-MB-29-step-cost-at-124m/out/summary.json
+            ^ the note rounded an already-rounded value (39.75 to one decimal); the unrounded mean rounds the other way
+§4.8 MB-29  control copies2 reads, late                                     39.6         39.595      SUMMARY   OK       experiments/2026-11-22-MB-29-step-cost-at-124m/out/summary.json
+§4.8 MB-29  control pseudo8 reads, early                                    63.7         63.648      SUMMARY   DIFFERS  experiments/2026-11-22-MB-29-step-cost-at-124m/out/summary.json
+            ^ the note rounded an already-rounded value (63.65 to one decimal); the unrounded mean rounds the other way
+§4.8 MB-29  control pseudo8 reads, late                                     64.1         64.141      SUMMARY   OK       experiments/2026-11-22-MB-29-step-cost-at-124m/out/summary.json
+§4.8 MB-29  halving the shuffled batch 64 to 32 costs, early                1.76         1.7626      SUMMARY   OK       experiments/2026-11-22-MB-29-step-cost-at-124m/out/summary.json
+§4.8 MB-29  halving the shuffled batch 64 to 32 costs, late                 1.90         1.9033      SUMMARY   OK       experiments/2026-11-22-MB-29-step-cost-at-124m/out/summary.json
+§4.8 MB-29  late band width, 8 x 8                                          8.4          8.400       SUMMARY   OK       experiments/2026-11-22-MB-29-step-cost-at-124m/out/summary.json
+§4.8 MB-29  late band width, 4 x 16                                         13.2         13.200      SUMMARY   OK       experiments/2026-11-22-MB-29-step-cost-at-124m/out/summary.json
+§4.8 MB-29  discount on B = 64, 8 x 8, early                                1.38         1.3830      SUMMARY   OK       experiments/2026-11-22-MB-29-step-cost-at-124m/out/summary.json
+§4.8 MB-29  discount on B = 64, 4 x 16, early                               1.79         1.7854      SUMMARY   OK       experiments/2026-11-22-MB-29-step-cost-at-124m/out/summary.json
+§4.8 MB-29  discount on B = 64, 8 x 8, late                                 1.27         1.2715      SUMMARY   OK       experiments/2026-11-22-MB-29-step-cost-at-124m/out/summary.json
+§4.8 MB-29  discount on B = 64, 4 x 16, late                                1.55         1.5537      SUMMARY   OK       experiments/2026-11-22-MB-29-step-cost-at-124m/out/summary.json
+§4.8 MB-29  measured rho_doc 0.051 and 0.054 at step 1,500; 0.032 and 0.03  0.051                    NOT-HERE           measure29.py output
+            ^ the pilot's gradient measurements were not copied off the GPU host; the locked bands built from them are in summary.json
+§4.8 MB-37  level                                                                                    INFO               experiments/2026-12-07-MB-37-step-cost-across-learning-rates/out/summary.json
+            ^ behavioural batch sizes recomputed from the per-seed steps in summary.json; the runs' logs are not in this repository
+§4.8 MB-37  1e-4/early: rho_doc at that rate                                0.070        0.07018     SUMMARY   OK       experiments/2026-12-07-MB-37-step-cost-across-learning-rates/out/summary.json
+            ^ pilot measurement as stored
+§4.8 MB-37  1e-4/early: locked band (low end)                               40.6         40.629      SUMMARY   OK       experiments/2026-12-07-MB-37-step-cost-across-learning-rates/out/summary.json
+§4.8 MB-37  1e-4/early: locked band (high end)                              45.5         45.479      SUMMARY   OK       experiments/2026-12-07-MB-37-step-cost-across-learning-rates/out/summary.json
+§4.8 MB-37  1e-4/early: 8 x 8 behaves like                                  44.8         44.808      SUMMARY   OK       experiments/2026-12-07-MB-37-step-cost-across-learning-rates/out/summary.json
+§4.8 MB-37  1e-4/early: 95% interval (low end)                              44.3         44.254      SUMMARY   OK       experiments/2026-12-07-MB-37-step-cost-across-learning-rates/out/summary.json
+§4.8 MB-37  1e-4/early: 95% interval (high end)                             45.4         45.363      SUMMARY   OK       experiments/2026-12-07-MB-37-step-cost-across-learning-rates/out/summary.json
+§4.8 MB-37  1e-4/late: rho_doc at that rate                                 0.062        0.06163     SUMMARY   OK       experiments/2026-12-07-MB-37-step-cost-across-learning-rates/out/summary.json
+            ^ pilot measurement as stored
+§4.8 MB-37  1e-4/late: locked band (low end)                                40.6         40.629      SUMMARY   OK       experiments/2026-12-07-MB-37-step-cost-across-learning-rates/out/summary.json
+§4.8 MB-37  1e-4/late: locked band (high end)                               47.0         46.981      SUMMARY   OK       experiments/2026-12-07-MB-37-step-cost-across-learning-rates/out/summary.json
+§4.8 MB-37  1e-4/late: 8 x 8 behaves like                                   46.6         46.584      SUMMARY   OK       experiments/2026-12-07-MB-37-step-cost-across-learning-rates/out/summary.json
+§4.8 MB-37  1e-4/late: 95% interval (low end)                               46.4         46.419      SUMMARY   OK       experiments/2026-12-07-MB-37-step-cost-across-learning-rates/out/summary.json
+§4.8 MB-37  1e-4/late: 95% interval (high end)                              46.7         46.750      SUMMARY   OK       experiments/2026-12-07-MB-37-step-cost-across-learning-rates/out/summary.json
+§4.8 MB-37  1e-3/early: rho_doc at that rate                                0.059        0.05910     SUMMARY   OK       experiments/2026-12-07-MB-37-step-cost-across-learning-rates/out/summary.json
+            ^ pilot measurement as stored
+§4.8 MB-37  1e-3/early: locked band (low end)                               43.6         43.627      SUMMARY   OK       experiments/2026-12-07-MB-37-step-cost-across-learning-rates/out/summary.json
+§4.8 MB-37  1e-3/early: locked band (high end)                              47.0         47.043      SUMMARY   OK       experiments/2026-12-07-MB-37-step-cost-across-learning-rates/out/summary.json
+§4.8 MB-37  1e-3/early: 8 x 8 behaves like                                  46.8         46.760      SUMMARY   OK       experiments/2026-12-07-MB-37-step-cost-across-learning-rates/out/summary.json
+§4.8 MB-37  1e-3/early: 95% interval (low end)                              46.3         46.264      SUMMARY   OK       experiments/2026-12-07-MB-37-step-cost-across-learning-rates/out/summary.json
+§4.8 MB-37  1e-3/early: 95% interval (high end)                             47.3         47.257      SUMMARY   OK       experiments/2026-12-07-MB-37-step-cost-across-learning-rates/out/summary.json
+§4.8 MB-37  1e-3/late: rho_doc at that rate                                 0.053        0.05330     SUMMARY   OK       experiments/2026-12-07-MB-37-step-cost-across-learning-rates/out/summary.json
+            ^ pilot measurement as stored
+§4.8 MB-37  1e-3/late: locked band (low end)                                43.6         43.627      SUMMARY   OK       experiments/2026-12-07-MB-37-step-cost-across-learning-rates/out/summary.json
+§4.8 MB-37  1e-3/late: locked band (high end)                               48.5         48.456      SUMMARY   OK       experiments/2026-12-07-MB-37-step-cost-across-learning-rates/out/summary.json
+§4.8 MB-37  1e-3/late: 8 x 8 behaves like                                   50.8         50.822      SUMMARY   OK       experiments/2026-12-07-MB-37-step-cost-across-learning-rates/out/summary.json
+§4.8 MB-37  1e-3/late: 95% interval (low end)                               47.1         47.143      SUMMARY   OK       experiments/2026-12-07-MB-37-step-cost-across-learning-rates/out/summary.json
+§4.8 MB-37  1e-3/late: 95% interval (high end)                              54.5         54.501      SUMMARY   OK       experiments/2026-12-07-MB-37-step-cost-across-learning-rates/out/summary.json
+§4.8 MB-37  1e-3/late: mean above its band, chunks                          2.4          2.367       SUMMARY   OK       experiments/2026-12-07-MB-37-step-cost-across-learning-rates/out/summary.json
+§4.8 MB-37  means inside their bands, of 4                                  3            3.00        SUMMARY   OK       experiments/2026-12-07-MB-37-step-cost-across-learning-rates/out/summary.json
+§4.8 MB-37  43 runs                                                                                  INFO               experiments/2026-12-07-MB-37-step-cost-across-learning-rates/out/summary.json
+            ^ not recomputable: run logs are not in this repository
+§4.8 MB-17  runs whose crossing step was re-derived from log.jsonl                                   INFO               experiments/2026-10-15-MB-17-clustering-cost-against-batch-size/out
+            ^ 45, all equal to the stored result.json
+§4.8 MB-17  B = 32: shuffled steps                                          2,143        2143.26     RAW       OK       experiments/2026-10-15-MB-17-clustering-cost-against-batch-size/out
+§4.8 MB-17  B = 32: extra steps when clustered %                            21.1%        21.147      RAW       OK       experiments/2026-10-15-MB-17-clustering-cost-against-batch-size/out
+§4.8 MB-17  B = 32: noise formula's prediction %                            25.5%        25.537      RAW       OK       experiments/2026-10-15-MB-17-clustering-cost-against-batch-size/out
+§4.8 MB-17  B = 32: implied discount on B (post hoc)                        1.37         1.3658      RAW       OK       experiments/2026-10-15-MB-17-clustering-cost-against-batch-size/out
+            ^ read off the ladder of shuffled means, log-log interpolation
+§4.8 MB-17  B = 128: shuffled steps                                         1,115        1114.66     RAW       OK       experiments/2026-10-15-MB-17-clustering-cost-against-batch-size/out
+§4.8 MB-17  B = 128: extra steps when clustered %                           15.7%        15.748      RAW       OK       experiments/2026-10-15-MB-17-clustering-cost-against-batch-size/out
+§4.8 MB-17  B = 128: noise formula's prediction %                           12.1%        12.136      RAW       OK       experiments/2026-10-15-MB-17-clustering-cost-against-batch-size/out
+§4.8 MB-17  B = 128: implied discount on B (post hoc)                       1.40         1.4043      RAW       OK       experiments/2026-10-15-MB-17-clustering-cost-against-batch-size/out
+            ^ read off the ladder of shuffled means, log-log interpolation
+§4.8 MB-17  B = 512: shuffled steps                                         726          725.63      RAW       OK       experiments/2026-10-15-MB-17-clustering-cost-against-batch-size/out
+§4.8 MB-17  B = 512: extra steps when clustered %                           9.8%         9.810       RAW       OK       experiments/2026-10-15-MB-17-clustering-cost-against-batch-size/out
+§4.8 MB-17  B = 512: noise formula's prediction %                           3.9%         3.916       RAW       OK       experiments/2026-10-15-MB-17-clustering-cost-against-batch-size/out
+§4.8 MB-17  B = 512: implied discount on B (post hoc)                       1.42         1.4155      RAW       OK       experiments/2026-10-15-MB-17-clustering-cost-against-batch-size/out
+            ^ read off the ladder of shuffled means, log-log interpolation
+§4.8 MB-17  cost at 512 over cost at 32                                     0.46         0.4639      RAW       OK       experiments/2026-10-15-MB-17-clustering-cost-against-batch-size/out
+§4.8 MB-17  its 95% interval (low end)                                      0.42         0.4199      RAW       OK       experiments/2026-10-15-MB-17-clustering-cost-against-batch-size/out
+§4.8 MB-17  its 95% interval (high end)                                     0.51         0.5078      RAW       OK       experiments/2026-10-15-MB-17-clustering-cost-against-batch-size/out
+§4.8 MB-17  the noise formula's predicted ratio                             0.15         0.1533      RAW       OK       experiments/2026-10-15-MB-17-clustering-cost-against-batch-size/out
+§6 MB-33    scaled over raw rho_doc at 16M (primary)                        1.59         1.5946      SUMMARY   OK       experiments/2026-12-03-MB-33-design-effect-in-the-adamw-frame/out/summary.json
+§6 MB-33    its 95% interval (low end)                                      0.03         0.0330      SUMMARY   OK       experiments/2026-12-03-MB-33-design-effect-in-the-adamw-frame/out/summary.json
+§6 MB-33    its 95% interval (high end)                                     2.52         2.5153      SUMMARY   OK       experiments/2026-12-03-MB-33-design-effect-in-the-adamw-frame/out/summary.json
+§6 MB-33    same models, clusters of 16                                     0.07         0.0690      SUMMARY   OK       experiments/2026-12-03-MB-33-design-effect-in-the-adamw-frame/out/summary.json
+§6 MB-36    transformer blocks: scaled rho over raw                         0.832        0.83200     SUMMARY   OK       experiments/2026-12-07-MB-36-adamw-frame-by-part/out/summary.json
+§6 MB-36    its 95% interval (low end)                                      0.822        0.82228     SUMMARY   OK       experiments/2026-12-07-MB-36-adamw-frame-by-part/out/summary.json
+§6 MB-36    its 95% interval (high end)                                     0.842        0.84184     SUMMARY   OK       experiments/2026-12-07-MB-36-adamw-frame-by-part/out/summary.json
+§6 MB-36    blocks ratio across the 8 checkpoints (low end)                 0.796        0.79597     SUMMARY   OK       experiments/2026-12-07-MB-36-adamw-frame-by-part/out/summary.json
+§6 MB-36    blocks ratio across the 8 checkpoints (high end)                0.871        0.87146     SUMMARY   OK       experiments/2026-12-07-MB-36-adamw-frame-by-part/out/summary.json
+§6 MB-36    embedding table ratio                                           0.94         0.9386      SUMMARY   OK       experiments/2026-12-07-MB-36-adamw-frame-by-part/out/summary.json
+§6 MB-36    its 95% interval (low end)                                      0.57         0.5677      SUMMARY   OK       experiments/2026-12-07-MB-36-adamw-frame-by-part/out/summary.json
+§6 MB-36    its 95% interval (high end)                                     1.55         1.5518      SUMMARY   OK       experiments/2026-12-07-MB-36-adamw-frame-by-part/out/summary.json
+§6 MB-36    embedding ratio across checkpoints (low end)                    0.48         0.4821      SUMMARY   OK       experiments/2026-12-07-MB-36-adamw-frame-by-part/out/summary.json
+§6 MB-36    embedding ratio across checkpoints (high end)                   1.72         1.7171      SUMMARY   OK       experiments/2026-12-07-MB-36-adamw-frame-by-part/out/summary.json
+§6 MB-36    checkpoints                                                     8            8.00        SUMMARY   OK       experiments/2026-12-07-MB-36-adamw-frame-by-part/out/summary.json
+
+rows: INFO 12, NOT-HERE 1, RAW 46, SUMMARY 75; MISMATCH 0
+DIFFERS (documented in the README) 4
+  DIFFERS  §4.8 MB-06  halving the shuffled batch 64 to 32 costs, early: note prints 1.48, recomputed 1.4242
+  DIFFERS  §4.8 MB-06  halving the shuffled batch 64 to 32 costs, late: note prints 1.63, recomputed 1.5246
+  DIFFERS  §4.8 MB-29  control copies2 reads, early: note prints 39.8, recomputed 39.749
+  DIFFERS  §4.8 MB-29  control pseudo8 reads, early: note prints 63.7, recomputed 63.648

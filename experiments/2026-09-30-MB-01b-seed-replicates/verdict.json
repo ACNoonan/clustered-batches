@@ -1,0 +1,154 @@
+{
+ "id": "MB-01b",
+ "repo": "minibatch-design-effect",
+ "status": "confirmed",
+ "confidence": "pre-registered-confirmatory",
+ "date": "2026-10-01",
+ "insight": "MB-01's document-level design effect replicates on two new seeds almost number for number: same-article chunks peak at rho 0.10-0.11 at step 100 and fall to 0.054-0.056 by step 5,000, a consistent 1.9-2.0x drop that sits just under the 2x the gate asked for.",
+ "preconditions": {
+  "passed": 7,
+  "of": 7,
+  "could_have_failed": "arm D measured DEFF within 15% of predicted: per-example gradients do not add up to what the batch sees => predicted and measured DEFF diverge"
+ },
+ "verdict": "REPLICATES (pooled MOVES not met)",
+ "inconclusive": false,
+ "components": {
+  "seed1: clustered/peak/ratio": [
+   4,
+   100,
+   1.961
+  ],
+  "seed2: clustered/peak/ratio": [
+   4,
+   100,
+   1.892
+  ],
+  "seed0 (MB-01): clustered/peak/ratio": [
+   4,
+   100,
+   1.978
+  ],
+  "pooled mean peak/final ratio (MOVES needs >= 2)": 1.944
+ },
+ "evidence_sample": [
+  {
+   "unit": "seed1",
+   "step": 0,
+   "val_loss": 10.875,
+   "rho_D": 0.0739,
+   "ci95": [
+    0.0585,
+    0.0935
+   ]
+  },
+  {
+   "unit": "seed1",
+   "step": 100,
+   "val_loss": 6.991,
+   "rho_D": 0.1094,
+   "ci95": [
+    0.0925,
+    0.1279
+   ]
+  },
+  {
+   "unit": "seed1",
+   "step": 500,
+   "val_loss": 5.92,
+   "rho_D": 0.0767,
+   "ci95": [
+    0.0636,
+    0.0923
+   ]
+  },
+  {
+   "unit": "seed1",
+   "step": 1500,
+   "val_loss": 5.216,
+   "rho_D": 0.0607,
+   "ci95": [
+    0.0535,
+    0.0681
+   ]
+  },
+  {
+   "unit": "seed1",
+   "step": 5000,
+   "val_loss": 4.73,
+   "rho_D": 0.0558,
+   "ci95": [
+    0.0487,
+    0.0634
+   ]
+  },
+  {
+   "unit": "seed2",
+   "step": 0,
+   "val_loss": 10.893,
+   "rho_D": 0.0757,
+   "ci95": [
+    0.0625,
+    0.093
+   ]
+  },
+  {
+   "unit": "seed2",
+   "step": 100,
+   "val_loss": 6.985,
+   "rho_D": 0.1024,
+   "ci95": [
+    0.0866,
+    0.1204
+   ]
+  },
+  {
+   "unit": "seed2",
+   "step": 500,
+   "val_loss": 5.919,
+   "rho_D": 0.0756,
+   "ci95": [
+    0.0668,
+    0.0847
+   ]
+  },
+  {
+   "unit": "seed2",
+   "step": 1500,
+   "val_loss": 5.21,
+   "rho_D": 0.0592,
+   "ci95": [
+    0.052,
+    0.0668
+   ]
+  },
+  {
+   "unit": "seed2",
+   "step": 5000,
+   "val_loss": 4.718,
+   "rho_D": 0.0541,
+   "ci95": [
+    0.047,
+    0.0621
+   ]
+  }
+ ],
+ "failed_preconditions": [],
+ "schema_violations": [],
+ "unfalsifiable_preconditions": [],
+ "undischarged_commitments": [],
+ "uncontrolled_preconditions": [
+  "arm X measured DEFF within 10% of 8",
+  "arm D measured DEFF within 15% of predicted",
+  "shared code reproduces MB-01 step 0 on athena",
+  "\u00a73 commitment seed1",
+  "\u00a73 commitment seed2"
+ ],
+ "waived_controls": {},
+ "control_policy": "warn",
+ "instrument": {
+  "verdict_sha256": "3027d5a29593",
+  "verdict_path": "verdict.py",
+  "vendored": false,
+  "prereg_sha256": "9dc8a1f22513"
+ }
+}

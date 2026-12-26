@@ -1,0 +1,130 @@
+{
+ "id": "MB-30",
+ "repo": "minibatch-design-effect",
+ "status": "confirmed",
+ "confidence": "pre-registered-confirmatory",
+ "date": "2026-12-03",
+ "insight": "In on-policy distillation, 64 samples drawn as 8 prompts x 8 train like 24 separate-prompt samples (13 to 39), the size the gradient correlation predicts (about 31) and well short of 64",
+ "preconditions": {
+  "passed": 8,
+  "of": 8,
+  "could_have_failed": "1 the ruler has a slope: batch size does not change progress at this learning rate (the regime is not noise-limited): 16 and 64 per update end at the same held-out KL"
+ },
+ "verdict": "8 x 8 arm N_eff 23.7 (12.7 to 38.7) against predicted 30.6 to 32.0 and against 64: CONVERTS",
+ "inconclusive": false,
+ "components": {
+  "primary 8 x 8": "CONVERTS",
+  "reported 16 x 4": "UNRESOLVED"
+ },
+ "evidence_sample": [
+  {
+   "b64_g8": {
+    "n_eff": 23.65114354656721,
+    "ci95": [
+     12.669605786769582,
+     38.6577250423168
+    ],
+    "predicted_range": [
+     30.5949529031996,
+     32.00640128025605
+    ],
+    "label": "CONVERTS",
+    "minus_64x1": {
+     "difference": 0.010267060618750629,
+     "ci95": [
+      0.004895436212367372,
+      0.015638685025133884
+     ]
+    },
+    "n_eff_piecewise": 30.681577875601068,
+    "ci95_per_arm_spread": [
+     3.953845660865275,
+     202.0646911097279
+    ]
+   }
+  },
+  {
+   "b64_g4": {
+    "n_eff": 39.40055060614027,
+    "ci95": [
+     23.88351295750912,
+     70.94550145363627
+    ],
+    "predicted_range": [
+     43.59866121910809,
+     44.80537664519743
+    ],
+    "label": "UNRESOLVED",
+    "minus_64x1": {
+     "difference": 0.00566506086775681,
+     "ci95": [
+      0.00029343646137355416,
+      0.011036685274140066
+     ]
+    },
+    "n_eff_piecewise": 43.42227423617998,
+    "ci95_per_arm_spread": [
+     14.096884006640456,
+     655.9152178458856
+    ]
+   }
+  },
+  {
+   "ruler": {
+    "a": 0.17429987775156683,
+    "b_per_doubling": -0.00625011976745219,
+    "residual_at_32": 0.0025817526676327474
+   },
+   "means": {
+    "b16_g1": 0.1480085223479417,
+    "b32_g1": 0.14563103158193863,
+    "b64_g1": 0.1355082828130373,
+    "b64_g4": 0.14117334368079412,
+    "b64_g8": 0.14577534343178794
+   },
+   "seed_sd": {
+    "b16_g1": 0.004219201375668608,
+    "b32_g1": 0.003708281274080716,
+    "b64_g1": 0.0016041407641042085,
+    "b64_g4": 0.00201528562320529,
+    "b64_g8": 0.00229403452493093
+   },
+   "pooled_sd": 0.0029478890207019466
+  },
+  {
+   "grad_noise_n_eff": {
+    "b64_g8": 30.705689285562972,
+    "b64_g4": 42.654875469559606
+   }
+  },
+  {
+   "rho": {
+    "t0": 0.14698959850142346,
+    "t100": 0.1559783275482059,
+    "t30": 0.15473486672523082
+   }
+  }
+ ],
+ "failed_preconditions": [],
+ "schema_violations": [],
+ "unfalsifiable_preconditions": [],
+ "undischarged_commitments": [],
+ "uncontrolled_preconditions": [
+  "1 the ruler has a slope",
+  "2 the ruler is monotone through 32",
+  "3 every run completed, none diverged, 3 seeds per arm",
+  "4 step 0 matches MB-27 and is the same in every run",
+  "5 a prompt's samples are separate draws",
+  "6 the rho probe reproduces MB-27 at update 0 and its controls read 0 and 1",
+  "\u00a73 commitment primary",
+  "\u00a73 commitment reported"
+ ],
+ "waived_controls": {},
+ "control_policy": "warn",
+ "instrument": {
+  "verdict_sha256": "3027d5a29593",
+  "verdict_path": "verdict.py",
+  "vendored": true,
+  "prereg_sha256": "9dc8a1f22513"
+ }
+}

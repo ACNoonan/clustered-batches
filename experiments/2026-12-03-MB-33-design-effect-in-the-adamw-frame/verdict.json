@@ -1,0 +1,122 @@
+{
+ "id": "MB-33",
+ "repo": "minibatch-design-effect",
+ "status": "confirmed",
+ "confidence": "pre-registered-confirmatory",
+ "date": "2026-12-07",
+ "insight": "After AdamW's per-coordinate scaling the same-article gradient correlation is 1.59 times its raw value (0.03 to 2.52) in the 16M model at step 5,000",
+ "preconditions": {
+  "passed": 6,
+  "of": 6,
+  "could_have_failed": "1 the retrain is the same model: the trainer, data or flags drifted since MB-06 and MB-29's pilot: validation loss at a saved step more than 0.03 nats from the original run's, or raw rho more than 3 combined standard errors from the earlier measurement"
+ },
+ "verdict": "rho after AdamW scaling over raw rho, 16M step 5,000, held-out, m = 8, 3 seeds: 1.595 (0.033 to 2.515) against the band 0.85 to 1.15: UNRESOLVED",
+ "inconclusive": false,
+ "components": {
+  "primary 16M step 5,000": "UNRESOLVED"
+ },
+ "evidence_sample": [
+  {
+   "primary": {
+    "ratio": 1.594565958000035,
+    "ci95": [
+     0.03299043050654578,
+     2.5152575928721848
+    ],
+    "rho_frame": 0.08349782490057028,
+    "rho_raw": 0.05236398311506437,
+    "seeds": 3
+   }
+  },
+  {
+   "referee": {
+    "16m early (step 1,500)": {
+     "behavioural": 45.6,
+     "raw_predicts": 44.944714254682616,
+     "adam_predicts": 42.7021940898911,
+     "guha_predicts": 41.49881184750955
+    },
+    "16m late (step 5,000)": {
+     "behavioural": 49.1,
+     "raw_predicts": 46.83333884755265,
+     "adam_predicts": 40.39167875760304,
+     "guha_predicts": 39.83089867036077
+    },
+    "124m early (step 1,500)": {
+     "behavioural": 46.3,
+     "raw_predicts": 47.20726865808559,
+     "adam_predicts": 45.37188352053616,
+     "guha_predicts": 46.30698482318852
+    },
+    "124m late (step 6,000)": {
+     "behavioural": 50.3,
+     "raw_predicts": 52.213200089957915,
+     "adam_predicts": 61.57330460119688,
+     "guha_predicts": 51.28749554988904
+    }
+   }
+  },
+  {
+   "16m/1500/m8/heldout/adam": {
+    "ratio": 1.1763805429180636,
+    "ci95": [
+     0.4531003037100718,
+     2.1287914549385962
+    ],
+    "rho_frame": 0.07125028974013282,
+    "rho_raw": 0.060567382016871306,
+    "seeds": 3
+   },
+   "16m/5000/m8/heldout/adam": {
+    "ratio": 1.594565958000035,
+    "ci95": [
+     0.03299043050654578,
+     2.5152575928721848
+    ],
+    "rho_frame": 0.08349782490057028,
+    "rho_raw": 0.05236398311506437,
+    "seeds": 3
+   },
+   "124m/1500/m8/heldout/adam": {
+    "ratio": 1.1541697031192948,
+    "ci95": [
+     0.5972565568665853,
+     1.7667096580008061
+    ],
+    "rho_frame": 0.05865217157806049,
+    "rho_raw": 0.050817632294059806,
+    "seeds": 1
+   },
+   "124m/6000/m8/heldout/adam": {
+    "ratio": 0.17458511145448674,
+    "ci95": [
+     0.01705390403314063,
+     1.2865359041161675
+    ],
+    "rho_frame": 0.005630212208081639,
+    "rho_raw": 0.032249097080362436,
+    "seeds": 1
+   }
+  }
+ ],
+ "failed_preconditions": [],
+ "schema_violations": [],
+ "unfalsifiable_preconditions": [],
+ "undischarged_commitments": [],
+ "uncontrolled_preconditions": [
+  "1 the retrain is the same model",
+  "2 a frame of ones reproduces the raw number",
+  "3 controls read 0 and 1 in every frame",
+  "4 the saved moments are the ones AdamW stepped with",
+  "\u00a73 commitment primary",
+  "\u00a73 commitment reported"
+ ],
+ "waived_controls": {},
+ "control_policy": "warn",
+ "instrument": {
+  "verdict_sha256": "3027d5a29593",
+  "verdict_path": "verdict.py",
+  "vendored": true,
+  "prereg_sha256": "9dc8a1f22513"
+ }
+}

@@ -1,0 +1,548 @@
+{
+  "rows": {
+    "norm": {
+      "label": "GENERATOR-CLUSTERED",
+      "rho_gen": 0.008404265966669796,
+      "rho_gen_se": 0.00020090386105380348,
+      "rho_gen_ci95": [
+        0.00801049439900434,
+        0.008798037534335251
+      ],
+      "deff_measured": 1.5363678057984098,
+      "deff_predicted": 1.5294687559001972,
+      "ratio_off_by": 0.004510749154958749,
+      "copies": 67.66254872824075,
+      "void": {
+        "shuffled labels read rho_gen != 0 at 2 or more of 6 checkpoints": false,
+        "split source: within-label differs from between-label at 2 or more of 6 checkpoints": false,
+        "identical copies read outside 64 +- 10%": false,
+        "variance arms did not run at 64 chunks": false,
+        "human chunks differ from the article's tokens on more than 10 prompts": false,
+        "human anchor's CI does not lie above 0.02 at a step-5,000 checkpoint": false
+      },
+      "rho_prompt": 0.04570017270642394,
+      "rho_gen_by_source": {
+        "gpt2": 0.011766197594835071,
+        "qwen25_05b": 0.01739878856628066,
+        "qwen25_3b": 0.001674274828250637,
+        "olmoe": 0.0120474141794951,
+        "llama31_8b": 0.005097272240326075,
+        "mistral_7b": -0.007785163224652836,
+        "gemma3_4b": 0.019718623844549192,
+        "gemma3_12b": 0.007316719704274467
+      },
+      "by_checkpoint": {
+        "mb01_seed0_1500": {
+          "rho_gen": 0.008487959912609542,
+          "rho_gen_ci95": [
+            0.008012922831496974,
+            0.00901970202202133
+          ],
+          "rho_prompt": 0.05357933064672832
+        },
+        "mb01_seed0_5000": {
+          "rho_gen": 0.008531485949608985,
+          "rho_gen_ci95": [
+            0.008123219367075406,
+            0.008960909444058581
+          ],
+          "rho_prompt": 0.04593726895000816
+        },
+        "mb01b_seed1_1500": {
+          "rho_gen": 0.00836971317443625,
+          "rho_gen_ci95": [
+            0.007932423986508685,
+            0.008788384886344997
+          ],
+          "rho_prompt": 0.05501638143212893
+        },
+        "mb01b_seed1_5000": {
+          "rho_gen": 0.008471904865210473,
+          "rho_gen_ci95": [
+            0.008068857416833438,
+            0.008879771154998056
+          ],
+          "rho_prompt": 0.046060801167057526
+        },
+        "mb01b_seed2_1500": {
+          "rho_gen": 0.009021281106084734,
+          "rho_gen_ci95": [
+            0.008547163722904151,
+            0.009583169635074667
+          ],
+          "rho_prompt": 0.05376955398167957
+        },
+        "mb01b_seed2_5000": {
+          "rho_gen": 0.008209407085189928,
+          "rho_gen_ci95": [
+            0.007877038509486055,
+            0.008569629777323829
+          ],
+          "rho_prompt": 0.045102448002206134
+        }
+      }
+    },
+    "raw": {
+      "label": "GENERATOR-CLUSTERED",
+      "rho_gen": 0.01378909904942747,
+      "rho_gen_se": 0.000383212862280351,
+      "rho_gen_ci95": [
+        0.013038001839357983,
+        0.014540196259496957
+      ],
+      "deff_measured": 1.849033861504792,
+      "deff_predicted": 1.8687132401139308,
+      "ratio_off_by": -0.010530978315291928,
+      "copies": 63.1853323009729,
+      "void": {
+        "shuffled labels read rho_gen != 0 at 2 or more of 6 checkpoints": false,
+        "split source: within-label differs from between-label at 2 or more of 6 checkpoints": false,
+        "identical copies read outside 64 +- 10%": false,
+        "variance arms did not run at 64 chunks": false,
+        "human chunks differ from the article's tokens on more than 10 prompts": false,
+        "human anchor's CI does not lie above 0.02 at a step-5,000 checkpoint": false
+      },
+      "rho_prompt": 0.0544536022823211,
+      "rho_gen_by_source": {
+        "gpt2": 0.09352440195904659,
+        "qwen25_05b": 0.00769497839220881,
+        "qwen25_3b": -0.02410472634734748,
+        "olmoe": 0.00016618932991291412,
+        "llama31_8b": -0.014864056449109169,
+        "mistral_7b": 0.04485080036459218,
+        "gemma3_4b": 0.028555729613473146,
+        "gemma3_12b": -0.02551052446735719
+      },
+      "by_checkpoint": {
+        "mb01_seed0_1500": {
+          "rho_gen": 0.017258444857798278,
+          "rho_gen_ci95": [
+            0.016200914012348463,
+            0.018322205133394682
+          ],
+          "rho_prompt": 0.06154080869814355
+        },
+        "mb01_seed0_5000": {
+          "rho_gen": 0.014174487850633893,
+          "rho_gen_ci95": [
+            0.013439693404626949,
+            0.01498129668302499
+          ],
+          "rho_prompt": 0.05387586061878359
+        },
+        "mb01b_seed1_1500": {
+          "rho_gen": 0.017292283546831662,
+          "rho_gen_ci95": [
+            0.01667514438818338,
+            0.017914742042404123
+          ],
+          "rho_prompt": 0.06606207845497025
+        },
+        "mb01b_seed1_5000": {
+          "rho_gen": 0.013849726911531104,
+          "rho_gen_ci95": [
+            0.01287746201696985,
+            0.014825793209748115
+          ],
+          "rho_prompt": 0.05502305151985077
+        },
+        "mb01b_seed2_1500": {
+          "rho_gen": 0.015785489768925656,
+          "rho_gen_ci95": [
+            0.014944373781470925,
+            0.016629226630605457
+          ],
+          "rho_prompt": 0.06353418928980652
+        },
+        "mb01b_seed2_5000": {
+          "rho_gen": 0.013343082386117413,
+          "rho_gen_ci95": [
+            0.012812033834284935,
+            0.01384231097600628
+          ],
+          "rho_prompt": 0.054461894708328934
+        }
+      }
+    }
+  },
+  "human": {
+    "mb01_seed0_1500": {
+      "rho": -0.010976904019178623,
+      "se": 0.00038655000656313045
+    },
+    "mb01_seed0_5000": {
+      "rho": -0.01572242197803947,
+      "se": 0.0003655419486682611
+    },
+    "mb01b_seed1_1500": {
+      "rho": -0.009911193231454566,
+      "se": 0.00043814272389072816
+    },
+    "mb01b_seed1_5000": {
+      "rho": -0.01465980792272074,
+      "se": 0.00042664877855484707
+    },
+    "mb01b_seed2_1500": {
+      "rho": -0.009282653810718211,
+      "se": 0.00044626343700600535
+    },
+    "mb01b_seed2_5000": {
+      "rho": -0.01124839217369462,
+      "se": 0.00030217865471492985
+    }
+  },
+  "rho_gen": 0.008404265966669796,
+  "rho_prompt": 0.04570017270642394,
+  "deff_measured": 1.5363678057984098,
+  "deff_predicted": 1.5294687559001972,
+  "copies": 67.66254872824075,
+  "temp0.7": -0.0022622486154653975,
+  "temp1.0": 0.001674274828250637,
+  "temp1.3": 0.32763852299379553,
+  "dose": {
+    "t07": [
+      -0.0042613968223055194,
+      -0.0024119043686200155,
+      -0.00011344465547065755
+    ],
+    "t13": [
+      0.32965691689194976,
+      0.31687938746188976,
+      0.33637926462754714
+    ]
+  },
+  "seed0": true,
+  "seed1": true,
+  "seed2": true,
+  "without_twins": {
+    "rho_gen": 0.008406248273549877,
+    "rho_prompt": 0.045741285755398174
+  },
+  "blocks": {
+    "norm": [
+      24
+    ],
+    "raw": [
+      24
+    ]
+  },
+  "human_chunks_unchanged_by_spacing": 952,
+  "screen": {
+    "gpt2": {
+      "short": 228,
+      "loop": 114,
+      "markup": 26,
+      "chunks": 1968,
+      "chunks_passed": 1715,
+      "prompts_failed": 231
+    },
+    "qwen25_05b": {
+      "short": 662,
+      "loop": 171,
+      "markup": 145,
+      "chunks": 1968,
+      "chunks_passed": 1189,
+      "prompts_failed": 608
+    },
+    "qwen25_3b": {
+      "short": 600,
+      "loop": 213,
+      "markup": 116,
+      "chunks": 1968,
+      "chunks_passed": 1281,
+      "prompts_failed": 544
+    },
+    "olmoe": {
+      "short": 177,
+      "loop": 89,
+      "markup": 98,
+      "chunks": 1968,
+      "chunks_passed": 1701,
+      "prompts_failed": 246
+    },
+    "llama31_8b": {
+      "short": 5,
+      "loop": 2,
+      "markup": 95,
+      "chunks": 1968,
+      "chunks_passed": 1868,
+      "prompts_failed": 98
+    },
+    "mistral_7b": {
+      "short": 9,
+      "loop": 0,
+      "markup": 615,
+      "chunks": 1968,
+      "chunks_passed": 1345,
+      "prompts_failed": 480
+    },
+    "gemma3_4b": {
+      "short": 78,
+      "loop": 25,
+      "markup": 669,
+      "chunks": 1968,
+      "chunks_passed": 1233,
+      "prompts_failed": 570
+    },
+    "gemma3_12b": {
+      "short": 79,
+      "loop": 24,
+      "markup": 520,
+      "chunks": 1968,
+      "chunks_passed": 1382,
+      "prompts_failed": 472
+    },
+    "human": {
+      "short": 0,
+      "loop": 0,
+      "markup": 0,
+      "chunks": 984,
+      "chunks_passed": 984,
+      "prompts_failed": 0
+    }
+  },
+  "generation": {
+    "a/gemma3_12b": {
+      "model": "google/gemma-3-12b-it",
+      "set": "heldout",
+      "prompts": 984,
+      "samples": 2,
+      "temperature": 1.0,
+      "n": 1968,
+      "n_accepted": 1168,
+      "attempts_total": 1968,
+      "tok_per_s": 173.79249613719236,
+      "accepted_tok_per_s": 70.91844219975984,
+      "n_short": 79,
+      "n_loop": 24,
+      "n_markup": 734,
+      "spaced_commas_mean": 0.7267750005686381,
+      "prompt_ppl": 15.31161880493164,
+      "prefix_mismatch": 0,
+      "round_trip_exact": null,
+      "seconds": 2108.1117317676544,
+      "batch": 64,
+      "commit": "96b6f1eccf38110c56df3a15bffe176da04bfd80"
+    },
+    "a/gemma3_4b": {
+      "model": "google/gemma-3-4b-it",
+      "set": "heldout",
+      "prompts": 984,
+      "samples": 2,
+      "temperature": 1.0,
+      "n": 1968,
+      "n_accepted": 935,
+      "attempts_total": 1968,
+      "tok_per_s": 392.04205936183865,
+      "accepted_tok_per_s": 127.97916546721487,
+      "n_short": 78,
+      "n_loop": 25,
+      "n_markup": 967,
+      "spaced_commas_mean": 0.4421679586052009,
+      "prompt_ppl": 29.789499282836914,
+      "prefix_mismatch": 0,
+      "round_trip_exact": null,
+      "seconds": 935.1522145271301,
+      "batch": 64,
+      "commit": "093f9f388b31de276ce2de164bdc2081324b9767"
+    },
+    "a/gpt2": {
+      "model": "gpt2",
+      "set": "heldout",
+      "prompts": 984,
+      "samples": 2,
+      "temperature": 1.0,
+      "n": 1968,
+      "n_accepted": 1701,
+      "attempts_total": 1968,
+      "tok_per_s": 4964.00608773926,
+      "accepted_tok_per_s": 3133.6618840516367,
+      "n_short": 228,
+      "n_loop": 114,
+      "n_markup": 40,
+      "spaced_commas_mean": 0.2555913558529413,
+      "prompt_ppl": 48.14569854736328,
+      "prefix_mismatch": 0,
+      "round_trip_exact": null,
+      "seconds": 69.4803740978241,
+      "batch": 64,
+      "commit": "607a30d783dfa663caf39e06633721c8d4cfcd7e"
+    },
+    "a/human": {
+      "model": "human",
+      "set": "heldout",
+      "prompts": 984,
+      "samples": 1,
+      "temperature": 1.0,
+      "n": 984,
+      "n_accepted": 984,
+      "attempts_total": 984,
+      "tok_per_s": null,
+      "accepted_tok_per_s": null,
+      "n_short": 0,
+      "n_loop": 0,
+      "n_markup": 0,
+      "spaced_commas_mean": 0.9802223576129986,
+      "prompt_ppl": null,
+      "prefix_mismatch": null,
+      "round_trip_exact": 979,
+      "seconds": 0.10793876647949219,
+      "batch": 32,
+      "commit": null
+    },
+    "a/llama31_8b": {
+      "model": "NousResearch/Meta-Llama-3.1-8B-Instruct",
+      "set": "heldout",
+      "prompts": 984,
+      "samples": 2,
+      "temperature": 1.0,
+      "n": 1968,
+      "n_accepted": 1824,
+      "attempts_total": 1968,
+      "tok_per_s": 248.1848871800365,
+      "accepted_tok_per_s": 153.6435908183762,
+      "n_short": 5,
+      "n_loop": 2,
+      "n_markup": 139,
+      "spaced_commas_mean": 0.7877894941877467,
+      "prompt_ppl": 8.797959327697754,
+      "prefix_mismatch": 0,
+      "round_trip_exact": null,
+      "seconds": 1519.5687549114227,
+      "batch": 64,
+      "commit": "d10aef7999a2b5ba950ab3974312feeedbfe0b77"
+    },
+    "a/mistral_7b": {
+      "model": "mistralai/Mistral-7B-Instruct-v0.2",
+      "set": "heldout",
+      "prompts": 984,
+      "samples": 2,
+      "temperature": 1.0,
+      "n": 1968,
+      "n_accepted": 1230,
+      "attempts_total": 1968,
+      "tok_per_s": 244.72293658948198,
+      "accepted_tok_per_s": 102.11598783128913,
+      "n_short": 9,
+      "n_loop": 0,
+      "n_markup": 730,
+      "spaced_commas_mean": 0.36935748455226247,
+      "prompt_ppl": 7.984468460083008,
+      "prefix_mismatch": 0,
+      "round_trip_exact": null,
+      "seconds": 1541.7762031555176,
+      "batch": 64,
+      "commit": "63a8b081895390a26e140280378bc85ec8bce07a"
+    },
+    "a/olmoe": {
+      "model": "allenai/OLMoE-1B-7B-0924",
+      "set": "heldout",
+      "prompts": 984,
+      "samples": 2,
+      "temperature": 1.0,
+      "n": 1968,
+      "n_accepted": 1679,
+      "attempts_total": 1968,
+      "tok_per_s": 46.74361220829971,
+      "accepted_tok_per_s": 28.547615586780452,
+      "n_short": 177,
+      "n_loop": 89,
+      "n_markup": 120,
+      "spaced_commas_mean": 0.5939365211986712,
+      "prompt_ppl": 10.706979751586914,
+      "prefix_mismatch": 0,
+      "round_trip_exact": null,
+      "seconds": 7528.194407224655,
+      "batch": 64,
+      "commit": "6d84c48581ece794365f2b8e9cfb043c68ade9c5"
+    },
+    "a/qwen25_05b": {
+      "model": "Qwen/Qwen2.5-0.5B",
+      "set": "heldout",
+      "prompts": 984,
+      "samples": 2,
+      "temperature": 1.0,
+      "n": 1968,
+      "n_accepted": 1136,
+      "attempts_total": 1968,
+      "tok_per_s": 1631.5356837156426,
+      "accepted_tok_per_s": 809.8143076992434,
+      "n_short": 662,
+      "n_loop": 171,
+      "n_markup": 198,
+      "spaced_commas_mean": 0.5991109818584469,
+      "prompt_ppl": 14.680254936218262,
+      "prefix_mismatch": 0,
+      "round_trip_exact": null,
+      "seconds": 179.55721282958984,
+      "batch": 64,
+      "commit": "060db6499f32faf8b98477b0a26969ef7d8b9987"
+    },
+    "a/qwen25_3b": {
+      "model": "Qwen/Qwen2.5-3B",
+      "set": "heldout",
+      "prompts": 984,
+      "samples": 2,
+      "temperature": 1.0,
+      "n": 1968,
+      "n_accepted": 1245,
+      "attempts_total": 1968,
+      "tok_per_s": 336.7692868901412,
+      "accepted_tok_per_s": 179.49254691973437,
+      "n_short": 600,
+      "n_loop": 213,
+      "n_markup": 152,
+      "spaced_commas_mean": 0.7141668712590504,
+      "prompt_ppl": 8.691247940063477,
+      "prefix_mismatch": 0,
+      "round_trip_exact": null,
+      "seconds": 887.8363070487976,
+      "batch": 64,
+      "commit": "3aab1f1954e9cc14eb9509a215f9e5ca08227a9b"
+    },
+    "a/qwen25_3b_t07": {
+      "model": "Qwen/Qwen2.5-3B",
+      "set": "heldout",
+      "prompts": 984,
+      "samples": 2,
+      "temperature": 0.7,
+      "n": 1968,
+      "n_accepted": 1355,
+      "attempts_total": 1968,
+      "tok_per_s": 349.0255425448786,
+      "accepted_tok_per_s": 194.58683070760938,
+      "n_short": 541,
+      "n_loop": 173,
+      "n_markup": 82,
+      "spaced_commas_mean": 0.7816713372317821,
+      "prompt_ppl": 8.691247940063477,
+      "prefix_mismatch": 0,
+      "round_trip_exact": null,
+      "seconds": 891.3244507312775,
+      "batch": 64,
+      "commit": "3aab1f1954e9cc14eb9509a215f9e5ca08227a9b"
+    },
+    "a/qwen25_3b_t13": {
+      "model": "Qwen/Qwen2.5-3B",
+      "set": "heldout",
+      "prompts": 984,
+      "samples": 2,
+      "temperature": 1.3,
+      "n": 1968,
+      "n_accepted": 1550,
+      "attempts_total": 1968,
+      "tok_per_s": 375.5285512119643,
+      "accepted_tok_per_s": 222.64050705068018,
+      "n_short": 279,
+      "n_loop": 139,
+      "n_markup": 147,
+      "spaced_commas_mean": 0.5464708592801644,
+      "prompt_ppl": 8.691247940063477,
+      "prefix_mismatch": 0,
+      "round_trip_exact": null,
+      "seconds": 891.1226561069489,
+      "batch": 64,
+      "commit": "3aab1f1954e9cc14eb9509a215f9e5ca08227a9b"
+    }
+  }
+}

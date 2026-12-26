@@ -1,0 +1,20 @@
+{
+  "seed": 1,
+  "out": "../runs/mb03-seed1",
+  "steps": 5000,
+  "snapshots": [
+    0,
+    1500,
+    5000
+  ],
+  "n_clusters": 64,
+  "K": 1000,
+  "pseudo_groups": 150,
+  "n_boot": 2000,
+  "math_sdpa": true,
+  "smoke": false,
+  "device": "cuda",
+  "train_chunks": 1347914,
+  "held_chunks": 674534,
+  "held_authors": 120
+}
